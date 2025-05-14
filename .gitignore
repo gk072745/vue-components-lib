@@ -1,0 +1,64 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Production
+dist/
+docs/.vitepress/dist/
+docs/.vitepress/cache/
+
+# Local env files
+.env
+.env.local
+.env.*.local
+
+# Log files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Editor directories and files
+.idea/
+.vscode/
+*.swp
+*.swo
+*.swn
+*.bak
+.DS_Store
+Thumbs.db
+
+# OS files
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Testing
+coverage/
+*.lcov
+.nyc_output/
+
+# Build files
+*.tsbuildinfo
+.cache/
+temp/
+
+# Package manager locks (choose one based on what you use)
+# If using npm:
+package-lock.json
+
+# If using yarn:
+# yarn.lock
+
+# If using pnpm:
+# pnpm-lock.yaml
+
+# Misc
+*.log
+.temp/
+.history/
+.eslintcache
