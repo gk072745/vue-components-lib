@@ -1,0 +1,32 @@
+// Primary Colors - Violet/Purple Theme
+$primary-color: #8B5CF6;       // Primary violet
+$primary-light: #A78BFA;       // Lighter violet
+$primary-dark: #7C3AED;        // Darker violet
+$primary-hover: #6D28D9;       // Hover violet
+$primary-subtle: #EDE9FE;      // Very light violet
+
+// Accent Colors
+$accent-color: #F472B6;        // Pink accent for contrast
+$success-color: #10B981;       // Green for success states
+$warning-color: #F59E0B;       // Amber for warnings
+$error-color: #EF4444;         // Red for errors
+
+// Neutral Colors
+$text-color: #1F2937;          // Primary text
+$text-light: #6B7280;          // Secondary text
+$border-color: #E5E7EB;        // Border color
+$background-light: #F9FAFB;    // Light background
+$background-dark: #F3F4F6;     // Slightly darker background
+
+// Spacing
+$space-xs: 0.25rem;
+$space-sm: 0.5rem;
+$space-md: 1rem;
+$space-lg: 1.5rem;
+$space-xl: 2rem;
+
+// Breakpoints
+$breakpoint-sm: 640px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 1024px;
+$breakpoint-xl: 1280px;

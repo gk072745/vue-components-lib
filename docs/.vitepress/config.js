@@ -1,4 +1,15 @@
+
+
 export default {
+  vite: {
+    css: {
+      preprocessorOptions: {
+        scss: {
+          additionalData: `@import "./docs/.vitepress/theme/styles/variables.scss";`
+        }
+      }
+    }
+  },
   title: 'Vue Component Library',
   description: 'Copy-paste Vue components',
   themeConfig: {

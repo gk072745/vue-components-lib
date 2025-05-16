@@ -12,6 +12,7 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
+    "sass": "^1.89.0",
     "vitepress": "^1.6.3"
   },
   "dependencies": {

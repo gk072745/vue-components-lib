@@ -1,0 +1,164 @@
+@import 'variables.scss';
+
+// Override VitePress default theme
+:root {
+  --vp-c-brand: #{$primary-color};
+  --vp-c-brand-light: #{$primary-light};
+  --vp-c-brand-lighter: #{$primary-subtle};
+  --vp-c-brand-dark: #{$primary-dark};
+  --vp-c-brand-darker: #{$primary-hover};
+  
+  --vp-c-sponsor: #{$accent-color};
+  
+  // Button overrides
+  --vp-button-brand-bg: #{$primary-color};
+  --vp-button-brand-hover-bg: #{$primary-hover};
+  --vp-button-brand-active-bg: #{$primary-dark};
+  
+  // Link colors
+  --vp-c-brand-1: #{$primary-color};
+  --vp-c-brand-2: #{$primary-dark};
+  --vp-c-brand-3: #{$primary-hover};
+}
+
+// Custom styling for better wrapping
+.vp-doc {
+  p, li {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    max-width: 100%;
+    white-space: normal;
+  }
+  
+  pre, code {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+  }
+  
+  a {
+    word-break: break-word;
+    display: inline-block;
+    max-width: 100%;
+    color: $primary-color;
+    
+    &:hover {
+      color: $primary-hover;
+    }
+  }
+  
+  // Highlight custom syntax
+  code {
+    color: $accent-color;
+  }
+  
+  // Make tables full width but scrollable on small screens
+  table {
+    width: 100%;
+    display: block;
+    overflow-x: auto;
+    
+    @media (min-width: $breakpoint-md) {
+      display: table;
+    }
+  }
+  
+  // Custom heading colors
+  h1, h2, h3 {
+    &:not(.title) {
+      color: $primary-dark;
+      border-bottom-color: $primary-subtle;
+    }
+  }
+  
+  // Interactive elements styling
+  button, .button {
+    background-color: $primary-color;
+    
+    &:hover {
+      background-color: $primary-hover;
+    }
+  }
+  
+  // Button variants
+  .button {
+    &.secondary {
+      background-color: $text-light;
+    }
+    
+    &.success {
+      background-color: $success-color;
+    }
+    
+    &.warning {
+      background-color: $warning-color;
+    }
+    
+    &.error {
+      background-color: $error-color;
+    }
+  }
+}
+
+// Demo container
+.demo-container {
+  padding: $space-lg;
+  border: 1px solid $border-color;
+  border-radius: 8px;
+  margin: $space-md 0;
+  background-color: $background-light;
+  
+  &:hover {
+    border-color: $primary-light;
+    box-shadow: 0 0 0 1px $primary-subtle;
+  }
+}
+
+// Status badges
+.badge {
+  display: inline-block;
+  border-radius: 9999px;
+  padding: $space-xs $space-sm;
+  font-size: 0.75rem;
+  font-weight: 500;
+  
+  &.primary {
+    background-color: $primary-subtle;
+    color: $primary-dark;
+  }
+  
+  &.warning {
+    background-color: lighten($warning-color, 30%);
+    color: darken($warning-color, 20%);
+  }
+}
+
+// API table styling
+.api-table {
+  th {
+    background-color: $primary-subtle;
+  }
+  
+  tr:nth-child(even) {
+    background-color: $background-light;
+  }
+  
+  td, th {
+    padding: $space-sm $space-md;
+  }
+}
+
+// Sidebar active items
+.sidebar-link.active {
+  color: $primary-color;
+  border-left-color: $primary-color;
+}
+
+// Custom nav
+.nav-bar {
+  .nav-links {
+    a:hover {
+      color: $primary-color;
+    }
+  }
+}
