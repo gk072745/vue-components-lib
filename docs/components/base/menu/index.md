@@ -1,8 +1,3 @@
-## Create Base Menu Documentation:
-
-**`docs/components/base/menu/index.md`**:
-
-```markdown
 # Menu Component
 
 A versatile base component for creating dropdowns, tooltips, popovers, and other overlay UI elements.
@@ -32,4 +27,3 @@ This is a **base component** - don't use it directly. Instead, use components bu
 
 [API Reference →](./api)
 [View Code →](./code)
-```

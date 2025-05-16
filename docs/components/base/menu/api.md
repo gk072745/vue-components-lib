@@ -1,141 +1,78 @@
-<pre><div class="relative group/copy rounded-lg"><div class=""><pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-markdown"><span><span class="token">#</span><span class="token"> Dropdown API Reference</span><span>
-</span></span><span>
-</span><span><span></span><span class="token">##</span><span class="token"> Props</span><span>
-</span></span><span>
-</span><span><span></span><span class="token table table-header-row">|</span><span class="token table table-header-row table-header"> Prop </span><span class="token table table-header-row">|</span><span class="token table table-header-row table-header"> Type </span><span class="token table table-header-row">|</span><span class="token table table-header-row table-header"> Default </span><span class="token table table-header-row">|</span><span class="token table table-header-row table-header"> Description </span><span class="token table table-header-row">|</span><span class="token table table-header-row">
-</span></span><span><span class="token table table-header-row"></span><span class="token table table-line">|</span><span class="token table table-line">------</span><span class="token table table-line">|</span><span class="token table table-line">------</span><span class="token table table-line">|</span><span class="token table table-line">---------</span><span class="token table table-line">|</span><span class="token table table-line">-------------</span><span class="token table table-line">|</span><span class="token table table-line">
-</span></span><span><span class="token table table-line"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows table-data code">`modelValue`</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows table-data code">`String / Number / Object / Array`</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows table-data code">`null`</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows table-data"> The selected value(s). Use with v-model </span><span class="token table table-data-rows">|</span><span class="token table table-data-rows">
-</span></span><span><span class="token table table-data-rows"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows table-data code">`items`</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows table-data code">`Array`</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows table-data code">`[]`</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows table-data"> Array of items to display in the dropdown </span><span class="token table table-data-rows">|</span><span class="token table table-data-rows">
-</span></span><span><span class="token table table-data-rows"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows table-data code">`label`</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows table-data code">`String`</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows table-data code">`'Select an option'`</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows table-data"> Label to show when no item is selected </span><span class="token table table-data-rows">|</span><span class="token table table-data-rows">
-</span></span><span><span class="token table table-data-rows"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows table-data code">`triggerType`</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows table-data code">`String`</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows table-data code">`'click'`</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows table-data"> How the dropdown is triggered. Options: </span><span class="token table table-data-rows table-data code">`'click'`</span><span class="token table table-data-rows table-data">, </span><span class="token table table-data-rows table-data code">`'hover'`</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows">
-</span></span><span><span class="token table table-data-rows"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows table-data code">`placement`</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows table-data code">`String`</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows table-data code">`'bottom-start'`</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows table-data"> Position of the dropdown relative to trigger </span><span class="token table table-data-rows">|</span><span class="token table table-data-rows">
-</span></span><span><span class="token table table-data-rows"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows table-data code">`offset`</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows table-data code">`Array`</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows table-data code">`[0, 5]`</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows table-data"> Offset from trigger element. Format: </span><span class="token table table-data-rows table-data code">`[x, y]`</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows">
-</span></span><span><span class="token table table-data-rows"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows table-data code">`closeOnOutsideClick`</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows table-data code">`Boolean`</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows table-data code">`true`</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows table-data"> Close dropdown when clicking outside </span><span class="token table table-data-rows">|</span><span class="token table table-data-rows">
-</span></span><span><span class="token table table-data-rows"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows table-data code">`closeOnEsc`</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows table-data code">`Boolean`</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows table-data code">`true`</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows table-data"> Close dropdown when pressing Escape key </span><span class="token table table-data-rows">|</span><span class="token table table-data-rows">
-</span></span><span><span class="token table table-data-rows"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows table-data code">`closeOnSelect`</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows table-data code">`Boolean`</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows table-data code">`true`</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows table-data"> Close dropdown after selecting an item </span><span class="token table table-data-rows">|</span><span class="token table table-data-rows">
-</span></span><span><span class="token table table-data-rows"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows table-data code">`multiple`</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows table-data code">`Boolean`</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows table-data code">`false`</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows table-data"> Allow multiple selections </span><span class="token table table-data-rows">|</span><span class="token table table-data-rows">
-</span></span><span><span class="token table table-data-rows"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows table-data code">`valueKey`</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows table-data code">`String`</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows table-data code">`'value'`</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows table-data"> Property name to use from objects for values </span><span class="token table table-data-rows">|</span><span class="token table table-data-rows">
-</span></span><span><span class="token table table-data-rows"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows table-data code">`textKey`</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows table-data code">`String`</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows table-data code">`'label'`</span><span class="token table table-data-rows table-data"></span><span class="token table table-data-rows">|</span><span class="token table table-data-rows table-data"> Property name to use from objects for display text </span><span class="token table table-data-rows">|</span><span class="token table table-data-rows">
-</span></span><span><span class="token table table-data-rows"></span><span>
-</span></span><span><span></span><span class="token">###</span><span class="token"> Item Format</span><span>
-</span></span><span>
-</span><span><span>Standard format for each item in the </span><span class="token code">`items`</span><span> array:
-</span></span><span>
-</span><span>```js
-</span><span>{
-</span><span>  label: 'Display Label',
-</span><span>  value: 'actual_value', 
-</span><span>  icon: '🔍',             // Optional
-</span><span>  disabled: false         // Optional
-</span><span>}</span></code></pre></div></div></pre>
+# Menu API Reference
 
-### Custom Data Structure
+## Props
 
-With custom `textKey` and `valueKey`:
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `triggerType` | String | `'click'` | How the menu is triggered. Options: `'click'`, `'hover'` |
+| `offset` | Array | `[0, 5]` | Offset from trigger element in rem units. Format: `[x, y]` |
+| `placement` | String | `'bottom'` | Menu placement relative to trigger. See placement options below |
+| `closeOnOutsideClick` | Boolean | `true` | Close menu when clicking outside |
+| `closeOnEsc` | Boolean | `true` | Close menu when pressing Escape key |
 
-<pre><div class="relative group/copy rounded-lg"><div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right"><div class="absolute right-0 h-8 px-2 items-center inline-flex"><button class="inline-flex
-  items-center
-  justify-center
-  relative
-  shrink-0
-  can-focus
-  select-none
-  disabled:pointer-events-none
-  disabled:opacity-50
-  disabled:shadow-none
-  disabled:drop-shadow-none text-text-300
-          border-transparent
-          transition
-          font-styrene
-          duration-300
-          ease-[cubic-bezier(0.165,0.85,0.45,1)]
-          hover:bg-bg-400
-          aria-pressed:bg-bg-400
-          aria-checked:bg-bg-400
-          aria-expanded:bg-bg-300
-          hover:text-text-100
-          aria-pressed:text-text-100
-          aria-checked:text-text-100
-          aria-expanded:text-text-100 h-8 w-8 rounded-md active:scale-95 backdrop-blur-md" type="button" aria-label="Copy to clipboard" data-state="closed"><div class="relative"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 256 256" class="transition-all opacity-100 scale-100"><path d="M200,32H163.74a47.92,47.92,0,0,0-71.48,0H56A16,16,0,0,0,40,48V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V48A16,16,0,0,0,200,32Zm-72,0a32,32,0,0,1,32,32H96A32,32,0,0,1,128,32Zm72,184H56V48H82.75A47.93,47.93,0,0,0,80,64v8a8,8,0,0,0,8,8h80a8,8,0,0,0,8-8V64a47.93,47.93,0,0,0-2.75-16H200Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 256 256" class="absolute top-0 left-0 transition-all opacity-0 scale-50"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"></path></svg></div></button></div></div><div class="text-text-500 text-xs p-3.5 pb-0">js</div><div class=""><pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-js"><span><span class="token">// Component setup</span><span>
-</span></span><span><span></span><span class="token"><</span><span class="token maybe-class-name">ODropdown</span><span>
-</span></span><span><span>  v</span><span class="token">-</span><span>model</span><span class="token">=</span><span class="token">"selected"</span><span>
-</span></span><span><span></span><span class="token">:</span><span>items</span><span class="token">=</span><span class="token">"users"</span><span>
-</span></span><span><span>  textKey</span><span class="token">=</span><span class="token">"fullName"</span><span>
-</span></span><span><span>  valueKey</span><span class="token">=</span><span class="token">"id"</span><span>
-</span></span><span><span></span><span class="token">/</span><span class="token">></span><span>
-</span></span><span>
-</span><span><span></span><span class="token">// Data</span><span>
-</span></span><span><span></span><span class="token">const</span><span> users </span><span class="token">=</span><span></span><span class="token">[</span><span>
-</span></span><span><span></span><span class="token">{</span><span></span><span class="token literal-property">id</span><span class="token">:</span><span></span><span class="token">1</span><span class="token">,</span><span></span><span class="token literal-property">fullName</span><span class="token">:</span><span></span><span class="token">"John Doe"</span><span class="token">,</span><span></span><span class="token literal-property">email</span><span class="token">:</span><span></span><span class="token">"john@example.com"</span><span></span><span class="token">}</span><span class="token">,</span><span>
-</span></span><span><span></span><span class="token">{</span><span></span><span class="token literal-property">id</span><span class="token">:</span><span></span><span class="token">2</span><span class="token">,</span><span></span><span class="token literal-property">fullName</span><span class="token">:</span><span></span><span class="token">"Jane Smith"</span><span class="token">,</span><span></span><span class="token literal-property">email</span><span class="token">:</span><span></span><span class="token">"jane@example.com"</span><span></span><span class="token">}</span><span>
-</span></span><span><span></span><span class="token">]</span></span></code></pre></div></div></pre>
+### Placement Options
+
+- `'top'` - Above the trigger, centered
+- `'bottom'` - Below the trigger, centered  
+- `'left'` - Left of the trigger, centered
+- `'right'` - Right of the trigger, centered
+- `'top-start'` - Above the trigger, aligned to start
+- `'top-end'` - Above the trigger, aligned to end
+- `'bottom-start'` - Below the trigger, aligned to start
+- `'bottom-end'` - Below the trigger, aligned to end
 
 ## Events
 
-<pre class="font-styrene border-border-100/50 overflow-x-scroll w-full rounded border-[0.5px] shadow-[0_2px_12px_hsl(var(--always-black)/5%)]"><table class="bg-bg-100 min-w-full border-separate border-spacing-0 text-sm leading-[1.88888] whitespace-normal"><thead class="border-b-border-100/50 border-b-[0.5px] text-left"><tr class="[tbody>&]:odd:bg-bg-500/10"><th class="text-text-000 [&:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&:not(:first-child)]:border-l-[0.5px]">Event</th><th class="text-text-000 [&:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&:not(:first-child)]:border-l-[0.5px]">Payload</th><th class="text-text-000 [&:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&:not(:first-child)]:border-l-[0.5px]">Description</th></tr></thead><tbody><tr class="[tbody>&]:odd:bg-bg-500/10"><td class="border-t-border-100/50 [&:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&:not(:first-child)]:border-l-[0.5px]"><code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">update:modelValue</code></td><td class="border-t-border-100/50 [&:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&:not(:first-child)]:border-l-[0.5px]"><code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">value</code></td><td class="border-t-border-100/50 [&:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&:not(:first-child)]:border-l-[0.5px]">Emitted when the selected value changes</td></tr><tr class="[tbody>&]:odd:bg-bg-500/10"><td class="border-t-border-100/50 [&:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&:not(:first-child)]:border-l-[0.5px]"><code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">change</code></td><td class="border-t-border-100/50 [&:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&:not(:first-child)]:border-l-[0.5px]"><code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">value</code></td><td class="border-t-border-100/50 [&:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&:not(:first-child)]:border-l-[0.5px]">Emitted when the selected value changes</td></tr><tr class="[tbody>&]:odd:bg-bg-500/10"><td class="border-t-border-100/50 [&:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&:not(:first-child)]:border-l-[0.5px]"><code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">select</code></td><td class="border-t-border-100/50 [&:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&:not(:first-child)]:border-l-[0.5px]"><code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">item</code></td><td class="border-t-border-100/50 [&:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&:not(:first-child)]:border-l-[0.5px]">Emitted when an item is selected</td></tr><tr class="[tbody>&]:odd:bg-bg-500/10"><td class="border-t-border-100/50 [&:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&:not(:first-child)]:border-l-[0.5px]"><code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">open</code></td><td class="border-t-border-100/50 [&:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&:not(:first-child)]:border-l-[0.5px]">-</td><td class="border-t-border-100/50 [&:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&:not(:first-child)]:border-l-[0.5px]">Emitted when dropdown opens</td></tr><tr class="[tbody>&]:odd:bg-bg-500/10"><td class="border-t-border-100/50 [&:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&:not(:first-child)]:border-l-[0.5px]"><code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">close</code></td><td class="border-t-border-100/50 [&:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&:not(:first-child)]:border-l-[0.5px]">-</td><td class="border-t-border-100/50 [&:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&:not(:first-child)]:border-l-[0.5px]">Emitted when dropdown closes</td></tr></tbody></table></pre>
+| Event | Payload | Description |
+|-------|---------|-------------|
+| `open` | - | Emitted when menu opens |
+| `close` | - | Emitted when menu closes |
 
 ## Slots
 
-<pre class="font-styrene border-border-100/50 overflow-x-scroll w-full rounded border-[0.5px] shadow-[0_2px_12px_hsl(var(--always-black)/5%)]"><table class="bg-bg-100 min-w-full border-separate border-spacing-0 text-sm leading-[1.88888] whitespace-normal"><thead class="border-b-border-100/50 border-b-[0.5px] text-left"><tr class="[tbody>&]:odd:bg-bg-500/10"><th class="text-text-000 [&:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&:not(:first-child)]:border-l-[0.5px]">Slot</th><th class="text-text-000 [&:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&:not(:first-child)]:border-l-[0.5px]">Props</th><th class="text-text-000 [&:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&:not(:first-child)]:border-l-[0.5px]">Description</th></tr></thead><tbody><tr class="[tbody>&]:odd:bg-bg-500/10"><td class="border-t-border-100/50 [&:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&:not(:first-child)]:border-l-[0.5px]"><code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">trigger</code></td><td class="border-t-border-100/50 [&:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&:not(:first-child)]:border-l-[0.5px]">-</td><td class="border-t-border-100/50 [&:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&:not(:first-child)]:border-l-[0.5px]">Custom content for the dropdown trigger</td></tr><tr class="[tbody>&]:odd:bg-bg-500/10"><td class="border-t-border-100/50 [&:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&:not(:first-child)]:border-l-[0.5px]"><code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">default</code></td><td class="border-t-border-100/50 [&:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&:not(:first-child)]:border-l-[0.5px]">-</td><td class="border-t-border-100/50 [&:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&:not(:first-child)]:border-l-[0.5px]">Custom content for the entire dropdown list</td></tr><tr class="[tbody>&]:odd:bg-bg-500/10"><td class="border-t-border-100/50 [&:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&:not(:first-child)]:border-l-[0.5px]"><code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">item</code></td><td class="border-t-border-100/50 [&:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&:not(:first-child)]:border-l-[0.5px]"><code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">{ item, index, active }</code></td><td class="border-t-border-100/50 [&:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&:not(:first-child)]:border-l-[0.5px]">Custom template for individual items</td></tr></tbody></table></pre>
+| Slot | Description |
+|------|-------------|
+| `trigger` | The element that triggers the menu |
+| `content` | The menu content to display |
 
 ## Exposed Methods
 
 The component exposes these methods via template refs:
 
-<pre class="font-styrene border-border-100/50 overflow-x-scroll w-full rounded border-[0.5px] shadow-[0_2px_12px_hsl(var(--always-black)/5%)]"><table class="bg-bg-100 min-w-full border-separate border-spacing-0 text-sm leading-[1.88888] whitespace-normal"><thead class="border-b-border-100/50 border-b-[0.5px] text-left"><tr class="[tbody>&]:odd:bg-bg-500/10"><th class="text-text-000 [&:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&:not(:first-child)]:border-l-[0.5px]">Method</th><th class="text-text-000 [&:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&:not(:first-child)]:border-l-[0.5px]">Description</th></tr></thead><tbody><tr class="[tbody>&]:odd:bg-bg-500/10"><td class="border-t-border-100/50 [&:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&:not(:first-child)]:border-l-[0.5px]"><code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">openDropdown()</code></td><td class="border-t-border-100/50 [&:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&:not(:first-child)]:border-l-[0.5px]">Programmatically open the dropdown</td></tr><tr class="[tbody>&]:odd:bg-bg-500/10"><td class="border-t-border-100/50 [&:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&:not(:first-child)]:border-l-[0.5px]"><code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">closeDropdown()</code></td><td class="border-t-border-100/50 [&:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&:not(:first-child)]:border-l-[0.5px]">Programmatically close the dropdown</td></tr><tr class="[tbody>&]:odd:bg-bg-500/10"><td class="border-t-border-100/50 [&:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&:not(:first-child)]:border-l-[0.5px]"><code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">toggleDropdown()</code></td><td class="border-t-border-100/50 [&:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&:not(:first-child)]:border-l-[0.5px]">Toggle the dropdown open/closed state</td></tr></tbody></table></pre>
+| Method | Description |
+|--------|-------------|
+| `openMenu()` | Programmatically open the menu |
+| `closeMenu()` | Programmatically close the menu |
+| `toggleMenu()` | Toggle the menu open/closed state |
 
 ### Example Usage
 
-<pre><div class="relative group/copy rounded-lg"><div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right"><div class="absolute right-0 h-8 px-2 items-center inline-flex"><button class="inline-flex
-  items-center
-  justify-center
-  relative
-  shrink-0
-  can-focus
-  select-none
-  disabled:pointer-events-none
-  disabled:opacity-50
-  disabled:shadow-none
-  disabled:drop-shadow-none text-text-300
-          border-transparent
-          transition
-          font-styrene
-          duration-300
-          ease-[cubic-bezier(0.165,0.85,0.45,1)]
-          hover:bg-bg-400
-          aria-pressed:bg-bg-400
-          aria-checked:bg-bg-400
-          aria-expanded:bg-bg-300
-          hover:text-text-100
-          aria-pressed:text-text-100
-          aria-checked:text-text-100
-          aria-expanded:text-text-100 h-8 w-8 rounded-md active:scale-95 backdrop-blur-md" type="button" aria-label="Copy to clipboard" data-state="closed"><div class="relative"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 256 256" class="transition-all opacity-100 scale-100"><path d="M200,32H163.74a47.92,47.92,0,0,0-71.48,0H56A16,16,0,0,0,40,48V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V48A16,16,0,0,0,200,32Zm-72,0a32,32,0,0,1,32,32H96A32,32,0,0,1,128,32Zm72,184H56V48H82.75A47.93,47.93,0,0,0,80,64v8a8,8,0,0,0,8,8h80a8,8,0,0,0,8-8V64a47.93,47.93,0,0,0-2.75-16H200Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 256 256" class="absolute top-0 left-0 transition-all opacity-0 scale-50"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"></path></svg></div></button></div></div><div class="text-text-500 text-xs p-3.5 pb-0">vue</div><div class=""><pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-vue"><span><span><template>
-</span></span><span>  <ODropdown 
-</span><span>    ref="dropdownRef"
-</span><span>    v-model="selected"
-</span><span>    :items="options"
-</span><span>    @change="handleChange"
-</span><span>  >
-</span><span>    <template #item="{ item, active }">
-</span><span>      <div :class="{ 'custom-active': active }">
-</span><span>        {{ item.label }}
-</span><span>      </div>
-</span><span>    </template>
-</span><span>  </ODropdown>
-</span><span></template>
-</span><span>
-</span><span><script setup>
-</span><span>import { ref } from 'vue'
-</span><span>
-</span><span>const dropdownRef = ref(null)
-</span><span>const selected = ref(null)
-</span><span>const options = [
-</span><span>  { label: 'Option 1', value: 1 },
-</span><span>  { label: 'Option 2', value: 2 }
-</span><span>]
-</span><span>
-</span><span>// Programmatic control
-</span><span>const openDropdown = () => {
-</span><span>  dropdownRef.value.openDropdown()
-</span><span>}
-</span><span></script></span></code></pre></div></div></pre>
+```vue
+<template>
+  <OMenu 
+    ref="menuRef"
+    trigger-type="click"
+    placement="bottom-start"
+    @open="handleOpen"
+  >
+    <template #trigger>
+      <button>Open Menu</button>
+    </template>
+    <template #content>
+      <div class="menu-items">
+        <!-- Menu items -->
+      </div>
+    </template>
+  </OMenu>
+</template>
+
+<script setup>
+import { ref } from 'vue'
+
+const menuRef = ref(null)
+
+// Programmatic control
+const openMenu = () => {
+  menuRef.value.openMenu()
+}
+</script>

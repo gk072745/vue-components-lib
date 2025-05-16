@@ -1,99 +1,79 @@
-
-# Dropdown Component Code
+# Menu Component Code
 
 ::: warning Dependencies
 This component requires:
 
 - Vue 3 with Composition API
-- [OMenu](/components/base/menu/) component
+- App.vue with REM conversion utilities (`convertRemToPixels`, `remToPixel`)
   :::
 
 ## Full Component Code
 
 ```vue
 <template>
-  <OMenu
-    ref="menuRef"
-    :triggerType="triggerType"
-    :placement="placement"
-    :offset="offset"
-    :closeOnOutsideClick="closeOnOutsideClick"
-    :closeOnEsc="closeOnEsc"
-    @open="$emit('open')"
-    @close="$emit('close')"
+  <div
+    class="custom-menu-container"
+    ref="menuContainer"
+    tabindex="0"
+    @focusin="handleFocusIn"
+    @focusout="handleFocusOut"
   >
-    <!-- Dropdown trigger -->
-    <template #trigger>
-      <div class="o-dropdown-trigger" :class="{ 'o-dropdown-trigger--active': isOpen }">
-        <slot name="trigger">
-          <button class="o-dropdown-button">
-            <span class="o-dropdown-selected">
-              {{ displayLabel }}
-            </span>
-            <span class="o-dropdown-arrow" :class="{ 'o-dropdown-arrow--open': isOpen }">
-              ▼
-            </span>
-          </button>
-        </slot>
-      </div>
-    </template>
+    <!-- Trigger element using a slot -->
+    <div
+      ref="triggerEl"
+      @click="triggerType === 'click' ? toggleMenu() : null"
+      @mouseenter="triggerType === 'hover' ? openMenu() : null"
+      @mouseleave="triggerType === 'hover' ? closeMenu() : null"
+    >
+      <slot name="trigger"></slot>
+    </div>
 
-    <!-- Dropdown content -->
-    <template #content>
-      <div class="o-dropdown-content">
-        <slot>
-          <ul class="o-dropdown-list">
-            <li
-              v-for="(item, index) in items"
-              :key="index"
-              class="o-dropdown-item"
-              :class="{
-                'o-dropdown-item--active': isItemActive(item),
-                'o-dropdown-item--disabled': item.disabled,
-              }"
-              @click="!item.disabled && selectItem(item)"
-            >
-              <slot name="item" :item="item" :index="index" :active="isItemActive(item)">
-                <span v-if="item.icon" class="o-dropdown-item-icon">{{ item.icon }}</span>
-                <span class="o-dropdown-item-label">{{ getItemText(item) }}</span>
-              </slot>
-            </li>
-          </ul>
-        </slot>
-      </div>
-    </template>
-  </OMenu>
+    <!-- Menu content using teleport to move it to body for better positioning -->
+    <Teleport to="body">
+      <Transition name="menu-fade">
+        <div
+          v-if="isOpen"
+          ref="menuEl"
+          class="menu-content"
+          :style="menuStyle"
+          @mouseenter="triggerType === 'hover' ? openMenu() : null"
+          @mouseleave="triggerType === 'hover' ? closeMenu() : null"
+        >
+          <slot name="content"></slot>
+        </div>
+      </Transition>
+    </Teleport>
+  </div>
 </template>
 
 <script setup>
-import { ref, computed, watch } from 'vue'
-import OMenu from './OMenu.vue'
+import { ref, computed, onMounted, onUnmounted, watch, nextTick, inject } from 'vue'
 
+// Props
 const props = defineProps({
-  modelValue: {
-    type: [String, Number, Object, Array],
-    default: null,
-  },
-  items: {
-    type: Array,
-    default: () => [],
-  },
-  label: {
-    type: String,
-    default: 'Select an option',
-  },
   triggerType: {
     type: String,
-    default: 'click',
+    default: 'click', // 'click' or 'hover'
     validator: (value) => ['click', 'hover'].includes(value),
-  },
-  placement: {
-    type: String,
-    default: 'bottom-start',
   },
   offset: {
     type: Array,
-    default: () => [0, 5],
+    default: () => [0, 5], // [x, y] offset
+  },
+  placement: {
+    type: String,
+    default: 'bottom', // 'top', 'bottom', 'left', 'right'
+    validator: (value) =>
+      [
+        'top',
+        'bottom',
+        'left',
+        'right',
+        'top-start',
+        'top-end',
+        'bottom-start',
+        'bottom-end',
+      ].includes(value),
   },
   closeOnOutsideClick: {
     type: Boolean,
@@ -103,229 +83,318 @@ const props = defineProps({
     type: Boolean,
     default: true,
   },
-  closeOnSelect: {
-    type: Boolean,
-    default: true,
-  },
-  multiple: {
-    type: Boolean,
-    default: false,
-  },
-  valueKey: {
-    type: String,
-    default: 'value',
-  },
-  textKey: {
-    type: String,
-    default: 'label',
-  },
 })
 
-const emit = defineEmits(['update:modelValue', 'change', 'select', 'open', 'close'])
+// Emits
+const emit = defineEmits(['open', 'close'])
 
-const menuRef = ref(null)
-const isOpen = computed(() => menuRef.value?.isOpen || false)
+// Refs
+const menuContainer = ref(null)
+const triggerEl = ref(null)
+const menuEl = ref(null)
+const isOpen = ref(false)
+const hasFocus = ref(false)
+const timeoutId = ref(null)
 
-// Get text value from item
-const getItemText = (item) => {
-  if (typeof item === 'object' && item !== null) {
-    return item[props.textKey] || item.toString()
+// Computed
+const menuStyle = computed(() => {
+  if (!isOpen.value || !triggerEl.value) {
+    return { display: 'none' }
   }
-  return item.toString()
-}
 
-// Get value from item
-const getItemValue = (item) => {
-  if (typeof item === 'object' && item !== null) {
-    return item[props.valueKey]
+  return {
+    position: 'absolute',
+    ...calculatePosition(),
   }
-  return item
-}
-
-// Computed for display label
-const displayLabel = computed(() => {
-  if (props.multiple && Array.isArray(props.modelValue) && props.modelValue.length > 0) {
-    // Show count for multiple selections
-    if (props.modelValue.length === 1) {
-      // For a single selection in multiple mode, show the text
-      const selectedItem = props.items.find(item => 
-        getItemValue(item) === (typeof props.modelValue[0] === 'object' 
-          ? props.modelValue[0][props.valueKey] 
-          : props.modelValue[0])
-      )
-      return selectedItem ? getItemText(selectedItem) : props.label
-    }
-    return `${props.modelValue.length} selected`
-  }
-  
-  if (!props.multiple && props.modelValue !== null) {
-    // Find the selected item and display its text
-    const selectedItem = props.items.find(item => 
-      getItemValue(item) === (typeof props.modelValue === 'object' 
-        ? props.modelValue[props.valueKey] 
-        : props.modelValue)
-    )
-    return selectedItem ? getItemText(selectedItem) : props.label
-  }
-  
-  return props.label
 })
 
 // Methods
-const isItemActive = (item) => {
-  const itemValue = getItemValue(item)
-  
-  if (props.multiple && Array.isArray(props.modelValue)) {
-    return props.modelValue.some(val => 
-      typeof val === 'object' ? val[props.valueKey] === itemValue : val === itemValue
-    )
+const toggleMenu = () => {
+  isOpen.value = !isOpen.value
+
+  if (isOpen.value) {
+    emit('open')
+    nextTick(updatePosition)
+    // Focus the menu container when opening
+    nextTick(() => {
+      if (menuContainer.value) {
+        menuContainer.value.focus()
+      }
+    })
+  } else {
+    emit('close')
   }
-  
-  if (typeof props.modelValue === 'object' && props.modelValue !== null) {
-    return props.modelValue[props.valueKey] === itemValue
-  }
-  
-  return props.modelValue === itemValue
 }
 
-const selectItem = (item) => {
-  if (item.disabled) return
-  
-  const itemValue = getItemValue(item)
-  let newValue = itemValue
-  
-  // Handle multiple selections
-  if (props.multiple) {
-    const currentValue = Array.isArray(props.modelValue) ? [...props.modelValue] : []
-    const existingIndex = currentValue.findIndex(val => 
-      typeof val === 'object' ? val[props.valueKey] === itemValue : val === itemValue
-    )
-  
-    if (existingIndex >= 0) {
-      currentValue.splice(existingIndex, 1)
-    } else {
-      currentValue.push(itemValue)
+const openMenu = () => {
+  if (!isOpen.value) {
+    isOpen.value = true
+    emit('open')
+    nextTick(updatePosition)
+
+    // Focus the menu container when opening
+    nextTick(() => {
+      if (menuContainer.value) {
+        menuContainer.value.focus()
+      }
+    })
+  }
+}
+
+const closeMenu = () => {
+  if (isOpen.value) {
+    isOpen.value = false
+    emit('close')
+  }
+}
+
+const calculatePosition = () => {
+  if (!triggerEl.value) return {}
+
+  const triggerRect = triggerEl.value.getBoundingClientRect()
+  const scrollTop = window.scrollY || document.documentElement.scrollTop
+  const scrollLeft = window.scrollX || document.documentElement.scrollLeft
+
+  // Use the injected rem-to-pixel conversion (fallback to document calculation if not available)
+  const convertRemToPixels = inject('convertRemToPixels', null)
+  const remToPixel = inject('remToPixel', ref(16))
+
+  // Convert rem offsets to pixels
+  const offsetX = convertRemToPixels
+    ? convertRemToPixels(props.offset[0])
+    : props.offset[0] * parseInt(getComputedStyle(document.documentElement).fontSize)
+  const offsetY = convertRemToPixels
+    ? convertRemToPixels(props.offset[1])
+    : props.offset[1] * parseInt(getComputedStyle(document.documentElement).fontSize)
+
+  const positions = {
+    bottom: {
+      top: `${triggerRect.bottom + scrollTop + offsetY}px`,
+      left: `${triggerRect.left + scrollLeft + offsetX}px`,
+    },
+    top: {
+      top: `${triggerRect.top + scrollTop - (menuEl.value?.offsetHeight || 0) - offsetY}px`,
+      left: `${triggerRect.left + scrollLeft + offsetX}px`,
+    },
+    right: {
+      top: `${triggerRect.top + scrollTop + offsetY}px`,
+      left: `${triggerRect.right + scrollLeft + offsetX}px`,
+    },
+    left: {
+      top: `${triggerRect.top + scrollTop + offsetY}px`,
+      left: `${triggerRect.left + scrollLeft - (menuEl.value?.offsetWidth || 0) - offsetX}px`,
+    },
+    'bottom-start': {
+      top: `${triggerRect.bottom + scrollTop + offsetY}px`,
+      left: `${triggerRect.left + scrollLeft + offsetX}px`,
+    },
+    'bottom-end': {
+      top: `${triggerRect.bottom + scrollTop + offsetY}px`,
+      left: `${triggerRect.right + scrollLeft - (menuEl.value?.offsetWidth || 0) - offsetX}px`,
+    },
+    'top-start': {
+      top: `${triggerRect.top + scrollTop - (menuEl.value?.offsetHeight || 0) - offsetY}px`,
+      left: `${triggerRect.left + scrollLeft + offsetX}px`,
+    },
+    'top-end': {
+      top: `${triggerRect.top + scrollTop - (menuEl.value?.offsetHeight || 0) - offsetY}px`,
+      left: `${triggerRect.right + scrollLeft - (menuEl.value?.offsetWidth || 0) - offsetX}px`,
+    },
+  }
+
+  return positions[props.placement] || positions['bottom']
+}
+
+const updatePosition = () => {
+  if (menuEl.value && isOpen.value) {
+    const style = calculatePosition()
+    Object.assign(menuEl.value.style, style)
+
+    // Check for overflow and adjust if needed
+    nextTick(() => {
+      if (!menuEl.value) return
+
+      const menuRect = menuEl.value.getBoundingClientRect()
+      const viewportWidth = window.innerWidth
+      const viewportHeight = window.innerHeight
+
+      // Adjust horizontal position if overflowing
+      if (menuRect.right > viewportWidth) {
+        // Get the safe margin in pixels using rem conversion (0.625rem default)
+        const convertRemToPixels = inject('convertRemToPixels', null)
+        const safeMargin = convertRemToPixels
+          ? convertRemToPixels(0.625)
+          : 0.625 * parseInt(getComputedStyle(document.documentElement).fontSize)
+
+        menuEl.value.style.left = `${viewportWidth - menuRect.width - safeMargin}px`
+      }
+
+      // Adjust vertical position if overflowing
+      if (menuRect.bottom > viewportHeight) {
+        // Get the safe margin in pixels using rem conversion (0.625rem default)
+        const convertRemToPixels = inject('convertRemToPixels', null)
+        const safeMargin = convertRemToPixels
+          ? convertRemToPixels(0.625)
+          : 0.625 * parseInt(getComputedStyle(document.documentElement).fontSize)
+
+        menuEl.value.style.top = `${viewportHeight - menuRect.height - safeMargin}px`
+      }
+    })
+  }
+}
+
+// Focus handling
+const handleFocusIn = () => {
+  hasFocus.value = true
+
+  // Clear any pending timeout for close on focus out
+  if (timeoutId.value) {
+    clearTimeout(timeoutId.value)
+    timeoutId.value = null
+  }
+}
+
+const handleFocusOut = (event) => {
+  // Use a timeout to check if focus moved to an element inside our component
+  // This helps with the focus moving from one element to another within the menu
+  timeoutId.value = setTimeout(() => {
+    const newFocusElement = document.activeElement
+    const menuElement = menuEl.value
+    const containerElement = menuContainer.value
+
+    // Check if the new focus is within our component or the menu
+    if (
+      containerElement &&
+      !containerElement.contains(newFocusElement) &&
+      menuElement &&
+      !menuElement.contains(newFocusElement)
+    ) {
+      hasFocus.value = false
+
+      // Only close if we are configured to close on outside clicks
+      if (props.closeOnOutsideClick) {
+        closeMenu()
+      }
     }
-  
-    newValue = currentValue
+  }, 0)
+}
+
+// Handle clicks outside the menu
+const handleOutsideClick = (event) => {
+  if (
+    props.closeOnOutsideClick &&
+    isOpen.value &&
+    menuEl.value &&
+    triggerEl.value &&
+    !menuEl.value.contains(event.target) &&
+    !triggerEl.value.contains(event.target) &&
+    !menuContainer.value.contains(event.target)
+  ) {
+    closeMenu()
   }
-  
-  emit('update:modelValue', newValue)
-  emit('change', newValue)
-  emit('select', item)
-  
-  if (props.closeOnSelect && !props.multiple) {
-    menuRef.value?.closeMenu()
+}
+
+// Handle ESC key press
+const handleKeyDown = (event) => {
+  if (props.closeOnEsc && isOpen.value && event.key === 'Escape') {
+    closeMenu()
+
+    // Return focus to the trigger
+    if (triggerEl.value) {
+      const focusableEl = triggerEl.value.querySelector(
+        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+      )
+      if (focusableEl) {
+        focusableEl.focus()
+      } else {
+        triggerEl.value.focus()
+      }
+    }
   }
 }
 
-// Public methods exposed
-const openDropdown = () => {
-  menuRef.value?.openMenu()
+// Handle window resize to update position
+const handleResize = () => {
+  if (isOpen.value) {
+    updatePosition()
+  }
 }
 
-const closeDropdown = () => {
-  menuRef.value?.closeMenu()
+// Handle scroll to update position
+const handleScroll = () => {
+  if (isOpen.value) {
+    updatePosition()
+  }
 }
 
-const toggleDropdown = () => {
-  menuRef.value?.toggleMenu()
-}
+// Lifecycle hooks
+onMounted(() => {
+  document.addEventListener('click', handleOutsideClick)
+  document.addEventListener('keydown', handleKeyDown)
+  window.addEventListener('resize', handleResize)
+  window.addEventListener('scroll', handleScroll)
+})
 
-// Expose methods
+onUnmounted(() => {
+  document.removeEventListener('click', handleOutsideClick)
+  document.removeEventListener('keydown', handleKeyDown)
+  window.removeEventListener('resize', handleResize)
+  window.removeEventListener('scroll', handleScroll)
+
+  // Clear any pending timeouts
+  if (timeoutId.value) {
+    clearTimeout(timeoutId.value)
+  }
+})
+
+// Watch for changes in placement to update position
+watch(
+  () => props.placement,
+  () => {
+    if (isOpen.value) {
+      nextTick(updatePosition)
+    }
+  },
+)
+
+// Expose methods for parent component
 defineExpose({
-  openDropdown,
-  closeDropdown,
-  toggleDropdown,
   isOpen,
+  openMenu,
+  closeMenu,
+  toggleMenu,
 })
 </script>
 
 <style scoped>
-.o-dropdown-trigger {
+.custom-menu-container {
+  position: relative;
   display: inline-block;
-  cursor: pointer;
+  outline: none; /* Remove the focus outline on the container */
 }
 
-.o-dropdown-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.5rem 1rem;
+.menu-content {
+  z-index: 10;
   background-color: white;
-  border: 1px solid #d1d5db;
   border-radius: 0.25rem;
-  font-size: 0.875rem;
-  cursor: pointer;
-  outline: none;
-  min-width: 10rem;
+  box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.15);
+  padding: 0.5rem 0;
+  min-width: 7.5rem;
+  max-height: 18.75rem;
+  overflow-y: auto;
 }
 
-.o-dropdown-button:hover {
-  border-color: #9ca3af;
+.menu-fade-enter-active,
+.menu-fade-leave-active {
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
 }
 
-.o-dropdown-trigger--active .o-dropdown-button {
-  border-color: #8B5CF6;
-  box-shadow: 0 0 0 1px #8B5CF6;
-}
-
-.o-dropdown-selected {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  flex: 1;
-  text-align: left;
-}
-
-.o-dropdown-arrow {
-  margin-left: 0.5rem;
-  font-size: 0.75rem;
-  transition: transform 0.2s ease;
-}
-
-.o-dropdown-arrow--open {
-  transform: rotate(180deg);
-}
-
-.o-dropdown-content {
-  min-width: 10rem;
-}
-
-.o-dropdown-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.o-dropdown-item {
-  display: flex;
-  align-items: center;
-  padding: 0.5rem 1rem;
-  cursor: pointer;
-  transition: background-color 0.2s, color 0.2s;
-}
-
-.o-dropdown-item:hover:not(.o-dropdown-item--disabled) {
-  background-color: #EDE9FE;
-  color: #6D28D9;
-}
-
-.o-dropdown-item--active {
-  background-color: #EDE9FE;
-  color: #8B5CF6;
-  font-weight: 500;
-}
-
-.o-dropdown-item--disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.o-dropdown-item-icon {
-  margin-right: 0.5rem;
-  display: inline-flex;
-  align-items: center;
+.menu-fade-enter-from,
+.menu-fade-leave-to {
+  opacity: 0;
+  transform: translateY(10px);
 }
 </style>
 ```
