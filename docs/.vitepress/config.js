@@ -95,6 +95,16 @@ export default {
               ]
             },
             {
+              text: 'Checkbox',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/checkbox/' },
+                { text: 'API Reference', link: '/components/checkbox/api' },
+                { text: 'Code', link: '/components/checkbox/code' },
+                { text: 'Demo', link: '/components/checkbox/demo' }
+              ]
+            },
+            {
               text: 'FileInput',
               collapsed: true,
               items: [
