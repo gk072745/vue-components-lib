@@ -37,14 +37,14 @@ Input with validation rules.
 </template>
 ```
 
-`<OInput
+<OInput
   label="Email"
   placeholder="Enter your email"
   :rules="[
     { rule: 'required', message: 'Email is required' },
     { rule: 'email', message: 'Please enter a valid email' }
   ]"
-/>`
+/>
 
 ## Input with Prepend and Append
 
@@ -73,14 +73,14 @@ Input with prepend and append elements.
   placeholder="Enter price"
   :prepend="true"
   :append="true"
-
+>
   <template #prepend>
-    `<div style="padding: 0 8px;">`$`</div>`
-  `</template>`
+    <div style="padding: 0 8px;">$</div>
+  </template>
   <template #append>
-    `<div style="padding: 0 8px;">`.00`</div>`
-  `</template>`
-`</OInput>`
+    <div style="padding: 0 8px;">.00</div>
+  </template>
+</OInput>
 
 ## Clearable Input
 
@@ -96,11 +96,11 @@ Input with a clear button.
 </template>
 ```
 
-`<OInput
+<OInput
   label="Search"
   placeholder="Search..."
   :clearable="true"
-/>`
+/>
 
 ## Password Input
 
@@ -115,7 +115,7 @@ Input for password with toggle visibility.
     :appendInner="true"
   >
     <template #append-inner="{ props: { changeInternalType, internalType } }">
-      <button 
+      <button
         @click="() => changeInternalType(internalType === 'password' ? 'text' : 'password')"
         style="background: none; border: none; cursor: pointer; padding: 0 8px;"
       >
@@ -131,16 +131,16 @@ Input for password with toggle visibility.
   placeholder="Enter your password"
   type="password"
   :appendInner="true"
-
+>
   <template #append-inner="{ props: { changeInternalType, internalType } }">
     <button
       @click="() => changeInternalType(internalType === 'password' ? 'text' : 'password')"
       style="background: none; border: none; cursor: pointer; padding: 0 8px;"
     >
       {{ internalType === 'password' ? 'Show' : 'Hide' }}
-    `</button>`
-  `</template>`
-`</OInput>`
+    </button>
+  </template>
+</OInput>
 
 ## Disabled and Readonly Inputs
 
@@ -155,7 +155,7 @@ Inputs in disabled and readonly states.
       :disabled="true"
       value="Disabled value"
     />
-  
+
     <OInput
       label="Readonly Input"
       placeholder="This input is readonly"
@@ -182,12 +182,12 @@ Inputs in disabled and readonly states.
     value="Disabled value"
   />
 
-  `<OInput
+  <OInput
     label="Readonly Input"
     placeholder="This input is readonly"
     :readonly="true"
     value="Readonly value"
-  />`
+  />
 
 </div>
 
@@ -214,61 +214,13 @@ Input with a hint message.
 </template>
 ```
 
-`<OInput
+<OInput
   label="Username"
   placeholder="Enter your username"
   hint="Username must be between 3-20 characters"
   :persistentHint="true"
-/>`
+/>
 
-## Input Types
-
-Different types of inputs.
-
-```vue
-<template>
-  <div class="input-group">
-    <OInput
-      label="Number Input"
-      placeholder="Enter a number"
-      type="number"
-    />
-  
-    <OInput
-      label="Date Input"
-      placeholder="Select a date"
-      type="date"
-    />
-  
-    <OInput
-      label="Color Input"
-      placeholder="Select a color"
-      type="color"
-    />
-  </div>
-</template>
-```
-
-<div class="input-group">
-  <OInput
-    label="Number Input"
-    placeholder="Enter a number"
-    type="number"
-  />
-
-  `<OInput
-    label="Date Input"
-    placeholder="Select a date"
-    type="date"
-  />`
-
-  `<OInput
-    label="Color Input"
-    placeholder="Select a color"
-    type="color"
-  />`
-
-</div>
 
 ## Form Example
 
@@ -283,14 +235,14 @@ A complete form using multiple inputs.
       placeholder="Enter your first name"
       :rules="[{ rule: 'required', message: 'First name is required' }]"
     />
-  
+
     <OInput
       v-model="form.lastName"
       label="Last Name"
       placeholder="Enter your last name"
       :rules="[{ rule: 'required', message: 'Last name is required' }]"
     />
-  
+
     <OInput
       v-model="form.email"
       label="Email"
@@ -301,7 +253,7 @@ A complete form using multiple inputs.
         { rule: 'email', message: 'Please enter a valid email' }
       ]"
     />
-  
+
     <OInput
       v-model="form.password"
       label="Password"
@@ -314,7 +266,7 @@ A complete form using multiple inputs.
       :appendInner="true"
     >
       <template #append-inner="{ props: { changeInternalType, internalType } }">
-        <button 
+        <button
           @click="() => changeInternalType(internalType === 'password' ? 'text' : 'password')"
           style="background: none; border: none; cursor: pointer; padding: 0 8px;"
         >
@@ -322,7 +274,7 @@ A complete form using multiple inputs.
         </button>
       </template>
     </OInput>
-  
+
     <button type="submit" class="submit-button">Submit</button>
   </form>
 </template>
@@ -375,13 +327,13 @@ const submitForm = () => {
     :rules="[{ rule: 'required', message: 'First name is required' }]"
   />
 
-  `<OInput
+  <OInput
     label="Last Name"
     placeholder="Enter your last name"
     :rules="[{ rule: 'required', message: 'Last name is required' }]"
-  />`
+  />
 
-  `<OInput
+  <OInput
     label="Email"
     placeholder="Enter your email"
     type="email"
@@ -389,7 +341,7 @@ const submitForm = () => {
       { rule: 'required', message: 'Email is required' },
       { rule: 'email', message: 'Please enter a valid email' }
     ]"
-  />`
+  />
 
   <OInput
     label="Password"
@@ -400,15 +352,16 @@ const submitForm = () => {
       { rule: 'min', value: 8, message: 'Password must be at least 8 characters' }
     ]"
     :appendInner="true"
-
+  >
     <template #append-inner="{ props: { changeInternalType, internalType } }">
       <button
         @click="() => changeInternalType(internalType === 'password' ? 'text' : 'password')"
         style="background: none; border: none; cursor: pointer; padding: 0 8px;"
       >
-        {{ internalType === 'password' ? 'Show' : 'Hide' }}`</button>`
-    `</template>`
-  `</OInput>`
+        {{ internalType === 'password' ? 'Show' : 'Hide' }}
+      </button>
+    </template>
+  </OInput>
 
 <button type="submit" class="submit-button">Submit</button>
 </form>
