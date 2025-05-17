@@ -111,7 +111,17 @@ export default {
                 { text: 'API Reference', link: '/components/datepicker/api' },
                 { text: 'Code', link: '/components/datepicker/code' }
               ]
-            }
+            },
+            {
+              text: 'Slider',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/slider/' },
+                { text: 'API Reference', link: '/components/slider/api' },
+                { text: 'Code', link: '/components/slider/code' },
+                { text: 'Demo', link: '/components/slider/demo' }
+              ]
+            },
           ]
         },
         {
