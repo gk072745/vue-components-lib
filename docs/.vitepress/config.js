@@ -136,6 +136,16 @@ export default {
                 { text: 'Code', link: '/components/tabs/code' },
                 { text: 'Demo', link: '/components/tabs/demo' }
               ]
+            },
+            {
+              text: 'Chip',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/chip/' },
+                { text: 'API Reference', link: '/components/chip/api' },
+                { text: 'Code', link: '/components/chip/code' },
+                { text: 'Demo', link: '/components/chip/demo' }
+              ]
             }
           ]
         }
