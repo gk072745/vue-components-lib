@@ -2,6 +2,15 @@ import { h } from 'vue'
 import DefaultTheme from 'vitepress/theme'
 import './styles/main.scss'
 import OMenu from '../../../src/components/OMenu.vue'
+import OTable from '../../../src/components/OTable.vue'
+import OAccordion from '../../../src/components/OAccordion.vue'
+import ODatePicker from '../../../src/components/ODatePicker.vue'
+import OFileInput from '../../../src/components/OFileInput.vue'
+import OInput from '../../../src/components/OInput.vue'
+import ORadio from '../../../src/components/ORadio.vue'
+import OScrollObserver from '../../../src/components/OScrollObserver.vue'
+import OTabs from '../../../src/components/OTabs.vue'
+import OTextArea from '../../../src/components/OTextArea.vue'
 import ThemeWrapper from '../../components/ThemeWrapper.vue'
 
 export default {
@@ -13,5 +22,14 @@ export default {
   },
   enhanceApp({ app }) {
     app.component('OMenu', OMenu)
+    app.component('OTable', OTable)
+    app.component('OAccordion', OAccordion)
+    app.component('ODatePicker', ODatePicker)
+    app.component('OFileInput', OFileInput)
+    app.component('OInput', OInput)
+    app.component('ORadio', ORadio)
+    app.component('OScrollObserver', OScrollObserver)
+    app.component('OTabs', OTabs)
+    app.component('OTextArea', OTextArea)
   }
 }

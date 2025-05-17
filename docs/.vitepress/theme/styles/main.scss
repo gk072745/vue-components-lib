@@ -2,23 +2,24 @@
 
 // Override VitePress default theme
 :root {
-  --vp-c-brand: #{$primary-color};
-  --vp-c-brand-light: #{$primary-light};
-  --vp-c-brand-lighter: #{$primary-subtle};
-  --vp-c-brand-dark: #{$primary-dark};
-  --vp-c-brand-darker: #{$primary-hover};
-  
-  --vp-c-sponsor: #{$accent-color};
-  
+  --vp-c-brand-1: #{$vp-primary-color};
+  --vp-c-brand-2: #{$vp-primary-dark};
+  --vp-c-brand-3: #{$vp-primary-hover};
+  --vp-c-brand-soft: #{$vp-primary-subtle};
+
+  --vp-c-sponsor: #{$vp-accent-color};
+
   // Button overrides
-  --vp-button-brand-bg: #{$primary-color};
-  --vp-button-brand-hover-bg: #{$primary-hover};
-  --vp-button-brand-active-bg: #{$primary-dark};
-  
-  // Link colors
-  --vp-c-brand-1: #{$primary-color};
-  --vp-c-brand-2: #{$primary-dark};
-  --vp-c-brand-3: #{$primary-hover};
+  --vp-button-brand-bg: #{$vp-primary-color};
+  --vp-button-brand-hover-bg: #{$vp-primary-hover};
+  --vp-button-brand-active-bg: #{$vp-primary-dark};
+
+  // For backward compatibility
+  --vp-c-brand: #{$vp-primary-color};
+  --vp-c-brand-light: #{$vp-primary-light};
+  --vp-c-brand-lighter: #{$vp-primary-subtle};
+  --vp-c-brand-dark: #{$vp-primary-dark};
+  --vp-c-brand-darker: #{$vp-primary-hover};
 }
 
 // Custom styling for better wrapping
@@ -30,87 +31,87 @@
     max-width: 100%;
     white-space: normal;
   }
-  
+
   pre, code {
     white-space: pre-wrap;
     word-wrap: break-word;
   }
-  
+
   a {
     word-break: break-word;
     display: inline-block;
     max-width: 100%;
-    color: $primary-color;
-    
+    color: var(--vp-c-brand-1);
+
     &:hover {
-      color: $primary-hover;
+      color: var(--vp-c-brand-2);
     }
   }
-  
+
   // Highlight custom syntax
   code {
-    color: $accent-color;
+    color: var(--vp-c-sponsor);
   }
-  
+
   // Make tables full width but scrollable on small screens
   table {
     width: 100%;
     display: block;
     overflow-x: auto;
-    
-    @media (min-width: $breakpoint-md) {
+
+    @media (min-width: $vp-breakpoint-md) {
       display: table;
     }
   }
-  
+
   // Custom heading colors
   h1, h2, h3 {
     &:not(.title) {
-      color: $primary-dark;
-      border-bottom-color: $primary-subtle;
+      color: var(--vp-c-brand-2);
+      border-bottom-color: var(--vp-c-brand-soft);
     }
   }
-  
+
   // Interactive elements styling
   button, .button {
-    background-color: $primary-color;
-    
+    background-color: var(--vp-c-brand-1);
+
     &:hover {
-      background-color: $primary-hover;
+      background-color: var(--vp-c-brand-2);
     }
   }
-  
+
   // Button variants
   .button {
     &.secondary {
-      background-color: $text-light;
+      background-color: $vp-text-light;
     }
-    
+
     &.success {
-      background-color: $success-color;
+      background-color: $vp-success-color;
     }
-    
+
     &.warning {
-      background-color: $warning-color;
+      background-color: $vp-warning-color;
     }
-    
+
     &.error {
-      background-color: $error-color;
+      background-color: $vp-error-color;
     }
   }
 }
 
 // Demo container
 .demo-container {
-  padding: $space-lg;
-  border: 1px solid $border-color;
+  padding: $vp-space-lg;
+  border: 1px solid $vp-border-color;
   border-radius: 8px;
-  margin: $space-md 0;
-  background-color: $background-light;
-  
+  margin: $vp-space-md 0;
+  background-color: $vp-background-light;
+
   &:hover {
-    border-color: $primary-light;
-    box-shadow: 0 0 0 1px $primary-subtle;
+    border-color: var(--vp-c-brand-1);
+    box-shadow: 0 0 0 1px var(--vp-c-brand-soft);
   }
 }
 
@@ -118,47 +119,55 @@
 .badge {
   display: inline-block;
   border-radius: 9999px;
-  padding: $space-xs $space-sm;
+  padding: $vp-space-xs $vp-space-sm;
   font-size: 0.75rem;
   font-weight: 500;
-  
+
   &.primary {
-    background-color: $primary-subtle;
-    color: $primary-dark;
+    background-color: var(--vp-c-brand-soft);
+    color: var(--vp-c-brand-2);
   }
-  
+
   &.warning {
-    background-color: lighten($warning-color, 30%);
-    color: darken($warning-color, 20%);
+    background-color: rgba($vp-warning-color, 0.2);
+    color: darken($vp-warning-color, 20%);
   }
 }
 
 // API table styling
 .api-table {
   th {
-    background-color: $primary-subtle;
+    background-color: var(--vp-c-brand-soft);
   }
-  
+
   tr:nth-child(even) {
-    background-color: $background-light;
+    background-color: $vp-background-light;
   }
-  
+
   td, th {
-    padding: $space-sm $space-md;
+    padding: $vp-space-sm $vp-space-md;
   }
 }
 
-// Sidebar active items
-.sidebar-link.active {
-  color: $primary-color;
-  border-left-color: $primary-color;
+// VitePress 2.x sidebar and nav styling
+.VPSidebarItem.is-active > .item > .VPLink {
+  color: var(--vp-c-brand-1);
 }
 
-// Custom nav
+.VPNavBarMenuLink.active {
+  color: var(--vp-c-brand-1);
+}
+
+// For backward compatibility
+.sidebar-link.active {
+  color: var(--vp-c-brand-1);
+  border-left-color: var(--vp-c-brand-1);
+}
+
 .nav-bar {
   .nav-links {
     a:hover {
-      color: $primary-color;
+      color: var(--vp-c-brand-1);
     }
   }
 }

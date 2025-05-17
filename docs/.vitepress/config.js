@@ -35,9 +35,81 @@ export default {
               text: 'Menu',
               collapsed: true,
               items: [
-                { text: 'Overview', link: '/components/base/menu/' },
-                { text: 'API Reference', link: '/components/base/menu/api' },
-                { text: 'Code', link: '/components/base/menu/code' }
+                { text: 'Overview', link: '/components/menu/' },
+                { text: 'API Reference', link: '/components/menu/api' },
+                { text: 'Code', link: '/components/menu/code' }
+              ]
+            },
+            {
+              text: 'Table',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/table/' },
+                { text: 'API Reference', link: '/components/table/api' },
+                { text: 'Code', link: '/components/table/code' },
+                { text: 'Demo', link: '/components/table/demo' }
+              ]
+            },
+            {
+              text: 'ScrollObserver',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/scrollobserver/' },
+                { text: 'API Reference', link: '/components/scrollobserver/api' },
+                { text: 'Code', link: '/components/scrollobserver/code' }
+              ]
+            }
+          ]
+        },
+        {
+          text: 'Form Components',
+          items: [
+            {
+              text: 'Input',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/input/' },
+                { text: 'API Reference', link: '/components/input/api' },
+                { text: 'Code', link: '/components/input/code' },
+                { text: 'Demo', link: '/components/input/demo' }
+              ]
+            },
+            {
+              text: 'TextArea',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/textarea/' },
+                { text: 'API Reference', link: '/components/textarea/api' },
+                { text: 'Code', link: '/components/textarea/code' },
+                { text: 'Demo', link: '/components/textarea/demo' }
+              ]
+            },
+            {
+              text: 'Radio',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/radio/' },
+                { text: 'API Reference', link: '/components/radio/api' },
+                { text: 'Code', link: '/components/radio/code' },
+                { text: 'Demo', link: '/components/radio/demo' }
+              ]
+            },
+            {
+              text: 'FileInput',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/fileinput/' },
+                { text: 'API Reference', link: '/components/fileinput/api' },
+                { text: 'Code', link: '/components/fileinput/code' }
+              ]
+            },
+            {
+              text: 'DatePicker',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/datepicker/' },
+                { text: 'API Reference', link: '/components/datepicker/api' },
+                { text: 'Code', link: '/components/datepicker/code' }
               ]
             }
           ]
@@ -45,7 +117,26 @@ export default {
         {
           text: 'UI Components',
           items: [
-            // Future components like dropdown, tooltip, etc.
+            {
+              text: 'Accordion',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/accordion/' },
+                { text: 'API Reference', link: '/components/accordion/api' },
+                { text: 'Code', link: '/components/accordion/code' },
+                { text: 'Demo', link: '/components/accordion/demo' }
+              ]
+            },
+            {
+              text: 'Tabs',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/tabs/' },
+                { text: 'API Reference', link: '/components/tabs/api' },
+                { text: 'Code', link: '/components/tabs/code' },
+                { text: 'Demo', link: '/components/tabs/demo' }
+              ]
+            }
           ]
         }
       ]

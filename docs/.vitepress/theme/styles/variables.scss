@@ -1,32 +1,57 @@
 // Primary Colors - Violet/Purple Theme
-$primary-color: #8B5CF6;       // Primary violet
-$primary-light: #A78BFA;       // Lighter violet
-$primary-dark: #7C3AED;        // Darker violet
-$primary-hover: #6D28D9;       // Hover violet
-$primary-subtle: #EDE9FE;      // Very light violet
+$vp-primary-color: #8B5CF6;       // Primary violet
+$vp-primary-light: #A78BFA;       // Lighter violet
+$vp-primary-dark: #7C3AED;        // Darker violet
+$vp-primary-hover: #6D28D9;       // Hover violet
+$vp-primary-subtle: #EDE9FE;      // Very light violet
 
 // Accent Colors
-$accent-color: #F472B6;        // Pink accent for contrast
-$success-color: #10B981;       // Green for success states
-$warning-color: #F59E0B;       // Amber for warnings
-$error-color: #EF4444;         // Red for errors
+$vp-accent-color: #F472B6;        // Pink accent for contrast
+$vp-success-color: #10B981;       // Green for success states
+$vp-warning-color: #F59E0B;       // Amber for warnings
+$vp-error-color: #EF4444;         // Red for errors
 
 // Neutral Colors
-$text-color: #1F2937;          // Primary text
-$text-light: #6B7280;          // Secondary text
-$border-color: #E5E7EB;        // Border color
-$background-light: #F9FAFB;    // Light background
-$background-dark: #F3F4F6;     // Slightly darker background
+$vp-text-color: #1F2937;          // Primary text
+$vp-text-light: #6B7280;          // Secondary text
+$vp-border-color: #E5E7EB;        // Border color
+$vp-background-light: #F9FAFB;    // Light background
+$vp-background-dark: #F3F4F6;     // Slightly darker background
 
 // Spacing
-$space-xs: 0.25rem;
-$space-sm: 0.5rem;
-$space-md: 1rem;
-$space-lg: 1.5rem;
-$space-xl: 2rem;
+$vp-space-xs: 0.25rem;
+$vp-space-sm: 0.5rem;
+$vp-space-md: 1rem;
+$vp-space-lg: 1.5rem;
+$vp-space-xl: 2rem;
 
 // Breakpoints
-$breakpoint-sm: 640px;
-$breakpoint-md: 768px;
-$breakpoint-lg: 1024px;
-$breakpoint-xl: 1280px;
+$vp-breakpoint-sm: 640px;
+$vp-breakpoint-md: 768px;
+$vp-breakpoint-lg: 1024px;
+$vp-breakpoint-xl: 1280px;
+
+// Backward compatibility
+$primary-color: $vp-primary-color;
+$primary-light: $vp-primary-light;
+$primary-dark: $vp-primary-dark;
+$primary-hover: $vp-primary-hover;
+$primary-subtle: $vp-primary-subtle;
+$accent-color: $vp-accent-color;
+$success-color: $vp-success-color;
+$warning-color: $vp-warning-color;
+$error-color: $vp-error-color;
+$text-color: $vp-text-color;
+$text-light: $vp-text-light;
+$border-color: $vp-border-color;
+$background-light: $vp-background-light;
+$background-dark: $vp-background-dark;
+$space-xs: $vp-space-xs;
+$space-sm: $vp-space-sm;
+$space-md: $vp-space-md;
+$space-lg: $vp-space-lg;
+$space-xl: $vp-space-xl;
+$breakpoint-sm: $vp-breakpoint-sm;
+$breakpoint-md: $vp-breakpoint-md;
+$breakpoint-lg: $vp-breakpoint-lg;
+$breakpoint-xl: $vp-breakpoint-xl;

@@ -1,6 +1,6 @@
 <script setup>
 import { toRefs } from "vue";
-import ScrollObserver from "./ScrollObserver.vue";
+import OScrollObserver from "./OScrollObserver.vue";
 
 /**
  * OTable - A versatile table component with dynamic headers, content, and infinite scroll
@@ -126,7 +126,7 @@ function onTableCellBlur(event, rowData, cell) {
         </tr>
       </thead>
     </table>
-    <ScrollObserver 
+    <OScrollObserver 
       v-if="enableInfiniteScroll"
       @scrolledToEnd="(...args) => handelLoadMoreData(emits)"
     />

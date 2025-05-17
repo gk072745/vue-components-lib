@@ -26,4 +26,5 @@ This is a **base component** - don't use it directly. Instead, use components bu
 - **REM-aware**: Uses the global REM conversion utilities for accurate positioning
 
 [API Reference →](./api)
+
 [View Code →](./code)

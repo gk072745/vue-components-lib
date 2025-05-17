@@ -1,10 +1,22 @@
 # Components
 
-Our Vue component library is organized into two main categories:
+Our Vue component library is organized into several categories of reusable Vue components.
 
 ## List of Components
 
+### Base Components
+- [Menu Component →](/components/menu/)
+- [Table Component →](/components/table/)
+- [ScrollObserver Component →](/components/scrollobserver/)
 
-[List of Components →](/components/menu/)
+### Form Components
+- [Input Component →](/components/input/)
+- [TextArea Component →](/components/textarea/)
+- [Radio Component →](/components/radio/)
+- [FileInput Component →](/components/fileinput/)
+- [DatePicker Component →](/components/datepicker/)
 
+### UI Components
+- [Accordion Component →](/components/accordion/)
+- [Tabs Component →](/components/tabs/)
 
