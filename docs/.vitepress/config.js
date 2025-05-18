@@ -111,6 +111,16 @@ export default {
                 { text: 'API Reference', link: '/components/datepicker/api' },
                 { text: 'Code', link: '/components/datepicker/code' }
               ]
+            },
+            {
+              text: 'Range',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/range/' },
+                { text: 'API Reference', link: '/components/range/api' },
+                { text: 'Code', link: '/components/range/code' },
+                { text: 'Demo', link: '/components/range/demo' }
+              ]
             }
           ]
         },
