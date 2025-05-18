@@ -20,3 +20,5 @@ Our Vue component library is organized into several categories of reusable Vue c
 - [Accordion Component →](/components/accordion/)
 - [Tabs Component →](/components/tabs/)
 
+### Progress Components
+- [Loader Component →](/components/loader/)

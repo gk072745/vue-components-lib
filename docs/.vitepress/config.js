@@ -138,6 +138,21 @@ export default {
               ]
             }
           ]
+        },
+        {
+          text: 'Progress Components',
+          items: [
+            {
+              text: 'Loader',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/loader/' },
+                { text: 'API Reference', link: '/components/loader/api' },
+                { text: 'Code', link: '/components/loader/code' },
+                { text: 'Demo', link: '/components/loader/demo' }
+              ]
+            }
+          ]
         }
       ]
     }
