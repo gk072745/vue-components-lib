@@ -111,6 +111,16 @@ export default {
                 { text: 'API Reference', link: '/components/datepicker/api' },
                 { text: 'Code', link: '/components/datepicker/code' }
               ]
+            },
+            {
+              text: 'Switch',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/switch/' },
+                { text: 'API Reference', link: '/components/switch/api' },
+                { text: 'Code', link: '/components/switch/code' },
+                { text: 'Demo', link: '/components/switch/demo' }
+              ]
             }
           ]
         },
