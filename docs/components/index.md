@@ -19,4 +19,5 @@ Our Vue component library is organized into several categories of reusable Vue c
 ### UI Components
 - [Accordion Component →](/components/accordion/)
 - [Tabs Component →](/components/tabs/)
+- [SliderGroup Component →](/components/slidergroup/)
 

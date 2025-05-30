@@ -136,6 +136,16 @@ export default {
                 { text: 'Code', link: '/components/tabs/code' },
                 { text: 'Demo', link: '/components/tabs/demo' }
               ]
+            },
+            {
+              text: 'SliderGroup',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/slidergroup/' },
+                { text: 'API Reference', link: '/components/slidergroup/api' },
+                { text: 'Code', link: '/components/slidergroup/code' },
+                { text: 'Demo', link: '/components/slidergroup/demo' }
+              ]
             }
           ]
         }
