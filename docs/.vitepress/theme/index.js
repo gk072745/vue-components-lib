@@ -8,6 +8,7 @@ import ODatePicker from '../../../src/components/ODatePicker.vue'
 import OFileInput from '../../../src/components/OFileInput.vue'
 import OInput from '../../../src/components/OInput.vue'
 import ORadio from '../../../src/components/ORadio.vue'
+import OCheckbox from '../../../src/components/OCheckbox.vue'
 import OScrollObserver from '../../../src/components/OScrollObserver.vue'
 import OTabs from '../../../src/components/OTabs.vue'
 import OTextArea from '../../../src/components/OTextArea.vue'
@@ -33,6 +34,7 @@ export default {
     app.component('OFileInput', OFileInput)
     app.component('OInput', OInput)
     app.component('ORadio', ORadio)
+    app.component('OCheckbox', OCheckbox) 
     app.component('OScrollObserver', OScrollObserver)
     app.component('OTabs', OTabs)
     app.component('OTextArea', OTextArea)
