@@ -14,6 +14,7 @@ import OTextArea from '../../../src/components/OTextArea.vue'
 import ThemeWrapper from '../../components/ThemeWrapper.vue'
 import OSliderGroup from '../../../src/components/OSliderGroup.vue'
 import OSwitch from '../../../src/components/OSwitch.vue'
+import OLoader from '../../../src/components/OLoader.vue'
 
 export default {
   extends: DefaultTheme,
@@ -35,5 +36,6 @@ export default {
     app.component('OTextArea', OTextArea)
     app.component("OSwitch", OSwitch);
     app.component("OSliderGroup", OSliderGroup);
+    app.component('OLoader', OLoader)
   }
 }

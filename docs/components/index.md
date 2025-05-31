@@ -22,3 +22,5 @@ Our Vue component library is organized into several categories of reusable Vue c
 - [Tabs Component →](/components/tabs/)
 - [SliderGroup Component →](/components/slidergroup/)
 
+### Progress Components
+- [Loader Component →](/components/loader/)
