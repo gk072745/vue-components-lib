@@ -88,6 +88,7 @@ const chipValue = computed(() => {
   line-height: 1.25rem;
   color: rgba(0, 0, 0, 0.87);
   transition: background-color 0.2s ease;
+  cursor: pointer;
 }
 
 .basic-chip:hover {
@@ -131,5 +132,24 @@ const chipValue = computed(() => {
 
 .with-close {
   padding-right: 0.5rem;
+}
+.success-chip {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.warning-chip {
+  background-color: #FFC107;
+  color: black;
+}
+
+.error-chip {
+  background-color: #F44336;
+  color: white;
+}
+
+.info-chip {
+  background-color: #2196F3;
+  color: white;
 }
 </style> 
