@@ -16,6 +16,7 @@ import OSliderGroup from '../../../src/components/OSliderGroup.vue'
 import OSwitch from '../../../src/components/OSwitch.vue'
 import OLoader from '../../../src/components/OLoader.vue'
 import ORange from '../../../src/components/ORange.vue'
+import OSlider from "../../../src/components/OSlider.vue";
 
 export default {
   extends: DefaultTheme,
@@ -39,5 +40,6 @@ export default {
     app.component("OSliderGroup", OSliderGroup);
     app.component('OLoader', OLoader)
     app.component('ORange', ORange)
+    app.component("OSlider", OSlider);
   }
 }

@@ -131,7 +131,17 @@ export default {
                 { text: 'Code', link: '/components/switch/code' },
                 { text: 'Demo', link: '/components/switch/demo' }
               ]
-            }
+            },
+            {
+              text: 'Slider',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/slider/' },
+                { text: 'API Reference', link: '/components/slider/api' },
+                { text: 'Code', link: '/components/slider/code' },
+                { text: 'Demo', link: '/components/slider/demo' }
+              ]
+            },
           ]
         },
         {
