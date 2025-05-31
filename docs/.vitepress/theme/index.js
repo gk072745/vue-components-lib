@@ -12,6 +12,7 @@ import OScrollObserver from '../../../src/components/OScrollObserver.vue'
 import OTabs from '../../../src/components/OTabs.vue'
 import OTextArea from '../../../src/components/OTextArea.vue'
 import ThemeWrapper from '../../components/ThemeWrapper.vue'
+import OChip from '../../../src/components/OChip.vue'
 
 export default {
   extends: DefaultTheme,
@@ -31,5 +32,6 @@ export default {
     app.component('OScrollObserver', OScrollObserver)
     app.component('OTabs', OTabs)
     app.component('OTextArea', OTextArea)
+    app.component('OChip', OChip)
   }
 }
