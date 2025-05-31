@@ -8,6 +8,11 @@
 | `tableData` | Array | `[]` | Array of data objects to be displayed in the table |
 | `enableHover` | Boolean | `true` | Enables or disables the hover effect on table rows |
 | `enableInfiniteScroll` | Boolean | `true` | Enables or disables the infinite scroll functionality |
+| `enablePagination` | Boolean | `false` | Enables or disables pagination |
+| `itemsPerPage` | Number | `10` | Number of items per page when pagination is enabled |
+| `currentPage` | Number | `1` | Current page number when pagination is enabled |
+| `totalItems` | Number | `0` | Total number of items for pagination |
+| `async` | Boolean | `false` | If true, all user actions (sort, pagination) will be emitted instead of handled internally |
 
 ### Header Object Properties
 
@@ -20,6 +25,7 @@ Each header object in the `headers` array can have the following properties:
 | `classes` | String | CSS classes to apply to cells in this column |
 | `headerClasses` | String | CSS classes to apply to the header cell |
 | `domFunc` | Function | Optional function to transform cell data before display |
+| `sortable` | Boolean | Whether the column can be sorted |
 
 ## Events
 
@@ -29,13 +35,15 @@ Each header object in the `headers` array can have the following properties:
 | `scrolledToEndInTable` | - | Emitted when the user scrolls to the bottom of the table |
 | `onTableCellKeyDown` | `(event, rowData, cell)` | Emitted when a key is pressed while a cell has focus |
 | `onTableCellBlur` | `(rowData, cell)` | Emitted when a cell loses focus |
+| `onSort` | `{ key, direction }` | Emitted when a sortable column header is clicked (only when async is true) |
+| `onPageChange` | `page` | Emitted when the page is changed (only when async is true) |
 
 ## Slots
 
 | Slot | Props | Description |
 |------|-------|-------------|
 | `cell-[key]` | `{ rowData, cell, tableCellClicked }` | Custom content for cells in the column with the specified key |
-| `header-[index]` | `{ cell }` | Custom content for the header at the specified index |
+| `header-[key]` | `{ cell }` | Custom content for the header with the specified key |
 
 ### Example Usage
 
@@ -44,8 +52,15 @@ Each header object in the `headers` array can have the following properties:
   <OTable 
     :headers="headers"
     :tableData="data"
+    :enablePagination="true"
+    :itemsPerPage="10"
+    :currentPage="currentPage"
+    :totalItems="totalItems"
+    :async="true"
     @cellClicked="handleCellClick"
     @scrolledToEndInTable="loadMoreData"
+    @onSort="handleSort"
+    @onPageChange="handlePageChange"
   >
     <!-- Custom cell rendering for the "action" column -->
     <template #cell-action="{ rowData }">
@@ -53,7 +68,7 @@ Each header object in the `headers` array can have the following properties:
     </template>
     
     <!-- Custom header rendering -->
-    <template #header-0="{ cell }">
+    <template #header-name="{ cell }">
       <div class="custom-header">{{ cell.text }}</div>
     </template>
   </OTable>
@@ -63,8 +78,8 @@ Each header object in the `headers` array can have the following properties:
 import { ref } from 'vue'
 
 const headers = [
-  { text: "Name", key: "name", classes: "center" },
-  { text: "Email", key: "email" },
+  { text: "Name", key: "name", classes: "center", sortable: true },
+  { text: "Email", key: "email", sortable: true },
   { text: "Actions", key: "action", headerClasses: "right" }
 ]
 
@@ -73,12 +88,25 @@ const data = ref([
   { name: "Jane Smith", email: "jane@example.com" }
 ])
 
+const currentPage = ref(1)
+const totalItems = ref(100)
+
 const handleCellClick = (rowData, cell) => {
   console.log('Cell clicked:', rowData, cell)
 }
 
 const loadMoreData = () => {
   // Fetch more data and append to the data array
+}
+
+const handleSort = ({ key, direction }) => {
+  // Handle sorting on the server
+  console.log('Sorting by:', key, direction)
+}
+
+const handlePageChange = (page) => {
+  // Handle page change on the server
+  currentPage.value = page
 }
 
 const editItem = (item) => {
