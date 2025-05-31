@@ -113,6 +113,16 @@ export default {
               ]
             },
             {
+              text: 'Range',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/range/' },
+                { text: 'API Reference', link: '/components/range/api' },
+                { text: 'Code', link: '/components/range/code' },
+                { text: 'Demo', link: '/components/range/demo' }
+              ]
+            },
+            {
               text: 'Switch',
               collapsed: true,
               items: [

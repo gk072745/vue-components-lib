@@ -15,7 +15,10 @@ Our Vue component library is organized into several categories of reusable Vue c
 - [Radio Component →](/components/radio/)
 - [FileInput Component →](/components/fileinput/)
 - [DatePicker Component →](/components/datepicker/)
+
 - [Switch Component →](/components/switch/)
+
+- [Range Component →](/components/range/)
 
 ### UI Components
 - [Accordion Component →](/components/accordion/)
