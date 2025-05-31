@@ -8,10 +8,16 @@ import ODatePicker from '../../../src/components/ODatePicker.vue'
 import OFileInput from '../../../src/components/OFileInput.vue'
 import OInput from '../../../src/components/OInput.vue'
 import ORadio from '../../../src/components/ORadio.vue'
+import OCheckbox from '../../../src/components/OCheckbox.vue'
 import OScrollObserver from '../../../src/components/OScrollObserver.vue'
 import OTabs from '../../../src/components/OTabs.vue'
 import OTextArea from '../../../src/components/OTextArea.vue'
 import ThemeWrapper from '../../components/ThemeWrapper.vue'
+import OSliderGroup from '../../../src/components/OSliderGroup.vue'
+import OSwitch from '../../../src/components/OSwitch.vue'
+import OLoader from '../../../src/components/OLoader.vue'
+import ORange from '../../../src/components/ORange.vue'
+import OSlider from "../../../src/components/OSlider.vue";
 import OChip from '../../../src/components/OChip.vue'
 
 export default {
@@ -29,9 +35,15 @@ export default {
     app.component('OFileInput', OFileInput)
     app.component('OInput', OInput)
     app.component('ORadio', ORadio)
+    app.component('OCheckbox', OCheckbox) 
     app.component('OScrollObserver', OScrollObserver)
     app.component('OTabs', OTabs)
     app.component('OTextArea', OTextArea)
+    app.component("OSwitch", OSwitch);
+    app.component("OSliderGroup", OSliderGroup);
+    app.component('OLoader', OLoader)
+    app.component('ORange', ORange)
+    app.component("OSlider", OSlider);
     app.component('OChip', OChip)
   }
 }

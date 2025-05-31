@@ -13,10 +13,19 @@ Our Vue component library is organized into several categories of reusable Vue c
 - [Input Component →](/components/input/)
 - [TextArea Component →](/components/textarea/)
 - [Radio Component →](/components/radio/)
+- [Checkbox Component →](/components/checkbox/)
 - [FileInput Component →](/components/fileinput/)
 - [DatePicker Component →](/components/datepicker/)
+- [Slider Component →](/components/slider/)
+
+- [Switch Component →](/components/switch/)
+
+- [Range Component →](/components/range/)
 
 ### UI Components
 - [Accordion Component →](/components/accordion/)
 - [Tabs Component →](/components/tabs/)
+- [SliderGroup Component →](/components/slidergroup/)
 
+### Progress Components
+- [Loader Component →](/components/loader/)

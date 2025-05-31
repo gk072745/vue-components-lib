@@ -95,6 +95,16 @@ export default {
               ]
             },
             {
+              text: 'Checkbox',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/checkbox/' },
+                { text: 'API Reference', link: '/components/checkbox/api' },
+                { text: 'Code', link: '/components/checkbox/code' },
+                { text: 'Demo', link: '/components/checkbox/demo' }
+              ]
+            },
+            {
               text: 'FileInput',
               collapsed: true,
               items: [
@@ -111,7 +121,37 @@ export default {
                 { text: 'API Reference', link: '/components/datepicker/api' },
                 { text: 'Code', link: '/components/datepicker/code' }
               ]
-            }
+            },
+            {
+              text: 'Range',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/range/' },
+                { text: 'API Reference', link: '/components/range/api' },
+                { text: 'Code', link: '/components/range/code' },
+                { text: 'Demo', link: '/components/range/demo' }
+              ]
+            },
+            {
+              text: 'Switch',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/switch/' },
+                { text: 'API Reference', link: '/components/switch/api' },
+                { text: 'Code', link: '/components/switch/code' },
+                { text: 'Demo', link: '/components/switch/demo' }
+              ]
+            },
+            {
+              text: 'Slider',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/slider/' },
+                { text: 'API Reference', link: '/components/slider/api' },
+                { text: 'Code', link: '/components/slider/code' },
+                { text: 'Demo', link: '/components/slider/demo' }
+              ]
+            },
           ]
         },
         {
@@ -135,6 +175,31 @@ export default {
                 { text: 'API Reference', link: '/components/tabs/api' },
                 { text: 'Code', link: '/components/tabs/code' },
                 { text: 'Demo', link: '/components/tabs/demo' }
+              ]
+            },
+            {
+              text: 'SliderGroup',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/slidergroup/' },
+                { text: 'API Reference', link: '/components/slidergroup/api' },
+                { text: 'Code', link: '/components/slidergroup/code' },
+                { text: 'Demo', link: '/components/slidergroup/demo' }
+              ]
+            }
+          ]
+        },
+        {
+          text: 'Progress Components',
+          items: [
+            {
+              text: 'Loader',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/loader/' },
+                { text: 'API Reference', link: '/components/loader/api' },
+                { text: 'Code', link: '/components/loader/code' },
+                { text: 'Demo', link: '/components/loader/demo' }
               ]
             },
             {
