@@ -29,3 +29,6 @@ Our Vue component library is organized into several categories of reusable Vue c
 
 ### Progress Components
 - [Loader Component →](/components/loader/)
+
+### Navigation Components
+- [VerticalAppBar Component →](/components/verticalappbar/)
