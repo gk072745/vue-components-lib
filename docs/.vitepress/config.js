@@ -211,6 +211,16 @@ export default {
                 { text: 'Code', link: '/components/chip/code' },
                 { text: 'Demo', link: '/components/chip/demo' }
               ]
+            },
+            {
+              text: 'LinearProgress',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/linearprogress/' },
+                { text: 'API Reference', link: '/components/linearprogress/api' },
+                { text: 'Code', link: '/components/linearprogress/code' },
+                { text: 'Demo', link: '/components/linearprogress/demo' }
+              ]
             }
           ]
         }
