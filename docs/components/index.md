@@ -17,6 +17,7 @@ Our Vue component library is organized into several categories of reusable Vue c
 - [FileInput Component →](/components/fileinput/)
 - [DatePicker Component →](/components/datepicker/)
 - [Slider Component →](/components/slider/)
+- [TimePicker Component →](/components/timepicker/)
 
 - [Switch Component →](/components/switch/)
 
