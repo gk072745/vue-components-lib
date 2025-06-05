@@ -211,6 +211,16 @@ export default {
                 { text: 'Code', link: '/components/chip/code' },
                 { text: 'Demo', link: '/components/chip/demo' }
               ]
+            },
+            {
+              text: 'Toast',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/toast/' },
+                { text: 'API Reference', link: '/components/toast/api' },
+                { text: 'Code', link: '/components/toast/code' },
+                { text: 'Demo', link: '/components/toast/demo' }
+              ]
             }
           ]
         }

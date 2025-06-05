@@ -19,6 +19,7 @@ import OLoader from '../../../src/components/OLoader.vue'
 import ORange from '../../../src/components/ORange.vue'
 import OSlider from "../../../src/components/OSlider.vue";
 import OChip from '../../../src/components/OChip.vue'
+import OToast from '../../../src/components/OToast.vue'
 
 export default {
   extends: DefaultTheme,
@@ -44,6 +45,7 @@ export default {
     app.component('OLoader', OLoader)
     app.component('ORange', ORange)
     app.component("OSlider", OSlider);
-    app.component('OChip', OChip)
+    app.component('OChip', OChip);
+    app.component('OToast', OToast);
   }
 }
