@@ -58,6 +58,16 @@ export default {
                 { text: 'API Reference', link: '/components/scrollobserver/api' },
                 { text: 'Code', link: '/components/scrollobserver/code' }
               ]
+            },
+            {
+              text: 'PopOver',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/popover/' },
+                { text: 'API Reference', link: '/components/popover/api' },
+                { text: 'Code', link: '/components/popover/code' },
+                { text: 'Demo', link: '/components/popover/demo' }
+              ]
             }
           ]
         },
