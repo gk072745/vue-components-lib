@@ -289,7 +289,7 @@ Linear progress indicators with absolute positioning.
 ```vue
 <template>
   <div class="absolute-demo">
-    <div class="container">
+    <div class="linear-progress-container">
       <OLinearProgress v-model="progress" absolute color="#4a90e2" />
       <div class="content">Content goes here</div>
     </div>
@@ -307,7 +307,7 @@ const progress = ref(75);
   margin: 20px 0;
 }
 
-.container {
+.linear-progress-container {
   position: relative;
   min-height: 100px;
   border: 1px solid #e0e0e0;
@@ -322,13 +322,13 @@ const progress = ref(75);
 ```
 
 <div class="absolute-demo">
-  <div class="absolute-container">
+  <div class="absolute-progress-container">
     <OLinearProgress
       v-model="progress"
       absolute
       color="#4a90e2"
     />
-    <div class="content">
+    <div class="absolute-progress-content">
       Content goes here
     </div>
   </div>
@@ -339,14 +339,14 @@ const progress = ref(75);
   margin: 20px 0;
 }
 
-.absolute-container {
+.absolute-progress-container {
   position: relative;
   min-height: 100px;
   border: 1px solid #e0e0e0;
   border-radius: 4px;
 }
 
-.content {
+.absolute-progress-content {
   padding: 20px;
   text-align: center;
 }
