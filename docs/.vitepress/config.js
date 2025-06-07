@@ -58,7 +58,27 @@ export default {
                 { text: 'API Reference', link: '/components/scrollobserver/api' },
                 { text: 'Code', link: '/components/scrollobserver/code' }
               ]
-            }
+            },
+            {
+              text: 'Chip',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/chip/' },
+                { text: 'API Reference', link: '/components/chip/api' },
+                { text: 'Code', link: '/components/chip/code' },
+                { text: 'Demo', link: '/components/chip/demo' }
+              ]
+            },
+            {
+              text: 'Toast',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/toast/' },
+                { text: 'API Reference', link: '/components/toast/api' },
+                { text: 'Code', link: '/components/toast/code' },
+                { text: 'Demo', link: '/components/toast/demo' }
+              ]
+            },
           ]
         },
         {
@@ -152,6 +172,16 @@ export default {
                 { text: 'Demo', link: '/components/slider/demo' }
               ]
             },
+            {
+              text: 'TimePicker',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/timepicker/' },
+                { text: 'API Reference', link: '/components/timepicker/api' },
+                { text: 'Code', link: '/components/timepicker/code' },
+                // { text: 'Demo', link: '/components/timepicker/demo' }
+              ]
+            },
           ]
         },
         {
@@ -203,17 +233,52 @@ export default {
               ]
             },
             {
-              text: 'Chip',
+              text: 'LinearProgress',
               collapsed: true,
               items: [
-                { text: 'Overview', link: '/components/chip/' },
-                { text: 'API Reference', link: '/components/chip/api' },
-                { text: 'Code', link: '/components/chip/code' },
-                { text: 'Demo', link: '/components/chip/demo' }
+                { text: 'Overview', link: '/components/linearprogress/' },
+                { text: 'API Reference', link: '/components/linearprogress/api' },
+                { text: 'Code', link: '/components/linearprogress/code' },
+                { text: 'Demo', link: '/components/linearprogress/demo' }
+              ]
+            },
+            {
+              text: 'CircularProgress',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/circularprogress/' },
+                { text: 'API Reference', link: '/components/circularprogress/api' },
+                { text: 'Code', link: '/components/circularprogress/code' },
+                { text: 'Demo', link: '/components/circularprogress/demo' }
               ]
             }
           ]
-        }
+        },
+        {
+          text: 'Navigation Components',
+          items: [
+            {
+              text: 'HorizontalAppBar',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/horizontalappbar/' },
+                { text: 'API Reference', link: '/components/horizontalappbar/api' },
+                { text: 'Code', link: '/components/horizontalappbar/code' },
+                { text: 'Demo', link: '/components/horizontalappbar/demo' }
+              ]
+            },
+            {
+              text: 'VerticalAppBar',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/verticalappbar/' },
+                { text: 'API Reference', link: '/components/verticalappbar/api' },
+                { text: 'Code', link: '/components/verticalappbar/code' },
+                { text: 'Demo', link: '/components/verticalappbar/demo' }
+              ]
+            },
+          ]
+        },
       ]
     }
   }
