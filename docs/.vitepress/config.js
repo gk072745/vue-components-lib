@@ -152,6 +152,16 @@ export default {
                 { text: 'Demo', link: '/components/slider/demo' }
               ]
             },
+            {
+              text: 'TimePicker',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/timepicker/' },
+                { text: 'API Reference', link: '/components/timepicker/api' },
+                { text: 'Code', link: '/components/timepicker/code' },
+                // { text: 'Demo', link: '/components/timepicker/demo' }
+              ]
+            },
           ]
         },
         {
