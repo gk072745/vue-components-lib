@@ -221,9 +221,54 @@ export default {
                 { text: 'Code', link: '/components/chip/code' },
                 { text: 'Demo', link: '/components/chip/demo' }
               ]
+            },
+            {
+              text: 'LinearProgress',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/linearprogress/' },
+                { text: 'API Reference', link: '/components/linearprogress/api' },
+                { text: 'Code', link: '/components/linearprogress/code' },
+                { text: 'Demo', link: '/components/linearprogress/demo' }
+              ]
+            },
+            {
+              text: 'CircularProgress',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/circularprogress/' },
+                { text: 'API Reference', link: '/components/circularprogress/api' },
+                { text: 'Code', link: '/components/circularprogress/code' },
+                { text: 'Demo', link: '/components/circularprogress/demo' }
+              ]
             }
           ]
-        }
+        },
+        {
+          text: 'Navigation Components',
+          items: [
+            {
+              text: 'HorizontalAppBar',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/horizontalappbar/' },
+                { text: 'API Reference', link: '/components/horizontalappbar/api' },
+                { text: 'Code', link: '/components/horizontalappbar/code' },
+                { text: 'Demo', link: '/components/horizontalappbar/demo' }
+              ]
+            },
+            {
+              text: 'VerticalAppBar',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/verticalappbar/' },
+                { text: 'API Reference', link: '/components/verticalappbar/api' },
+                { text: 'Code', link: '/components/verticalappbar/code' },
+                { text: 'Demo', link: '/components/verticalappbar/demo' }
+              ]
+            },
+          ]
+        },
       ]
     }
   }
