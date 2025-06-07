@@ -22,6 +22,7 @@ import OChip from '../../../src/components/OChip.vue'
 import OHorizontalAppBar from '../../../src/components/OHorizontalAppBar.vue'
 import OVerticalAppBar from '../../../src/components/OVerticalAppBar.vue'
 import OCircularProgress from '../../../src/components/OCircularProgress.vue'
+import OLinearProgress from '../../../src/components/OLinearProgress.vue'
 
 export default {
   extends: DefaultTheme,
@@ -51,5 +52,6 @@ export default {
     app.component("OHorizontalAppBar", OHorizontalAppBar);
     app.component("OVerticalAppBar", OVerticalAppBar);
     app.component('OCircularProgress', OCircularProgress)
+    app.component('OLinearProgress', OLinearProgress)
   }
 }

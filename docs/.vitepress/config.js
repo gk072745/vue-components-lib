@@ -213,6 +213,16 @@ export default {
               ]
             },
             {
+              text: 'LinearProgress',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/linearprogress/' },
+                { text: 'API Reference', link: '/components/linearprogress/api' },
+                { text: 'Code', link: '/components/linearprogress/code' },
+                { text: 'Demo', link: '/components/linearprogress/demo' }
+              ]
+            },
+            {
               text: 'CircularProgress',
               collapsed: true,
               items: [
@@ -237,11 +247,6 @@ export default {
                 { text: 'Demo', link: '/components/horizontalappbar/demo' }
               ]
             },
-          ]
-        },
-        {
-          text: 'Navigation Components',
-          items: [
             {
               text: 'VerticalAppBar',
               collapsed: true,
@@ -253,7 +258,7 @@ export default {
               ]
             },
           ]
-        }
+        },
       ]
     }
   }
