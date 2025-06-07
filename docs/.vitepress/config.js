@@ -218,6 +218,21 @@ export default {
           text: 'Navigation Components',
           items: [
             {
+              text: 'HorizontalAppBar',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/horizontalappbar/' },
+                { text: 'API Reference', link: '/components/horizontalappbar/api' },
+                { text: 'Code', link: '/components/horizontalappbar/code' },
+                { text: 'Demo', link: '/components/horizontalappbar/demo' }
+              ]
+            },
+          ]
+        },
+        {
+          text: 'Navigation Components',
+          items: [
+            {
               text: 'VerticalAppBar',
               collapsed: true,
               items: [

@@ -31,4 +31,5 @@ Our Vue component library is organized into several categories of reusable Vue c
 - [Loader Component →](/components/loader/)
 
 ### Navigation Components
+- [HorizontalAppBar Component →](/components/horizontalappbar/)
 - [VerticalAppBar Component →](/components/verticalappbar/)
