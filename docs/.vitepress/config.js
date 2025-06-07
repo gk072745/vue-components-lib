@@ -211,6 +211,16 @@ export default {
                 { text: 'Code', link: '/components/chip/code' },
                 { text: 'Demo', link: '/components/chip/demo' }
               ]
+            },
+            {
+              text: 'CircularProgress',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/circularprogress/' },
+                { text: 'API Reference', link: '/components/circularprogress/api' },
+                { text: 'Code', link: '/components/circularprogress/code' },
+                { text: 'Demo', link: '/components/circularprogress/demo' }
+              ]
             }
           ]
         },
