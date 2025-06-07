@@ -8,6 +8,9 @@ Our Vue component library is organized into several categories of reusable Vue c
 - [Menu Component →](/components/menu/)
 - [Table Component →](/components/table/)
 - [ScrollObserver Component →](/components/scrollobserver/)
+- [Chip Component →](/components/chip/)
+- [Toast Component →](/components/toast/)
+
 
 ### Form Components
 - [Input Component →](/components/input/)
