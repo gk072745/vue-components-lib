@@ -25,6 +25,7 @@ import OCircularProgress from '../../../src/components/OCircularProgress.vue'
 import OLinearProgress from '../../../src/components/OLinearProgress.vue'
 import OTimePicker from "../../../src/components/OTimePicker.vue";
 import OToast from '../../../src/components/OToast.vue'
+import OPopOver from '../../../src/components/OPopOver.vue'
 
 export default {
   extends: DefaultTheme,
@@ -57,5 +58,6 @@ export default {
     app.component('OCircularProgress', OCircularProgress)
     app.component('OLinearProgress', OLinearProgress)
     app.component("OTimePicker", OTimePicker);
+    app.component('OPopOver', OPopOver);
   }
 }

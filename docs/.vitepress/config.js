@@ -60,6 +60,16 @@ export default {
               ]
             },
             {
+              text: 'PopOver',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/popover/' },
+                { text: 'API Reference', link: '/components/popover/api' },
+                { text: 'Code', link: '/components/popover/code' },
+                { text: 'Demo', link: '/components/popover/demo' }
+              ]
+            },
+            {
               text: 'Chip',
               collapsed: true,
               items: [

@@ -10,6 +10,7 @@ Our Vue component library is organized into several categories of reusable Vue c
 - [ScrollObserver Component →](/components/scrollobserver/)
 - [Chip Component →](/components/chip/)
 - [Toast Component →](/components/toast/)
+- [PopOver Component →](/components/popOver/)
 
 
 ### Form Components
@@ -21,9 +22,7 @@ Our Vue component library is organized into several categories of reusable Vue c
 - [DatePicker Component →](/components/datepicker/)
 - [Slider Component →](/components/slider/)
 - [TimePicker Component →](/components/timepicker/)
-
 - [Switch Component →](/components/switch/)
-
 - [Range Component →](/components/range/)
 
 ### UI Components
