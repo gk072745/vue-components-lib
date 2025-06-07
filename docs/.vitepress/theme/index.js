@@ -19,6 +19,8 @@ import OLoader from '../../../src/components/OLoader.vue'
 import ORange from '../../../src/components/ORange.vue'
 import OSlider from "../../../src/components/OSlider.vue";
 import OChip from '../../../src/components/OChip.vue'
+import OHorizontalAppBar from '../../../src/components/OHorizontalAppBar.vue'
+import OVerticalAppBar from '../../../src/components/OVerticalAppBar.vue'
 import OCircularProgress from '../../../src/components/OCircularProgress.vue'
 
 export default {
@@ -46,6 +48,8 @@ export default {
     app.component('ORange', ORange)
     app.component("OSlider", OSlider);
     app.component('OChip', OChip)
+    app.component("OHorizontalAppBar", OHorizontalAppBar);
+    app.component("OVerticalAppBar", OVerticalAppBar);
     app.component('OCircularProgress', OCircularProgress)
   }
 }
