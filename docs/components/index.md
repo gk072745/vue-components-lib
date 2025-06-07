@@ -8,6 +8,9 @@ Our Vue component library is organized into several categories of reusable Vue c
 - [Menu Component →](/components/menu/)
 - [Table Component →](/components/table/)
 - [ScrollObserver Component →](/components/scrollobserver/)
+- [Chip Component →](/components/chip/)
+- [Toast Component →](/components/toast/)
+
 
 ### Form Components
 - [Input Component →](/components/input/)
@@ -17,6 +20,7 @@ Our Vue component library is organized into several categories of reusable Vue c
 - [FileInput Component →](/components/fileinput/)
 - [DatePicker Component →](/components/datepicker/)
 - [Slider Component →](/components/slider/)
+- [TimePicker Component →](/components/timepicker/)
 
 - [Switch Component →](/components/switch/)
 
@@ -29,3 +33,10 @@ Our Vue component library is organized into several categories of reusable Vue c
 
 ### Progress Components
 - [Loader Component →](/components/loader/)
+- [LinearProgress Component →](/components/linearprogress/)
+- [CircularProgress Component →](/components/circularprogress/)
+
+### Navigation Components
+- [HorizontalAppBar Component →](/components/horizontalappbar/)
+- [VerticalAppBar Component →](/components/verticalappbar/)
+

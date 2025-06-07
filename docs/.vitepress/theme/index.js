@@ -19,6 +19,12 @@ import OLoader from '../../../src/components/OLoader.vue'
 import ORange from '../../../src/components/ORange.vue'
 import OSlider from "../../../src/components/OSlider.vue";
 import OChip from '../../../src/components/OChip.vue'
+import OHorizontalAppBar from '../../../src/components/OHorizontalAppBar.vue'
+import OVerticalAppBar from '../../../src/components/OVerticalAppBar.vue'
+import OCircularProgress from '../../../src/components/OCircularProgress.vue'
+import OLinearProgress from '../../../src/components/OLinearProgress.vue'
+import OTimePicker from "../../../src/components/OTimePicker.vue";
+import OToast from '../../../src/components/OToast.vue'
 import OPopOver from '../../../src/components/OPopOver.vue'
 
 export default {
@@ -45,7 +51,13 @@ export default {
     app.component('OLoader', OLoader)
     app.component('ORange', ORange)
     app.component("OSlider", OSlider);
-    app.component('OChip', OChip)
+    app.component('OChip', OChip);
+    app.component('OToast', OToast);
+    app.component("OHorizontalAppBar", OHorizontalAppBar);
+    app.component("OVerticalAppBar", OVerticalAppBar);
+    app.component('OCircularProgress', OCircularProgress)
+    app.component('OLinearProgress', OLinearProgress)
+    app.component("OTimePicker", OTimePicker);
     app.component('OPopOver', OPopOver);
   }
 }
