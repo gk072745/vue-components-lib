@@ -140,7 +140,8 @@ export default {
               items: [
                 { text: 'Overview', link: '/components/fileinput/' },
                 { text: 'API Reference', link: '/components/fileinput/api' },
-                { text: 'Code', link: '/components/fileinput/code' }
+                { text: 'Code', link: '/components/fileinput/code' },
+                { text: 'Demo', link: '/components/fileinput/demo' }
               ]
             },
             {
