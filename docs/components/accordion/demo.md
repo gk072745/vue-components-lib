@@ -164,24 +164,22 @@ function example() {
     <div class="rich-content">
       <h3>Nested Heading</h3>
       <p>This accordion contains rich content with various elements.</p>
-      
       <div class="image-container">
         <img src="https://via.placeholder.com/300x150" alt="Placeholder Image">
       </div>
-      
       <h4>Features List</h4>
       <ul>
         <li>Feature 1: Lorem ipsum dolor sit amet</li>
         <li>Feature 2: Consectetur adipiscing elit</li>
         <li>Feature 3: Sed do eiusmod tempor incididunt</li>
       </ul>
-      
       <div class="code-example">
-        <pre><code>// Example code
-function example() {
-  console.log("This is an example");
-}
-</code></pre>
+        <pre><code>
+        <!-- // Example code
+        function example() {
+          console.log("This is an example");
+        } -->
+        </code></pre>
       </div>
     </div>
   </template>
@@ -245,13 +243,11 @@ Accordions can be nested inside each other to create hierarchical content.
 <OAccordion accordionTextRef="Parent Accordion">
   <template #accordionContent>
     <p>This is the parent accordion content.</p>
-    
     <OAccordion accordionTextRef="Child Accordion 1">
       <template #accordionContent>
         <p>This is the content of the first child accordion.</p>
       </template>
     </OAccordion>
-    
     <OAccordion accordionTextRef="Child Accordion 2">
       <template #accordionContent>
         <p>This is the content of the second child accordion.</p>
