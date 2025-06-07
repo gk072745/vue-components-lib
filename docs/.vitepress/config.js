@@ -222,10 +222,10 @@ export default {
               text: 'SliderGroup',
               collapsed: true,
               items: [
-                { text: 'Overview', link: '/components/slidergroup/' },
-                { text: 'API Reference', link: '/components/slidergroup/api' },
-                { text: 'Code', link: '/components/slidergroup/code' },
-                { text: 'Demo', link: '/components/slidergroup/demo' }
+                { text: 'Overview', link: '/components/sliderGroup/' },
+                { text: 'API Reference', link: '/components/sliderGroup/api' },
+                { text: 'Code', link: '/components/sliderGroup/code' },
+                { text: 'Demo', link: '/components/sliderGroup/demo' }
               ]
             }
           ]
@@ -272,20 +272,20 @@ export default {
               text: 'HorizontalAppBar',
               collapsed: true,
               items: [
-                { text: 'Overview', link: '/components/horizontalappbar/' },
-                { text: 'API Reference', link: '/components/horizontalappbar/api' },
-                { text: 'Code', link: '/components/horizontalappbar/code' },
-                { text: 'Demo', link: '/components/horizontalappbar/demo' }
+                { text: 'Overview', link: '/components/horizontalAppBar/' },
+                { text: 'API Reference', link: '/components/horizontalAppBar/api' },
+                { text: 'Code', link: '/components/horizontalAppBar/code' },
+                { text: 'Demo', link: '/components/horizontalAppBar/demo' }
               ]
             },
             {
               text: 'VerticalAppBar',
               collapsed: true,
               items: [
-                { text: 'Overview', link: '/components/verticalappbar/' },
-                { text: 'API Reference', link: '/components/verticalappbar/api' },
-                { text: 'Code', link: '/components/verticalappbar/code' },
-                { text: 'Demo', link: '/components/verticalappbar/demo' }
+                { text: 'Overview', link: '/components/verticalAppBar/' },
+                { text: 'API Reference', link: '/components/verticalAppBar/api' },
+                { text: 'Code', link: '/components/verticalAppBar/code' },
+                { text: 'Demo', link: '/components/verticalAppBar/demo' }
               ]
             },
           ]
