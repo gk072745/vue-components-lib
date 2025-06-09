@@ -219,6 +219,16 @@ export default {
               ]
             },
             {
+              text: 'BreadCrumb',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/breadcrumb/' },
+                { text: 'API Reference', link: '/components/breadcrumb/api' },
+                { text: 'Code', link: '/components/breadcrumb/code' },
+                { text: 'Demo', link: '/components/breadcrumb/demo' }
+              ]
+            },
+            {
               text: 'SliderGroup',
               collapsed: true,
               items: [
