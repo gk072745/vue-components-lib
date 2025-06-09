@@ -193,6 +193,16 @@ export default {
                 // { text: 'Demo', link: '/components/timepicker/demo' }
               ]
             },
+            {
+              text: 'ColorPicker',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/colorpicker/' },
+                { text: 'API Reference', link: '/components/colorpicker/api' },
+                { text: 'Code', link: '/components/colorpicker/code' },
+                { text: 'Demo', link: '/components/colorpicker/demo' }
+              ]
+            },
           ]
         },
         {
