@@ -5,6 +5,7 @@ Our Vue component library is organized into several categories of reusable Vue c
 ## List of Components
 
 ### Base Components
+
 - [Menu Component →](/components/menu/)
 - [Table Component →](/components/table/)
 - [ScrollObserver Component →](/components/scrollobserver/)
@@ -12,8 +13,8 @@ Our Vue component library is organized into several categories of reusable Vue c
 - [Toast Component →](/components/toast/)
 - [PopOver Component →](/components/popOver/)
 
-
 ### Form Components
+
 - [Input Component →](/components/input/)
 - [TextArea Component →](/components/textarea/)
 - [Radio Component →](/components/radio/)
@@ -26,16 +27,19 @@ Our Vue component library is organized into several categories of reusable Vue c
 - [Range Component →](/components/range/)
 
 ### UI Components
+
 - [Accordion Component →](/components/accordion/)
 - [Tabs Component →](/components/tabs/)
 - [SliderGroup Component →](/components/slidergroup/)
+- [BreadCrumb Component →](/components/breadcrumb/)
 
 ### Progress Components
+
 - [Loader Component →](/components/loader/)
 - [LinearProgress Component →](/components/linearprogress/)
 - [CircularProgress Component →](/components/circularprogress/)
 
 ### Navigation Components
+
 - [HorizontalAppBar Component →](/components/horizontalappbar/)
 - [VerticalAppBar Component →](/components/verticalappbar/)
-
