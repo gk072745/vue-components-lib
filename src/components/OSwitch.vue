@@ -39,7 +39,7 @@ const props = defineProps({
   },
   label: {
     type: String,
-    default: "label",
+    default: "",
   },
   labelPosition: {
     type: String,

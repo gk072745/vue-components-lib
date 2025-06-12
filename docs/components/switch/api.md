@@ -13,7 +13,7 @@
 | `sliderColor`       | String  | `'white'` | Color of the slider dot when inactive                               |
 | `activeSliderColor` | String  | `'white'` | Color of the slider dot when active                                 |
 | `size`              | String  | `'xl'`    | Size of the switch. Options: `'xs'`, `'sm'`, `'md'`, `'lg'`, `'xl'` |
-| `label`             | String  | `'label'` | Label text for the switch                                           |
+| `label`             | String  | `''` | Label text for the switch                                           |
 | `labelPosition`     | String  | `'right'` | Position of the label. Options: `'left'`, `'right'`                 |
 | `inset`             | Boolean | `false`   | Inset style for the switch                                        |
 | `dotLabels`         | Object  | `null` | Labels for the switch dots when active and inactive                  |

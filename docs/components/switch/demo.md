@@ -324,7 +324,7 @@ Switches with custom label content using slots.
 ```vue
 <template>
   <div class="custom-label-demo">
-    <OSwitch v-model="isEnabled" labelPosition="left">
+    <OSwitch v-model="isEnabled" labelPosition="left" label="Notifications">
       <template #left-label>
         <div class="custom-label">
           <span class="label-icon">🔔</span>
@@ -333,7 +333,7 @@ Switches with custom label content using slots.
       </template>
     </OSwitch>
 
-    <OSwitch v-model="isEnabled">
+    <OSwitch v-model="isEnabled" label="Dark Mode">
       <template #right-label>
         <div class="custom-label">
           <span class="label-icon">🌙</span>
@@ -374,7 +374,7 @@ const isEnabled = ref(false);
 ```
 
 <div class="custom-label-demo">
-  <OSwitch v-model="isEnabled" labelPosition="left">
+  <OSwitch v-model="isEnabled" labelPosition="left" label="Notifications">
     <template #left-label>
       <div class="custom-label">
         <span class="label-icon">🔔</span>
@@ -383,7 +383,7 @@ const isEnabled = ref(false);
     </template>
   </OSwitch>
 
-  <OSwitch v-model="isEnabled">
+  <OSwitch v-model="isEnabled" label="Dark Mode">
     <template #right-label>
       <div class="custom-label">
         <span class="label-icon">🌙</span>
