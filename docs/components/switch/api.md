@@ -15,6 +15,7 @@
 | `size`              | String  | `'xl'`    | Size of the switch. Options: `'xs'`, `'sm'`, `'md'`, `'lg'`, `'xl'` |
 | `label`             | String  | `'label'` | Label text for the switch                                           |
 | `labelPosition`     | String  | `'right'` | Position of the label. Options: `'left'`, `'right'`                 |
+| `inset`             | Boolean | `false`   | Inset style for the switch                                        |
 
 ## Events
 

@@ -493,3 +493,29 @@ const handleChange = (newValue) => {
   border-radius: 4px;
 }
 </style>
+
+## Inset Style
+
+Switches with inset style.
+
+```vue
+<template>
+  <div class="event-demo">
+    <OSwitch
+      v-model="isEnabled"
+      label="Inset Switch"
+      inset
+    />
+  </div>
+</template>
+
+<script setup>
+import { ref } from "vue";
+
+const isEnabled = ref(false);
+</script>
+```
+
+<div class="inset-demo">
+  <OSwitch v-model="isEnabled" label="Inset Switch" inset />
+</div>
