@@ -19,10 +19,10 @@ A simple table with static data.
 import { ref } from 'vue'
 
 const headers = [
-  { text: "Name", key: "name", classes: "center" },
-  { text: "Email", key: "email" },
-  { text: "Role", key: "role" },
-  { text: "Status", key: "status", headerClasses: "right" }
+  { text: "Name", key: "name", classes: "center", sortable: true },
+  { text: "Email", key: "email", sortable: true },
+  { text: "Role", key: "role", sortable: true },
+  { text: "Status", key: "status", headerClasses: "right", sortable: true }
 ]
 
 const data = [
@@ -41,10 +41,10 @@ const handleCellClick = (rowData, cell) => {
 
 <OTable
   :headers="[
-    { text: 'Name', key: 'name', classes: 'center' },
-    { text: 'Email', key: 'email' },
-    { text: 'Role', key: 'role' },
-    { text: 'Status', key: 'status', headerClasses: 'right' }
+    { text: 'Name', key: 'name', classes: 'center', sortable: true },
+    { text: 'Email', key: 'email', sortable: true },
+    { text: 'Role', key: 'role', sortable: true },
+    { text: 'Status', key: 'status', headerClasses: 'right', sortable: true }
   ]"
   :tableData="[
     { name: 'John Doe', email: 'john@example.com', role: 'Developer', status: 'Active' },
@@ -53,6 +53,124 @@ const handleCellClick = (rowData, cell) => {
     { name: 'Alice Brown', email: 'alice@example.com', role: 'Developer', status: 'Inactive' },
     { name: 'Charlie Wilson', email: 'charlie@example.com', role: 'Designer', status: 'Active' }
   ]"
+/>
+
+## Table with Sorting
+
+This example demonstrates the sorting functionality.
+
+```vue
+<template>
+  <OTable
+    :headers="headers"
+    :tableData="data"
+    :async="false"
+    @onSort="handleSort"
+  />
+</template>
+
+<script setup>
+import { ref } from 'vue'
+
+const headers = [
+  { text: "Name", key: "name", classes: "center", sortable: true },
+  { text: "Email", key: "email", sortable: true },
+  { text: "Role", key: "role", sortable: true },
+  { text: "Status", key: "status", headerClasses: "right", sortable: true }
+]
+
+const data = [
+  { name: "John Doe", email: "john@example.com", role: "Developer", status: "Active" },
+  { name: "Jane Smith", email: "jane@example.com", role: "Designer", status: "Active" },
+  { name: "Bob Johnson", email: "bob@example.com", role: "Manager", status: "Away" },
+  { name: "Alice Brown", email: "alice@example.com", role: "Developer", status: "Inactive" },
+  { name: "Charlie Wilson", email: "charlie@example.com", role: "Designer", status: "Active" }
+]
+
+const handleSort = ({ key, direction }) => {
+  console.log('Sorting by:', key, direction)
+}
+</script>
+```
+
+<OTable
+  :headers="[
+    { text: 'Name', key: 'name', classes: 'center', sortable: true },
+    { text: 'Email', key: 'email', sortable: true },
+    { text: 'Role', key: 'role', sortable: true },
+    { text: 'Status', key: 'status', headerClasses: 'right', sortable: true }
+  ]"
+  :tableData="[
+    { name: 'John Doe', email: 'john@example.com', role: 'Developer', status: 'Active' },
+    { name: 'Jane Smith', email: 'jane@example.com', role: 'Designer', status: 'Active' },
+    { name: 'Bob Johnson', email: 'bob@example.com', role: 'Manager', status: 'Away' },
+    { name: 'Alice Brown', email: 'alice@example.com', role: 'Developer', status: 'Inactive' },
+    { name: 'Charlie Wilson', email: 'charlie@example.com', role: 'Designer', status: 'Active' }
+  ]"
+/>
+
+## Table with Pagination
+
+This example demonstrates the pagination functionality.
+
+```vue
+<template>
+  <OTable
+    :headers="headers"
+    :tableData="data"
+    :enablePagination="true"
+    :itemsPerPage="2"
+    :currentPage="currentPage"
+    :totalItems="totalItems"
+    :async="true"
+    @onPageChange="handlePageChange"
+  />
+</template>
+
+<script setup>
+import { ref } from 'vue'
+
+const headers = [
+  { text: "Name", key: "name", classes: "center", sortable: true },
+  { text: "Email", key: "email", sortable: true },
+  { text: "Role", key: "role", sortable: true },
+  { text: "Status", key: "status", headerClasses: "right", sortable: true }
+]
+
+const data = [
+  { name: "John Doe", email: "john@example.com", role: "Developer", status: "Active" },
+  { name: "Jane Smith", email: "jane@example.com", role: "Designer", status: "Active" },
+  { name: "Bob Johnson", email: "bob@example.com", role: "Manager", status: "Away" },
+  { name: "Alice Brown", email: "alice@example.com", role: "Developer", status: "Inactive" },
+  { name: "Charlie Wilson", email: "charlie@example.com", role: "Designer", status: "Active" }
+]
+
+const currentPage = ref(1)
+const totalItems = ref(5)
+
+const handlePageChange = (page) => {
+  currentPage.value = page
+  // In a real application, you would fetch the data for the new page here
+  console.log('Page changed to:', page)
+}
+</script>
+```
+
+<OTable
+  :headers="[
+    { text: 'Name', key: 'name', classes: 'center', sortable: true },
+    { text: 'Email', key: 'email', sortable: true },
+    { text: 'Role', key: 'role', sortable: true },
+    { text: 'Status', key: 'status', headerClasses: 'right', sortable: true }
+  ]"
+  :tableData="[
+    { name: 'John Doe', email: 'john@example.com', role: 'Developer', status: 'Active' },
+    { name: 'Jane Smith', email: 'jane@example.com', role: 'Designer', status: 'Active' }
+  ]"
+  :enablePagination="true"
+  :itemsPerPage="2"
+  :currentPage="1"
+  :totalItems="5"
 />
 
 ## Table with Custom Cell Rendering
@@ -89,10 +207,10 @@ This example demonstrates how to use slots to customize cell rendering.
 import { ref } from 'vue'
 
 const headers = [
-  { text: "Name", key: "name" },
-  { text: "Email", key: "email" },
-  { text: "Role", key: "role" },
-  { text: "Status", key: "status" },
+  { text: "Name", key: "name", sortable: true },
+  { text: "Email", key: "email", sortable: true },
+  { text: "Role", key: "role", sortable: true },
+  { text: "Status", key: "status", sortable: true },
   { text: "Actions", key: "actions" }
 ]
 
@@ -159,10 +277,10 @@ const deleteItem = (item) => {
 
 <OTable
   :headers="[
-    { text: 'Name', key: 'name' },
-    { text: 'Email', key: 'email' },
-    { text: 'Role', key: 'role' },
-    { text: 'Status', key: 'status' },
+    { text: 'Name', key: 'name', sortable: true },
+    { text: 'Email', key: 'email', sortable: true },
+    { text: 'Role', key: 'role', sortable: true },
+    { text: 'Status', key: 'status', sortable: true },
     { text: 'Actions', key: 'actions' }
   ]"
   :tableData="[
@@ -235,163 +353,72 @@ const deleteItem = (item) => {
 }
 </style>
 
-## Table with Custom Header
+## Table with Server-Side Sorting and Pagination
 
-This example shows how to customize the table headers.
-
-```vue
-<template>
-  <OTable
-    :headers="headers"
-    :tableData="data"
-  >
-    <template #header-0="{ cell }">
-      <div class="custom-header">
-        <span>{{ cell.text }}</span>
-        <span class="sort-icon">↑</span>
-      </div>
-    </template>
-  </OTable>
-</template>
-
-<script setup>
-import { ref } from 'vue'
-
-const headers = [
-  { text: "Name", key: "name" },
-  { text: "Email", key: "email" },
-  { text: "Role", key: "role" }
-]
-
-const data = [
-  { name: "John Doe", email: "john@example.com", role: "Developer" },
-  { name: "Jane Smith", email: "jane@example.com", role: "Designer" },
-  { name: "Bob Johnson", email: "bob@example.com", role: "Manager" }
-]
-</script>
-
-<style>
-.custom-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-}
-
-.sort-icon {
-  font-size: 14px;
-}
-</style>
-```
-
-<OTable
-  :headers="[
-    { text: 'Name', key: 'name' },
-    { text: 'Email', key: 'email' },
-    { text: 'Role', key: 'role' }
-  ]"
-  :tableData="[
-    { name: 'John Doe', email: 'john@example.com', role: 'Developer' },
-    { name: 'Jane Smith', email: 'jane@example.com', role: 'Designer' },
-    { name: 'Bob Johnson', email: 'bob@example.com', role: 'Manager' }
-  ]"
->
-  <template #header-0="{ cell }">
-    <div class="custom-header">
-      <span>{{ cell.text }}</span>
-      <span class="sort-icon">↑</span>
-    </div>
-  </template>
-</OTable>
-
-<style>
-.custom-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-}
-
-.sort-icon {
-  font-size: 14px;
-}
-</style>
-
-## Table with Data Transformation
-
-This example demonstrates how to use the `domFunc` property to transform cell data before display.
+This example demonstrates how to use the table with server-side sorting and pagination.
 
 ```vue
 <template>
   <OTable
     :headers="headers"
     :tableData="data"
+    :enablePagination="true"
+    :itemsPerPage="10"
+    :currentPage="currentPage"
+    :totalItems="totalItems"
+    :async="true"
+    @onSort="handleSort"
+    @onPageChange="handlePageChange"
   />
 </template>
 
 <script setup>
 import { ref } from 'vue'
 
-const formatDate = (dateString) => {
-  if (!dateString) return '-'
-  const date = new Date(dateString)
-  return date.toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric'
-  })
-}
-
-const formatCurrency = (value) => {
-  if (!value && value !== 0) return '-'
-  return `$${parseFloat(value).toFixed(2)}`
-}
-
 const headers = [
-  { text: "Name", key: "name" },
-  { text: "Joined Date", key: "joinedDate", domFunc: formatDate },
-  { text: "Salary", key: "salary", domFunc: formatCurrency, classes: "right" }
+  { text: "Name", key: "name", classes: "center", sortable: true },
+  { text: "Email", key: "email", sortable: true },
+  { text: "Role", key: "role", sortable: true },
+  { text: "Status", key: "status", headerClasses: "right", sortable: true }
 ]
 
-const data = [
-  { name: "John Doe", joinedDate: "2022-01-15", salary: 75000 },
-  { name: "Jane Smith", joinedDate: "2021-06-22", salary: 82000 },
-  { name: "Bob Johnson", joinedDate: "2023-03-10", salary: 65000 },
-  { name: "Alice Brown", joinedDate: "2022-11-05", salary: 78000 }
-]
+const data = ref([])
+const currentPage = ref(1)
+const totalItems = ref(0)
+
+const fetchData = async (page, sortKey, sortDirection) => {
+  // In a real application, you would make an API call here
+  // Example:
+  // const response = await fetch(`/api/users?page=${page}&sort=${sortKey}&direction=${sortDirection}`)
+  // data.value = response.data
+  // totalItems.value = response.total
+}
+
+const handleSort = async ({ key, direction }) => {
+  await fetchData(currentPage.value, key, direction)
+}
+
+const handlePageChange = async (page) => {
+  currentPage.value = page
+  await fetchData(page)
+}
+
+// Initial data fetch
+fetchData(1)
 </script>
 ```
 
 <OTable
   :headers="[
-    { text: 'Name', key: 'name' },
-    { 
-      text: 'Joined Date', 
-      key: 'joinedDate', 
-      domFunc: (dateString) => {
-        if (!dateString) return '-'
-        const date = new Date(dateString)
-        return date.toLocaleDateString('en-US', {
-          year: 'numeric',
-          month: 'short',
-          day: 'numeric'
-        })
-      } 
-    },
-    { 
-      text: 'Salary', 
-      key: 'salary', 
-      domFunc: (value) => {
-        if (!value && value !== 0) return '-'
-        return `$${parseFloat(value).toFixed(2)}`
-      },
-      classes: 'right'
-    }
+    { text: 'Name', key: 'name', classes: 'center', sortable: true },
+    { text: 'Email', key: 'email', sortable: true },
+    { text: 'Role', key: 'role', sortable: true },
+    { text: 'Status', key: 'status', headerClasses: 'right', sortable: true }
   ]"
-  :tableData="[
-    { name: 'John Doe', joinedDate: '2022-01-15', salary: 75000 },
-    { name: 'Jane Smith', joinedDate: '2021-06-22', salary: 82000 },
-    { name: 'Bob Johnson', joinedDate: '2023-03-10', salary: 65000 },
-    { name: 'Alice Brown', joinedDate: '2022-11-05', salary: 78000 }
-  ]"
+  :tableData="[]"
+  :enablePagination="true"
+  :itemsPerPage="10"
+  :currentPage="1"
+  :totalItems="0"
+  :async="true"
 />
