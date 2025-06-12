@@ -16,6 +16,8 @@
 | `label`             | String  | `'label'` | Label text for the switch                                           |
 | `labelPosition`     | String  | `'right'` | Position of the label. Options: `'left'`, `'right'`                 |
 | `inset`             | Boolean | `false`   | Inset style for the switch                                        |
+| `dotLabels`         | Object  | `null` | Labels for the switch dots when active and inactive                  |
+| `dotLabelColors`    | Object  | `{ true: '#000', false: '#000' }` | Colors for the labels when active and inactive |
 
 ## Events
 

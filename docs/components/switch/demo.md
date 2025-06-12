@@ -519,3 +519,61 @@ const isEnabled = ref(false);
 <div class="inset-demo">
   <OSwitch v-model="isEnabled" label="Inset Switch" inset />
 </div>
+
+# Dot Labels
+
+Switches with dot labels.
+
+```vue
+<template>
+  <div class="dot-label-demo">
+    <OSwitch
+      v-model="isEnabled"
+      label="Dot Labels"
+      :dotLabels="{ true: 'On', false: 'Off' }"
+    />
+    <OSwitch
+      v-model="isEnabled"
+      label="Dot Labels"
+      :dotLabels="{ true: 'On', false: 'Off' }"
+      inset
+    />
+  </div>
+</template>
+
+<script setup>
+import { ref } from "vue";
+
+const isEnabled = ref(false);
+</script>
+
+<style>
+.dot-label-demo {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+</style>
+```
+
+<div class="dot-label-demo">
+    <OSwitch
+     v-model="isEnabled" 
+     label="Dot Labels" 
+     :dotLabels="{ true: 'On', false: 'Off' }"
+    />
+    <OSwitch
+      v-model="isEnabled"
+      label="Dot Labels"
+      :dotLabels="{ true: 'On', false: 'Off' }"
+      inset
+    />
+</div>
+
+<style>
+.dot-label-demo {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+</style>
