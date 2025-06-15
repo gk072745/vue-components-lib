@@ -1,39 +1,121 @@
 # Toast Component
 
-A versatile toast notification component with customizable styling, positioning, and automatic dismissal.
+A powerful and flexible toast notification system built with Vue 3 Composition API and a custom `useToast` composable.
 
 ## Overview
 
-The Toast component provides:
+The Toast component provides a complete notification system with:
 
-- Multiple notification types (success, error, warning, info)
-- Configurable positioning (top/bottom, left/right/center)
-- Auto-dismiss with customizable timeout
-- Custom icons and messaging
-- Persistent notifications option
-- Stack management for multiple notifications
+- **Composable-based Architecture**: Uses `useToast` composable for global state management
+- **Multiple Notification Types**: Built-in success, error, warning, and info types
+- **Flexible Positioning**: 6 positioning options with configurable offsets
+- **Auto-dismiss & Persistence**: Configurable timeouts with persistent notification support
+- **Custom Icons & Content**: Support for SVG icons, primary and secondary messages
+- **Stack Management**: Automatic stacking with max notification limits
+- **Global Configuration**: Runtime configuration of position, timeouts, and limits
 
 ## When to Use
 
-Use the Toast component when you need to display temporary notifications for:
+Use the Toast component when you need to display notifications for:
 
-- Success messages after completing actions
-- Error alerts for failed operations
-- Warning messages for important information
-- Informational updates and status changes
-- Non-blocking user feedback
+- **Success Feedback**: Confirm successful operations and actions
+- **Error Alerts**: Display error messages and failure notifications
+- **Warning Messages**: Show important warnings and cautions
+- **Information Updates**: Provide status updates and informational messages
+- **System Notifications**: Display app-wide notifications and alerts
 
 ## Key Features
 
-- **Multiple Types**: Built-in styling for success, error, warning, and info notifications
-- **Flexible Positioning**: Position toasts at any corner or center of the screen
-- **Auto-Dismiss**: Configurable timeout with persistent option
-- **Custom Content**: Support for custom icons, primary and secondary messages
-- **Stack Management**: Automatic stacking and ordering of multiple notifications
-- **Accessibility**: Close button with proper ARIA labels
+### 🔧 **Composable Architecture**
+Built with Vue 3 Composition API using the `useToast` composable for clean, reusable state management.
+
+### 🎨 **Multiple Types**
+Pre-styled notification types with custom icon support:
+- Success (green)
+- Error (red) 
+- Warning (orange)
+- Info (blue)
+- Custom types with your own styling
+
+### 📍 **Flexible Positioning**
+Position toasts anywhere on screen:
+- Top: left, center, right
+- Bottom: left, center, right
+- Configurable X/Y offsets in rem units
+
+### ⏱️ **Smart Timing**
+- Auto-dismiss with configurable timeouts
+- Persistent notifications that stay until closed
+- Default 5-second timeout with override options
+
+### 📚 **Stack Management**
+- Multiple notifications display in a stack
+- Configurable maximum notification limits
+- Automatic oldest-first removal when limit exceeded
+
+### 🎛️ **Runtime Configuration**
+- Change position, offsets, and limits dynamically
+- Global configuration affects all new notifications
+- No component restarts required
+
+## Quick Start
+
+### 1. Add the Component
+
+```vue
+<template>
+  <div id="app">
+    <!-- Your app content -->
+    
+    <!-- Add toast component once -->
+    <OToast />
+  </div>
+</template>
+```
+
+### 2. Use the Composable
+
+```vue
+<script setup>
+import { useToast } from '@/composables/useToast'
+
+const { success, error, warning, info } = useToast()
+
+const handleClick = () => {
+  success('Operation completed successfully!')
+}
+</script>
+```
+
+### 3. Configure as Needed
+
+```vue
+<script setup>
+import { useToast } from '@/composables/useToast'
+
+const { setPosition, setOffset, setMaxNotifications } = useToast()
+
+// Configure the toast system
+setPosition('top-right')
+setOffset(2, 1) // 2rem from right, 1rem from top
+setMaxNotifications(3)
+</script>
+```
+
+## Architecture
+
+The toast system consists of two main parts:
+
+1. **`OToast.vue`** - The display component that renders notifications
+2. **`useToast.js`** - The composable that manages global state and provides methods
+
+This separation allows you to:
+- Place the component once in your app
+- Use the composable anywhere to trigger notifications
+- Maintain consistent state across your entire application
 
 [API Reference →](./api)
 
-[Demo Examples →](./demo)
+[Interactive Demo →](./demo)
 
-[View Code →](./code) 
+[View Source Code →](./code) 
