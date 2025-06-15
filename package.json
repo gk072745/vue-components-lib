@@ -16,6 +16,7 @@
     "vitepress": "^1.6.3"
   },
   "dependencies": {
+    "uuid": "^11.1.0",
     "vue": "^3.5.13",
     "vue-router": "^4.5.1"
   }

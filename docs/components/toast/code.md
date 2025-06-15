@@ -1,14 +1,15 @@
-# Toast Component Code
+# Toast Component Source Code
+
+The toast system consists of two main parts: the `OToast.vue` component and the `useToast.js` composable.
 
 ::: warning Dependencies
-This component requires:
-
+This implementation requires:
 - Vue 3 with Composition API
-- SCSS support for styling
-- Optional: Pinia store for global toast management (currently commented out)
+- SCSS support for styling  
+- `uuid` package for unique notification IDs
 :::
 
-## Full Component Code
+## OToast.vue Component
 
 ```vue
 <template>
@@ -54,120 +55,83 @@ This component requires:
 </template>
 
 <script setup>
-import { computed, inject, ref } from 'vue'
-// import { useToastNotification } from '@/stores/toastNotification.store.js'
-// import { storeToRefs } from 'pinia'
-
-// const toastStore = useToastNotification()
-// const {notifications, offset, notificationPosition} = storeToRefs(toastStore)
+import { computed, inject } from 'vue';
+import { useToast } from '../composables/useToast';
 
 /**
- * OToast - A versatile toast notification component
+ * OToast - Toast notification display component
  * 
- * Current implementation uses internal state management.
- * Can be configured to use Pinia store by uncommenting store-related code.
- * 
- * Features:
- * - Multiple notification types (success, error, warning, info)
- * - Configurable positioning (6 positions available)
- * - Custom icons and messages
- * - Stack management for multiple notifications
+ * Uses the useToast composable for state management and configuration.
+ * Should be placed once in your application root.
  */
 
 /**
  * Inject convertRemToPixels function for consistent unit conversion
  * Falls back to manual calculation if not provided
  */
-const convertRemToPixels = inject('convertRemToPixels', null)
+const convertRemToPixels = inject('convertRemToPixels', null);
 
 /**
- * Internal reactive state for notifications
- * Contains one default notification for demonstration
+ * Get toast state and methods from composable
  */
-const notifications = ref([
-  {
-    iconRef: `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M12.4735 4.80667C12.4115 4.74418 12.3378 4.69458 12.2565 4.66074C12.1753 4.62689 12.0881 4.60947 12.0001 4.60947C11.9121 4.60947 11.825 4.62689 11.7437 4.66074C11.6625 4.69458 11.5888 4.74418 11.5268 4.80667L6.56013 9.78L4.47346 7.68667C4.40911 7.62451 4.33315 7.57563 4.24992 7.54283C4.16668 7.51003 4.0778 7.49394 3.98834 7.49549C3.89889 7.49703 3.81062 7.51619 3.72857 7.55185C3.64651 7.58751 3.57229 7.63898 3.51013 7.70333C3.44797 7.76768 3.39909 7.84364 3.36629 7.92688C3.33349 8.01011 3.3174 8.099 3.31895 8.18845C3.3205 8.2779 3.33965 8.36618 3.37531 8.44823C3.41097 8.53028 3.46245 8.60451 3.5268 8.66667L6.0868 11.2267C6.14877 11.2892 6.22251 11.3387 6.30375 11.3726C6.38498 11.4064 6.47212 11.4239 6.56013 11.4239C6.64814 11.4239 6.73527 11.4064 6.81651 11.3726C6.89775 11.3387 6.97149 11.2892 7.03346 11.2267L12.4735 5.78667C12.5411 5.72424 12.5951 5.64847 12.6321 5.56414C12.669 5.4798 12.6881 5.38873 12.6881 5.29667C12.6881 5.2046 12.669 5.11353 12.6321 5.02919C12.5951 4.94486 12.5411 4.86909 12.4735 4.80667Z" fill="#3A393A"/>
-      </svg>`,
-    primaryMessage: "message comes here",
-    secondaryMessage: "secondary message here",
-    showCloseButton: true,
-    timeout: 5000,
-    isPersistent: false,
-    notificationClass: [ "success" ],
-  },
-])
+const { notifications, config, hasNotifications, removeNotification } = useToast();
 
 /**
- * Offset configuration for toast container positioning
- * Values in rem units, converted to pixels in containerStyle computed
+ * Handle close notification with any additional logic if needed
+ * @param {Object} notification - The notification object to close
  */
-const offset = ref({ x: 1, y: 1 }) // offset in rem
-
-/**
- * Current position of the toast notifications
- * Available positions: top-left, top, top-right, bottom-left, bottom, bottom-right
- */
-const notificationPosition = ref('bottom-right')
+const closeNotification = (notification) => {
+  // You can add any additional logic here before removing
+  // For example: analytics, logging, etc.
+  removeNotification(notification);
+};
 
 /**
  * Computed property that calculates the container positioning styles
  * Handles rem to pixel conversion and applies appropriate CSS positioning
  */
 const containerStyle = computed(() => {
-  let { x, y } = offset.value
-  x = convertRemToPixels ? convertRemToPixels(x) : x * parseInt(getComputedStyle(document.documentElement).fontSize)
-  y = convertRemToPixels ? convertRemToPixels(y) : x * parseInt(getComputedStyle(document.documentElement).fontSize)
-  const position = notificationPosition.value 
+  let { x, y } = config.value.offset;
 
-  const styles = {}
+  // Convert rem to pixels
+  x = convertRemToPixels ? convertRemToPixels(x) : x * parseInt(getComputedStyle(document.documentElement).fontSize);
+  y = convertRemToPixels ? convertRemToPixels(y) : y * parseInt(getComputedStyle(document.documentElement).fontSize);
+
+  const position = config.value.position;
+  const styles = {};
 
   // Apply positioning based on notification position
   switch (position) {
     case 'top-right':
-      styles.top = `${y}px`
-      styles.right = `${x}px`
-      break
+      styles.top = `${y}px`;
+      styles.right = `${x}px`;
+      break;
     case 'top-left':
-      styles.top = `${y}px`
-      styles.left = `${x}px`
-      break
+      styles.top = `${y}px`;
+      styles.left = `${x}px`;
+      break;
     case 'top':
-      styles.top = `${y}px`
-      styles.left = '50%'
-      styles.transform = 'translateX(-50%)'
-      break
+      styles.top = `${y}px`;
+      styles.left = '50%';
+      styles.transform = 'translateX(-50%)';
+      break;
     case 'bottom-right':
-      styles.bottom = `${y}px`
-      styles.right = `${x}px`
-      break
+      styles.bottom = `${y}px`;
+      styles.right = `${x}px`;
+      break;
     case 'bottom-left':
-      styles.bottom = `${y}px`
-      styles.left = `${x}px`
-      break
+      styles.bottom = `${y}px`;
+      styles.left = `${x}px`;
+      break;
     case 'bottom':
-      styles.bottom = `${y}px`
-      styles.left = '50%'
-      styles.transform = 'translateX(-50%)'
-      break
+      styles.bottom = `${y}px`;
+      styles.left = '50%';
+      styles.transform = 'translateX(-50%)';
+      break;
   }
 
-  return styles
-})
-
-/**
- * Handles closing a notification
- * Currently logs to console - would need implementation to remove from notifications array
- * @param {Object} notification - The notification object to close
- */
-const closeNotification = (notification) => {
-  console.log('closeNotification', notification)
-  // TODO: Implement actual notification removal
-  // const index = notifications.value.findIndex(n => n.id === notification.id)
-  // if (index > -1) {
-  //   notifications.value.splice(index, 1)
-  // }
-}
+  return styles;
+});
 </script>
 
 <style scoped lang="scss">
@@ -202,23 +166,16 @@ const closeNotification = (notification) => {
   max-width: 25rem;
   background: white;
   border-radius: 8px;
-  // box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.05);
   border: 1px solid #e5e7eb;
   overflow: hidden;
-  
-  /**
-   * Content wrapper with flexbox layout
-   */
+
   .toast-content {
     display: flex;
     align-items: center;
     padding: .75rem 1rem;
     gap: .75rem;
   }
-  
-  /**
-   * Icon container - flexible shrink and centered alignment
-   */
+
   .toast-icon {
     flex-shrink: 0;
     display: flex;
@@ -226,18 +183,12 @@ const closeNotification = (notification) => {
     justify-content: center;
     margin-top: .125rem;
   }
-  
-  /**
-   * Message container - flexible growth with text overflow handling
-   */
+
   .toast-messages {
     flex: 1;
     min-width: 0;
   }
-  
-  /**
-   * Primary message styling
-   */
+
   .toast-primary-message {
     font-size: .875rem;
     font-weight: 500;
@@ -245,20 +196,14 @@ const closeNotification = (notification) => {
     margin: 0;
     line-height: 1.4;
   }
-  
-  /**
-   * Secondary message styling
-   */
+
   .toast-secondary-message {
     font-size: .8125rem;
     color: #6b7280;
     margin: .25rem 0 0 0;
     line-height: 1.4;
   }
-  
-  /**
-   * Close button styling with hover effects
-   */
+
   .toast-close-button {
     flex-shrink: 0;
     background: none;
@@ -268,70 +213,46 @@ const closeNotification = (notification) => {
     border-radius: .25rem;
     color: #9ca3af;
     transition: all 0.2s ease;
-  
+
     &:hover {
       color: #6b7280;
       background-color: #f3f4f6;
     }
   }
-  
-  /**
-   * Notification type modifiers
-   * Each type has distinct border and text coloring
-   */
+
+  // Type-specific styling
   &.success {
     border-left: 4px solid #10b981;
-    .toast-content {
-      .toast-primary-message {
-        color: #10b981;
-      }
+    .toast-content .toast-primary-message {
+      color: #10b981;
     }
   }
 
   &.error {
     border-left: 4px solid #ef4444;
-    .toast-content {
-      .toast-primary-message {
-        color: #ef4444;
-      }
+    .toast-content .toast-primary-message {
+      color: #ef4444;
     }
   }
 
   &.warning {
     border-left: 4px solid #f59e0b;
-    .toast-content {
-      .toast-primary-message {
-        color: #f59e0b;
-      }
+    .toast-content .toast-primary-message {
+      color: #f59e0b;
     }
   }
 
   &.info {
     border-left: 4px solid #3b82f6;
-    .toast-content {
-      .toast-primary-message {
-        color: #3b82f6;
-      }
+    .toast-content .toast-primary-message {
+      color: #3b82f6;
     }
   }
 }
 
-/**
- * Position-specific stack direction modifiers
- * Bottom positions use reverse column direction for natural stacking
- */
-.position-bottom-right {
-  .toast-stack {
-    flex-direction: column-reverse;
-  }
-}
-
-.position-bottom-left {
-  .toast-stack {
-    flex-direction: column-reverse;
-  }
-}
-
+// Position-specific stack ordering
+.position-bottom-right,
+.position-bottom-left,
 .position-bottom {
   .toast-stack {
     flex-direction: column-reverse;
@@ -340,195 +261,284 @@ const closeNotification = (notification) => {
 </style>
 ```
 
-## Key Features Explained
-
-### 1. Internal State Management
-The component uses internal reactive references for state management:
+## useToast.js Composable
 
 ```javascript
-const notifications = ref([...]) // Notification array
-const offset = ref({ x: 1, y: 1 }) // Positioning offset
-const notificationPosition = ref('bottom-right') // Toast position
-```
+// composables/useToast.js
+import { ref, computed } from 'vue'
+import { v4 as uuidv4 } from 'uuid'
 
-### 2. Store Integration (Optional)
-The component can be configured to use Pinia store by uncommenting:
+/**
+ * useToast - Global toast notification composable
+ * 
+ * Provides methods for showing notifications and managing global toast state.
+ * Uses reactive state that persists across component instances.
+ */
 
-```javascript
-// import { useToastNotification } from '@/stores/toastNotification.store.js'
-// import { storeToRefs } from 'pinia'
-// const toastStore = useToastNotification()
-// const {notifications, offset, notificationPosition} = storeToRefs(toastStore)
-```
-
-### 3. Dynamic Positioning
-The computed `containerStyle` calculates positioning based on:
-- `notificationPosition`: Determines screen corner/edge placement
-- `offset`: Provides spacing from screen edges (rem units)
-- Automatic rem-to-pixel conversion for consistent sizing
-
-### 4. Notification Structure
-Each notification object supports:
-```javascript
-{
-  iconRef: "HTML string for SVG icon",
-  primaryMessage: "Main message text",
-  secondaryMessage: "Optional secondary text",
-  showCloseButton: true/false,
-  timeout: 5000, // milliseconds (not implemented)
-  isPersistent: true/false,
-  notificationClass: ["success", "error", "warning", "info"]
-}
-```
-
-### 5. Styling System
-- **Base Styles**: Clean, modern design with optional box-shadow (commented out)
-- **Type Modifiers**: Color-coded left borders and text colors for different notification types
-- **Responsive**: Flexible width constraints (18.75rem - 25rem)
-- **Accessibility**: Proper ARIA labels for close buttons
-
-### 6. Positioning Options
-Supports 6 positioning modes with appropriate stacking direction:
-- Top positions: normal column direction
-- Bottom positions: reverse column direction for natural stacking
-
-## Implementation Notes
-
-### Current Limitations
-1. **Close Button**: Logs to console but doesn't remove notifications
-2. **No Auto-dismiss**: Timeout functionality not implemented
-3. **Static Content**: Single hardcoded notification for demonstration
-4. **No External API**: No methods exposed for external interaction
-
-### Recommended Enhancements
-1. **Implement Notification Removal**:
-```javascript
-const closeNotification = (notification) => {
-  const index = notifications.value.findIndex(n => n.id === notification.id)
-  if (index > -1) {
-    notifications.value.splice(index, 1)
-  }
-}
-```
-
-2. **Add Auto-dismiss Functionality**:
-```javascript
-const addNotification = (notification) => {
-  notifications.value.push(notification)
-  
-  if (!notification.isPersistent && notification.timeout) {
-    setTimeout(() => {
-      closeNotification(notification)
-    }, notification.timeout)
-  }
-}
-```
-
-3. **Enable Store Integration**:
-```javascript
-// Uncomment store imports and refs for global state management
-```
-
-4. **Add Enter/Leave Transitions**:
-```vue
-<TransitionGroup name="toast" tag="div" class="toast-stack">
-  <!-- notification content -->
-</TransitionGroup>
-```
-
-### Usage Patterns
-
-#### Current Usage (Internal State)
-```vue
-<template>
-  <OToast />
-</template>
-```
-
-#### With Store Integration
-```vue
-<script setup>
-import { useToastNotification } from '@/stores/toastNotification.store.js'
-
-const toastStore = useToastNotification()
-
-// Add notifications via store
-toastStore.addNotification({
-  primaryMessage: "Success!",
-  notificationClass: ["success"]
+// Global state for toast notifications
+const notifications = ref([])
+const config = ref({
+  position: 'bottom-right',
+  offset: { x: 1, y: 1 }, // in rem
+  defaultTimeout: 5000,
+  maxNotifications: null
 })
-</script>
 
-<template>
-  <OToast />
-</template>
-```
+/**
+ * Default icons for different notification types
+ * Using SVG for scalability and customization
+ */
+const defaultIcons = {
+  success: `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12.4735 4.80667C12.4115 4.74418 12.3378 4.69458 12.2565 4.66074C12.1753 4.62689 12.0881 4.60947 12.0001 4.60947C11.9121 4.60947 11.825 4.62689 11.7437 4.66074C11.6625 4.69458 11.5888 4.74418 11.5268 4.80667L6.56013 9.78L4.47346 7.68667C4.40911 7.62451 4.33315 7.57563 4.24992 7.54283C4.16668 7.51003 4.0778 7.49394 3.98834 7.49549C3.89889 7.49703 3.81062 7.51619 3.72857 7.55185C3.64651 7.58751 3.57229 7.63898 3.51013 7.70333C3.44797 7.76768 3.39909 7.84364 3.36629 7.92688C3.33349 8.01011 3.3174 8.099 3.31895 8.18845C3.3205 8.2779 3.33965 8.36618 3.37531 8.44823C3.41097 8.53028 3.46245 8.60451 3.5268 8.66667L6.0868 11.2267C6.14877 11.2892 6.22251 11.3387 6.30375 11.3726C6.38498 11.4064 6.47212 11.4239 6.56013 11.4239C6.64814 11.4239 6.73527 11.4064 6.81651 11.3726C6.89775 11.3387 6.97149 11.2892 7.03346 11.2267L12.4735 5.78667C12.5411 5.72424 12.5951 5.64847 12.6321 5.56414C12.669 5.4798 12.6881 5.38873 12.6881 5.29667C12.6881 5.2046 12.669 5.11353 12.6321 5.02919C12.5951 4.94486 12.5411 4.86909 12.4735 4.80667Z" fill="#10b981"/>
+  </svg>`,
+  error: `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M8 1.33334C4.32 1.33334 1.33333 4.32001 1.33333 8.00001C1.33333 11.68 4.32 14.6667 8 14.6667C11.68 14.6667 14.6667 11.68 14.6667 8.00001C14.6667 4.32001 11.68 1.33334 8 1.33334ZM10.6667 9.78001L9.78 10.6667L8 8.88668L6.22 10.6667L5.33333 9.78001L7.11333 8.00001L5.33333 6.22001L6.22 5.33334L8 7.11334L9.78 5.33334L10.6667 6.22001L8.88667 8.00001L10.6667 9.78001Z" fill="#ef4444"/>
+  </svg>`,
+  warning: `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M8.86602 2.5C8.62877 2.06698 8.33021 1.83333 8 1.83333C7.66979 1.83333 7.37123 2.06698 7.13398 2.5L1.20096 12.5C0.963708 12.933 0.963708 13.4003 1.20096 13.8333C1.43821 14.2664 1.73677 14.5 2.06699 14.5H13.933C14.2632 14.5 14.5618 14.2664 14.799 13.8333C15.0363 13.4003 15.0363 12.933 14.799 12.5L8.86602 2.5ZM8 6.16667C8.2301 6.16667 8.41667 6.35324 8.41667 6.58333V9.25C8.41667 9.4801 8.2301 9.66667 8 9.66667C7.7699 9.66667 7.58333 9.4801 7.58333 9.25V6.58333C7.58333 6.35324 7.7699 6.16667 8 6.16667ZM8 12.1667C7.5398 12.1667 7.16667 11.7936 7.16667 11.3333C7.16667 10.8731 7.5398 10.5 8 10.5C8.4602 10.5 8.83333 10.8731 8.83333 11.3333C8.83333 11.7936 8.4602 12.1667 8 12.1667Z" fill="#f59e0b"/>
+  </svg>`,
+  info: `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M8 1.33334C4.32 1.33334 1.33333 4.32001 1.33333 8.00001C1.33333 11.68 4.32 14.6667 8 14.6667C11.68 14.6667 14.6667 11.68 14.6667 8.00001C14.6667 4.32001 11.68 1.33334 8 1.33334ZM8.66667 11.3333H7.33333V7.33334H8.66667V11.3333ZM8.66667 6.00001H7.33333V4.66668H8.66667V6.00001Z" fill="#3b82f6"/>
+  </svg>`
+}
 
-The component provides a solid foundation for toast notifications but requires additional implementation for production-ready features like notification management and auto-dismiss functionality.
+export function useToast() {
+  /**
+   * Generate unique ID for each notification
+   * @returns {string} UUID v4 string
+   */
+  const generateId = () => uuidv4()
 
-# Store Implementation with Pinia
+  /**
+   * Add a new toast notification
+   * @param {Object} options - Notification options
+   * @returns {Object|null} Created notification object or null if invalid
+   */
+  const showToast = (options) => {
+    const {
+      type = 'info',
+      primaryMessage,
+      secondaryMessage = null,
+      timeout = config.value.defaultTimeout,
+      isPersistent = false,
+      showCloseButton = true,
+      icon = null
+    } = options
 
-```js
-import { defineStore } from 'pinia';
+    // Validate required fields
+    if (!primaryMessage) {
+      console.warn('Toast notification requires a primaryMessage')
+      return null
+    }
 
+    // Create notification object
+    const notification = {
+      id: generateId(),
+      type,
+      primaryMessage,
+      secondaryMessage,
+      iconRef: icon || defaultIcons[type] || defaultIcons.info,
+      showCloseButton,
+      timeout,
+      isPersistent,
+      notificationClass: [type],
+      createdAt: Date.now()
+    }
 
+    // Add to notifications array
+    notifications.value.push(notification)
 
+    // Limit max notifications
+    if (config.value.maxNotifications && (notifications.value.length > config.value.maxNotifications)) {
+      notifications.value.shift()
+    }
 
-export const useToastNotification = defineStore('toastNotification', {
-  state: () => {
-    return { 
-      notifications: [
-      {
-        iconRef: `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M12.4735 4.80667C12.4115 4.74418 12.3378 4.69458 12.2565 4.66074C12.1753 4.62689 12.0881 4.60947 12.0001 4.60947C11.9121 4.60947 11.825 4.62689 11.7437 4.66074C11.6625 4.69458 11.5888 4.74418 11.5268 4.80667L6.56013 9.78L4.47346 7.68667C4.40911 7.62451 4.33315 7.57563 4.24992 7.54283C4.16668 7.51003 4.0778 7.49394 3.98834 7.49549C3.89889 7.49703 3.81062 7.51619 3.72857 7.55185C3.64651 7.58751 3.57229 7.63898 3.51013 7.70333C3.44797 7.76768 3.39909 7.84364 3.36629 7.92688C3.33349 8.01011 3.3174 8.099 3.31895 8.18845C3.3205 8.2779 3.33965 8.36618 3.37531 8.44823C3.41097 8.53028 3.46245 8.60451 3.5268 8.66667L6.0868 11.2267C6.14877 11.2892 6.22251 11.3387 6.30375 11.3726C6.38498 11.4064 6.47212 11.4239 6.56013 11.4239C6.64814 11.4239 6.73527 11.4064 6.81651 11.3726C6.89775 11.3387 6.97149 11.2892 7.03346 11.2267L12.4735 5.78667C12.5411 5.72424 12.5951 5.64847 12.6321 5.56414C12.669 5.4798 12.6881 5.38873 12.6881 5.29667C12.6881 5.2046 12.669 5.11353 12.6321 5.02919C12.5951 4.94486 12.5411 4.86909 12.4735 4.80667Z" fill="#3A393A"/>
-          </svg>`,
-        primaryMessage: "message comes here",
-        secondaryMessage: "secondary message here",
-        showCloseButton: true,
-        timeout: 5000,
-        isPersistent: false,
-        notificationClass: [ "success" ],
-      },
-    ],
-    notificationTimeoutRefTracker: {},
-    notificationPosition: "top-right",
-    offset: {
-      x: 1,
-      y: 1,
+    // Auto-remove after timeout (unless persistent)
+    if (!isPersistent && timeout > 0) {
+      setTimeout(() => {
+        removeNotification(notification)
+      }, timeout)
+    }
+
+    return notification
+  }
+
+  /**
+   * Remove a specific notification
+   * @param {Object} notificationToRemove - Notification object to remove
+   */
+  const removeNotification = (notificationToRemove) => {
+    const index = notifications.value.findIndex(
+      n => n.id === notificationToRemove.id
+    )
+    if (index > -1) {
+      notifications.value.splice(index, 1)
     }
   }
-  },
-	actions: {
-		addNotification(notification) {
 
-			let id = new Date().getTime();
-			notification.id = id;
-			this.insertNotification(notification);
+  /**
+   * Clear all notifications
+   */
+  const clearAll = () => {
+    notifications.value.length = 0
+  }
 
-			if (!notification.isPersistent) {
+  // Convenience methods for different types
+  const success = (primaryMessage, options = {}) => {
+    return showToast({
+      type: 'success',
+      primaryMessage,
+      ...options
+    })
+  }
 
-				this.notificationTimeoutRefTracker[id] = setTimeout(() => {
+  const error = (primaryMessage, options = {}) => {
+    return showToast({
+      type: 'error',
+      primaryMessage,
+      isPersistent: true, // Errors should be persistent by default
+      ...options
+    })
+  }
 
-					this.removeNotification(notification);
+  const warning = (primaryMessage, options = {}) => {
+    return showToast({
+      type: 'warning',
+      primaryMessage,
+      ...options
+    })
+  }
 
-				}, notification.timeout || 5000);
+  const info = (primaryMessage, options = {}) => {
+    return showToast({
+      type: 'info',
+      primaryMessage,
+      ...options
+    })
+  }
 
-			}
+  // Configuration methods
+  const setPosition = (position) => {
+    const validPositions = [
+      'top-left', 'top', 'top-right',
+      'bottom-left', 'bottom', 'bottom-right'
+    ]
 
-		},
-		removeNotification(notification) {
+    if (validPositions.includes(position)) {
+      config.value.position = position
+    } else {
+      console.warn('Invalid toast position:', position)
+    }
+  }
 
-			this.setNotifications(this.notifications.filter(e => e.id !== notification.id));
-			delete this.notificationTimeoutRefTracker[notification.id];
+  const setOffset = (x, y) => {
+    config.value.offset = { x, y }
+  }
 
-		},
-		insertNotification(notification) {
-			this.notifications.push(notification);
-		},
-    setNotifications(notifications) {
-      this.notifications = notifications;
-    },
-	},
-	getters: {}
-});
+  const setDefaultTimeout = (timeout) => {
+    config.value.defaultTimeout = timeout
+  }
+
+  const setMaxNotifications = (max) => {
+    config.value.maxNotifications = max
+  }
+
+  // Computed properties
+  const hasNotifications = computed(() => notifications.value.length > 0)
+  const notificationCount = computed(() => notifications.value.length)
+
+  return {
+    // State
+    notifications: computed(() => notifications.value),
+    config: computed(() => config.value),
+
+    // Computed
+    hasNotifications,
+    notificationCount,
+
+    // Methods
+    showToast,
+    removeNotification,
+    clearAll,
+
+    // Convenience methods
+    success,
+    error,
+    warning,
+    info,
+
+    // Configuration
+    setPosition,
+    setOffset,
+    setDefaultTimeout,
+    setMaxNotifications
+  }
+}
 ```
+
+## Installation
+
+### 1. Install Dependencies
+
+```bash
+npm install uuid
+npm install --save-dev @types/uuid  # if using TypeScript
+```
+
+### 2. Add the Files
+
+Create the files in your project:
+- `src/components/OToast.vue` 
+- `src/composables/useToast.js`
+
+### 3. Add to Your App
+
+```vue
+<!-- App.vue or your root component -->
+<template>
+  <div id="app">
+    <!-- Your app content -->
+    
+    <!-- Add toast component -->
+    <OToast />
+  </div>
+</template>
+
+<script setup>
+import OToast from '@/components/OToast.vue'
+</script>
+```
+
+### 4. Use Anywhere
+
+```vue
+<script setup>
+import { useToast } from '@/composables/useToast'
+
+const { success, error } = useToast()
+
+const handleClick = () => {
+  success('Hello from toast!')
+}
+</script>
+```
+
+## Features
+
+- **Global State Management**: Single source of truth for all notifications
+- **Composable Architecture**: Clean separation of concerns using Vue 3 Composition API
+- **Auto-dismiss**: Configurable timeouts with persistent option for critical messages
+- **Type Safety**: Built-in validation and error handling
+- **Customizable**: Full control over positioning, styling, and behavior
+- **Accessible**: Proper ARIA labels and keyboard interaction support
+- **Performance**: Efficient reactivity with minimal re-renders
+
+## Notes
+
+- The composable uses global singleton state - all instances share notifications
+- Error notifications are persistent by default for better UX
+- UUID ensures unique notification IDs even with rapid-fire notifications
+- The component handles responsive positioning and rem-to-pixel conversion
+- Stack direction reverses for bottom positions to show newest on top
+- Maximum notification limits help prevent UI overwhelming

@@ -1,250 +1,261 @@
 # Toast Component Demo
 
-This page demonstrates the Toast component with its current implementation.
+This page demonstrates the Toast component with its new `useToast` composable implementation.
 
-## Default State
+## Interactive Demo
 
-The component displays with its default notification configuration:
+The toast component now uses a powerful composable system for state management:
 
-```vue
+
+
 <template>
-  <OToast />
-</template>
-```
-<OToast></OToast>
-
-This will show a success toast with the default message "message comes here" and secondary message "secondary message here".
-
-## Current Implementation
-
-The component currently uses internal reactive state:
-
-```vue
-<template>
-  <div 
-    v-if="notifications.length > 0"
-    :class="[
-      'toast-container',
-      `position-${notificationPosition}`
-    ]"
-    :style="containerStyle"
-  >
-    <div class="toast-stack">
-      <div
-        v-for="notification in notifications"
-        :key="notification.id"
-        :class="[
-          'toast-notification',
-          ...notification.notificationClass
-        ]"
-      >
-        <div class="toast-content">
-          <div class="toast-icon" v-if="notification.iconRef" v-html="notification.iconRef"></div>
-          <div class="toast-messages">
-            <div class="toast-primary-message">{{ notification.primaryMessage }}</div>
-            <div v-if="notification.secondaryMessage" class="toast-secondary-message">
-              {{ notification.secondaryMessage }}
-            </div>
-          </div>
-          <button
-            v-if="notification.showCloseButton"
-            @click="closeNotification(notification)"
-            class="toast-close-button"
-            aria-label="Close notification"
-          >
-            <!-- Close icon SVG -->
-          </button>
-        </div>
-      </div>
+  <div class="demo-page">
+    <h1>Toast Notifications Demo</h1>
+    <h3>Basic Toast Types</h3>
+    <div class="button-group">
+      <button @click="showSuccessToast">Show Success</button>
+      <button @click="showErrorToast">Show Error</button>
+      <button @click="showWarningToast">Show Warning</button>
+      <button @click="showInfoToast">Show Info</button>
+      <button @click="showCustomToast">Show Custom</button>
+      <button @click="clearAllToasts">Clear All</button>
     </div>
+    <h3>Position Configuration: <span>{{ position }}</span></h3>
+    <div class="button-group">
+      <button @click="changePosition('top-right')">Top Right</button>
+      <button @click="changePosition('top-left')">Top Left</button>
+      <button @click="changePosition('top')">Top</button>
+      <button @click="changePosition('bottom-right')">Bottom Right</button>
+      <button @click="changePosition('bottom-left')">Bottom Left</button>
+      <button @click="changePosition('bottom')">Bottom</button>
+    </div>
+    <h3>Max Toasts limit: <span>{{ maxLimit ? maxLimit : 'No limit' }}</span></h3>
+    <div class="button-group">
+      <button @click="changeMaxToasts(3)">3</button>
+      <button @click="changeMaxToasts(4)">4</button>
+      <button @click="changeMaxToasts(5)">5</button>
+      <button @click="changeMaxToasts(6)">6</button>
+      <button @click="changeMaxToasts(null)">Remove limit</button>
+    </div>
+    <h3>X & Y Offset in Rems: <span>({{ xOffset }}, {{ yOffset }})</span></h3>
+    <div class="button-group">
+      <button @click="changeOffset(1, 1)">(1,1)</button>
+      <button @click="changeOffset(2, 2)">(2,2)</button>
+      <button @click="changeOffset(3, 3)">(3,3)</button>
+      <button @click="changeOffset(1, 3)">(1,3)</button>
+    </div>
+    <!-- Toast component with composable integration -->
   </div>
 </template>
 
 <script setup>
-import { computed, inject, ref } from 'vue'
+import { ref } from 'vue'
+import { useToast } from '../../../src/composables/useToast'
 
-const convertRemToPixels = inject('convertRemToPixels', null)
+const { 
+  success, 
+  error, 
+  warning, 
+  info, 
+  showToast, 
+  clearAll,
+  setPosition,
+  setOffset,
+  setDefaultTimeout,
+  setMaxNotifications
+} = useToast()
 
-// Internal state management
-const notifications = ref([
-  {
-    iconRef: `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M12.4735 4.80667C12.4115 4.74418 12.3378 4.69458 12.2565 4.66074..." fill="#3A393A"/>
-      </svg>`,
-    primaryMessage: "message comes here",
-    secondaryMessage: "secondary message here",
-    showCloseButton: true,
-    timeout: 5000,
+let maxLimit = ref(null)
+let xOffset = ref(1)
+let yOffset = ref(1)
+let position = ref('bottom-right')
+
+// Simple usage examples
+const showSuccessToast = () => {
+  success('Operation completed successfully!')
+}
+
+const showErrorToast = () => {
+  error('Something went wrong', {
+    secondaryMessage: 'Please try again later'
+  })
+}
+
+const showWarningToast = () => {
+  warning('This action cannot be undone', {
+    secondaryMessage: 'Please proceed with caution'
+  })
+}
+
+const showInfoToast = () => {
+  info('New update available', {
+    secondaryMessage: 'Click here to learn more'
+  })
+}
+
+// Custom toast with all options
+const showCustomToast = () => {
+  showToast({
+    type: 'success',
+    primaryMessage: 'Custom notification',
+    secondaryMessage: 'With custom settings',
+    timeout: 10000,
     isPersistent: false,
-    notificationClass: ["success"]
+    showCloseButton: true,
+    icon: `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8 0L10.2451 5.75488H16L11.8776 9.24512L14.1224 15L8 11.5049L1.87764 15L4.12236 9.24512L0 5.75488H5.75488L8 0Z" fill="#f59e0b"/>
+    </svg>`
+  })
+}
+
+const clearAllToasts = () => {
+  clearAll()
+}
+
+// Configuration examples
+const changePosition = (value) => {
+  position.value = value
+  setPosition(value)
+}
+
+const changeMaxToasts = (max) => {
+  maxLimit.value = max
+  setMaxNotifications(max)
+}
+
+const changeOffset = (x, y) => {
+  xOffset.value = x
+  yOffset.value = y
+  setOffset(x, y)
+}
+</script>
+
+<style scoped lang="scss">
+  .demo-page {
+    padding: 1rem;
+    width: 100%;
   }
-])
-
-const offset = ref({ x: 1, y: 1 }) // offset in rem
-const notificationPosition = ref('bottom-right')
-
-// Computed style for positioning
-const containerStyle = computed(() => {
-  let { x, y } = offset.value
-  x = convertRemToPixels ? convertRemToPixels(x) : x * parseInt(getComputedStyle(document.documentElement).fontSize)
-  y = convertRemToPixels ? convertRemToPixels(y) : y * parseInt(getComputedStyle(document.documentElement).fontSize)
-  const position = notificationPosition.value
-
-  const styles = {}
-
-  switch (position) {
-    case 'top-right':
-      styles.top = `${y}px`
-      styles.right = `${x}px`
-      break
-    case 'top-left':
-      styles.top = `${y}px`
-      styles.left = `${x}px`
-      break
-    case 'top':
-      styles.top = `${y}px`
-      styles.left = '50%'
-      styles.transform = 'translateX(-50%)'
-      break
-    case 'bottom-right':
-      styles.bottom = `${y}px`
-      styles.right = `${x}px`
-      break
-    case 'bottom-left':
-      styles.bottom = `${y}px`
-      styles.left = `${x}px`
-      break
-    case 'bottom':
-      styles.bottom = `${y}px`
-      styles.left = '50%'
-      styles.transform = 'translateX(-50%)'
-      break
+  h1 {
+    margin-bottom: 0.5rem;
+    color: #2c3e50;
   }
+  h3 {
+    margin: 2rem 0 1rem 0;
+    color: #34495e;
+    font-size: 1.2rem;
+    border-bottom: 2px solid #ecf0f1;
+    padding-bottom: 0.5rem;
+    span {
+      font-weight: normal;
+      color: #3498db;
+    }
+  }
+  .button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  button {
+    padding: 0.5rem 1rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background: #fff;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+</style>
 
-  return styles
-})
+## Usage Examples
 
-// Close notification handler (currently logs to console)
-const closeNotification = (notification) => {
-  console.log('closeNotification', notification)
-  // Note: Currently doesn't remove the notification from the array
+### Basic Usage
+
+```vue
+<script setup>
+import { useToast } from '@/composables/useToast'
+
+const { success, error, warning, info } = useToast()
+
+// Simple notifications
+const handleSuccess = () => {
+  success('Operation completed successfully!')
+}
+
+const handleError = () => {
+  error('Something went wrong', {
+    secondaryMessage: 'Please try again later'
+  })
 }
 </script>
 ```
 
-## Available Notification Types
+### Advanced Configuration
 
-The component supports different notification types through CSS classes:
+```vue
+<script setup>
+import { useToast } from '@/composables/useToast'
 
-### Success Notification
-```css
-.toast-notification.success {
-  border-left: 4px solid #10b981;
+const { 
+  showToast, 
+  setPosition, 
+  setOffset, 
+  setMaxNotifications 
+} = useToast()
+
+// Configure toast system
+setPosition('top-right')
+setOffset(2, 2) // 2rem from edges
+setMaxNotifications(5)
+
+// Custom toast
+const showCustomNotification = () => {
+  showToast({
+    type: 'warning',
+    primaryMessage: 'Custom notification',
+    secondaryMessage: 'With advanced options',
+    timeout: 8000,
+    isPersistent: false,
+    icon: '⚠️'
+  })
 }
-.toast-notification.success .toast-primary-message {
-  color: #10b981;
-}
+</script>
 ```
 
-### Error Notification
-```css
-.toast-notification.error {
-  border-left: 4px solid #ef4444;
-}
-.toast-notification.error .toast-primary-message {
-  color: #ef4444;
-}
-```
+## Features Demonstrated
 
-### Warning Notification
-```css
-.toast-notification.warning {
-  border-left: 4px solid #f59e0b;
-}
-.toast-notification.warning .toast-primary-message {
-  color: #f59e0b;
-}
-```
+- **Multiple Types**: Success, error, warning, info, and custom types
+- **Flexible Positioning**: All 6 positioning options
+- **Configuration**: Dynamic offset, max notifications, and timeouts
+- **Global State**: Composable-based state management
+- **Auto-dismiss**: Configurable timeouts with persistent options
+- **Custom Icons**: Support for SVG and emoji icons
+- **Stack Management**: Multiple notifications with proper ordering
 
-### Info Notification
-```css
-.toast-notification.info {
-  border-left: 4px solid #3b82f6;
-}
-.toast-notification.info .toast-primary-message {
-  color: #3b82f6;
-}
-```
+## Component Integration
 
-## Positioning Options
-
-The component supports 6 different positioning options:
-
-- `top-left`: Top left corner of the screen
-- `top`: Top center of the screen  
-- `top-right`: Top right corner of the screen
-- `bottom-left`: Bottom left corner of the screen
-- `bottom`: Bottom center of the screen
-- `bottom-right`: Bottom right corner of the screen (default)
-
-## Store Integration
-
-The component can be modified to work with a Pinia store by uncommenting the store-related code:
-
-```javascript
-// Uncomment these lines in the component:
-// import { useToastNotification } from '@/stores/toastNotification.store.js'
-// import { storeToRefs } from 'pinia'
-// const toastStore = useToastNotification()
-// const {notifications, offset, notificationPosition} = storeToRefs(toastStore)
-```
-
-### Example Store Implementation
-
-```javascript
-import { defineStore } from 'pinia'
-
-export const useToastNotification = defineStore('toastNotification', {
-  state: () => ({
-    notifications: [],
-    offset: { x: 1, y: 1 },
-    notificationPosition: 'bottom-right'
-  }),
-  
-  actions: {
-    addNotification(notification) {
-      this.notifications.push({
-        id: Date.now(),
-        ...notification
-      })
-    },
+```vue
+<template>
+  <div>
+    <!-- Your app content -->
+    <button @click="showNotification">Show Toast</button>
     
-    removeNotification(notification) {
-      const index = this.notifications.findIndex(n => n.id === notification.id)
-      if (index > -1) {
-        this.notifications.splice(index, 1)
-      }
-    },
-    
-    clearAllNotifications() {
-      this.notifications = []
-    }
-  }
-})
+    <!-- Toast component - place once in your app -->
+    <OToast />
+  </div>
+</template>
+
+<script setup>
+import { useToast } from '@/composables/useToast'
+import OToast from '@/components/OToast.vue'
+
+const { success } = useToast()
+
+const showNotification = () => {
+  success('Hello from toast!')
+}
+</script>
 ```
 
-## Customization Notes
-
-To customize the component for production use:
-
-1. **Enable Store Integration**: Uncomment the store-related imports and refs
-2. **Implement Notification Removal**: Update the `closeNotification` method to actually remove notifications
-3. **Add Animation**: Consider adding enter/leave transitions for better UX
-4. **Enable Box Shadow**: Uncomment the box-shadow CSS for more depth
-5. **Add Auto-dismiss**: Implement timeout functionality for non-persistent notifications
-
-## Current Limitations
-
-- Store integration is needed
-
-For production use, consider implementing these features or using a props-based approach for better component reusability. 
+The new implementation provides a much more flexible and powerful toast system using Vue's Composition API! 
