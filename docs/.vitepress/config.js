@@ -37,7 +37,8 @@ export default {
               items: [
                 { text: 'Overview', link: '/components/menu/' },
                 { text: 'API Reference', link: '/components/menu/api' },
-                { text: 'Code', link: '/components/menu/code' }
+                { text: 'Code', link: '/components/menu/code' },
+                { text: 'Demo', link: '/components/menu/demo' }
               ]
             },
             {
