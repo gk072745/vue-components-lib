@@ -150,7 +150,8 @@ export default {
               items: [
                 { text: 'Overview', link: '/components/datepicker/' },
                 { text: 'API Reference', link: '/components/datepicker/api' },
-                { text: 'Code', link: '/components/datepicker/code' }
+                { text: 'Code', link: '/components/datepicker/code' },
+                { text: 'Demo', link: '/components/datepicker/demo' }
               ]
             },
             {
