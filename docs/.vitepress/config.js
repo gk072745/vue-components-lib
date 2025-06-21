@@ -203,6 +203,16 @@ export default {
                 { text: 'Demo', link: '/components/colorpicker/demo' }
               ]
             },
+            {
+              text: 'Dropdown',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/dropdown/' },
+                { text: 'API Reference', link: '/components/dropdown/api' },
+                { text: 'Code', link: '/components/dropdown/code' },
+                { text: 'Demo', link: '/components/dropdown/demo' }
+              ]
+            }
           ]
         },
         {

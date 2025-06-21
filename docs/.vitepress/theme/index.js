@@ -27,6 +27,7 @@ import OTimePicker from "../../../src/components/OTimePicker.vue";
 import OToast from '../../../src/components/OToast.vue'
 import OPopOver from '../../../src/components/OPopOver.vue'
 import OBreadCrumb from '../../../src/components/OBreadCrumb.vue' 
+import ODropdown from '../../../src/components/ODropdown.vue'
 import { useToast } from '../../../src/composables/useToast'
 
 export default {
@@ -63,5 +64,6 @@ export default {
     app.component('OPopOver', OPopOver);
     app.component('OBreadCrumb', OBreadCrumb);
     app.component('OToast', OToast)
+    app.component('ODropdown', ODropdown)
   }
 }
