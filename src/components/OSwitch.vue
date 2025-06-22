@@ -111,17 +111,20 @@ const handleSwitchChange = () => {
     />
     <span
       class="switch-slider"
-      :style="{ '--bg-color': bgColor, '--active-bg-color': activeBgColor }"
+      :style="{
+        '--bg-color': bgColor,
+        '--active-bg-color': activeBgColor,
+        color: dotLabelColors?.[internalValue] || '#000',
+      }"
     >
+      {{ dotLabels?.[internalValue] }}
       <span
         class="switch-slider-dot"
         :style="{
           '--slider-color': sliderColor,
           '--active-slider-color': activeSliderColor,
-          color: dotLabelColors?.[internalValue] || '#000',
         }"
       >
-        {{ dotLabels?.[internalValue] }}
       </span>
     </span>
     <slot name="right-label" v-if="label && labelPosition === 'right'">
@@ -149,6 +152,7 @@ const handleSwitchChange = () => {
 
     &:checked + .switch-slider {
       background-color: var(--active-bg-color);
+      justify-content: flex-start;
 
       .switch-slider-dot {
         background-color: var(--active-slider-color);
@@ -160,7 +164,7 @@ const handleSwitchChange = () => {
 
   .switch-slider {
     position: relative;
-    width: 4rem;
+    min-width: 4rem;
     height: 2rem;
     background-color: var(--bg-color);
     border-radius: 1rem;
@@ -168,6 +172,7 @@ const handleSwitchChange = () => {
     display: flex;
     align-items: center;
     cursor: pointer;
+    justify-content: flex-end;
 
     .switch-slider-dot {
       position: absolute;
@@ -201,14 +206,15 @@ const handleSwitchChange = () => {
   &.xs {
     font-size: 0.75rem;
     .switch-slider {
-      width: 2.5rem;
+      min-width: 2.5rem;
       height: 1.25rem;
+      font-size: 0.375rem;
+      padding-inline: 0.25rem;
 
       .switch-slider-dot {
         width: 1rem;
         height: 1rem;
         margin: 0 0.1875rem;
-        font-size: 0.375rem;
       }
     }
 
@@ -218,15 +224,15 @@ const handleSwitchChange = () => {
 
     &.inset {
       .switch-slider {
-        width: 1.75rem;
+        min-width: 1.75rem;
         height: 0.75rem;
         margin-right: 0.5rem;
+        font-size: 0.375rem;
 
         .switch-slider-dot {
           width: 1rem;
           height: 1rem;
           margin: 0 0.1875rem;
-          font-size: 0.375rem;
           box-shadow:
             0px 2px 1px -1px rgba(0, 0, 0, 0.2),
             0px 1px 1px 0px rgba(0, 0, 0, 0.14),
@@ -239,14 +245,15 @@ const handleSwitchChange = () => {
   &.sm {
     font-size: 0.875rem;
     .switch-slider {
-      width: 3rem;
+      min-width: 3rem;
       height: 1.5rem;
+      font-size: 0.4375rem;
+      padding-inline: .3125rem;
 
       .switch-slider-dot {
         width: 1.25rem;
         height: 1.25rem;
         margin: 0 0.1875rem;
-        font-size: 0.4375rem;
       }
     }
 
@@ -256,15 +263,15 @@ const handleSwitchChange = () => {
 
     &.inset {
       .switch-slider {
-        width: 1.875rem;
+        min-width: 2.125rem;
         height: 0.875rem;
         margin-right: 0.5rem;
+        font-size: 0.4375rem;
 
         .switch-slider-dot {
           width: 1.125rem;
           height: 1.125rem;
           margin: 0 0.1875rem;
-          font-size: 0.4375rem;
           box-shadow:
             0px 2px 1px -1px rgba(0, 0, 0, 0.2),
             0px 1px 1px 0px rgba(0, 0, 0, 0.14),
@@ -277,14 +284,15 @@ const handleSwitchChange = () => {
   &.md {
     font-size: 1rem;
     .switch-slider {
-      width: 4rem;
+      min-width: 4rem;
       height: 2rem;
+      font-size: 0.5625rem;
+      padding-inline: 0.375rem;
 
       .switch-slider-dot {
         width: 1.5rem;
         height: 1.5rem;
         margin: 0 0.25rem;
-        font-size: 0.5rem;
         font-size: 0.5625rem;
       }
     }
@@ -295,15 +303,16 @@ const handleSwitchChange = () => {
 
     &.inset {
       .switch-slider {
-        width: 2.25rem;
+        min-width: 2.5rem;
         height: 1rem;
         margin-right: 0.625rem;
+        font-size: 0.5625rem;
+        padding-inline: 0.25rem;
 
         .switch-slider-dot {
           width: 1.25rem;
           height: 1.25rem;
           margin: 0 0.25rem;
-          font-size: 0.5625rem;
           box-shadow:
             0px 2px 1px -1px rgba(0, 0, 0, 0.2),
             0px 1px 1px 0px rgba(0, 0, 0, 0.14),
@@ -316,15 +325,16 @@ const handleSwitchChange = () => {
   &.lg {
     font-size: 1.125rem;
     .switch-slider {
-      width: 5rem;
+      min-width: 5rem;
       height: 2.5rem;
       border-radius: 1.25rem;
+      font-size: 0.6875rem;
+      padding-inline: 0.5rem;
 
       .switch-slider-dot {
         width: 2rem;
         height: 2rem;
         margin: 0 0.375rem;
-        font-size: 0.625rem;
       }
     }
 
@@ -334,15 +344,16 @@ const handleSwitchChange = () => {
 
     &.inset {
       .switch-slider {
-        width: 2.5rem;
+        min-width: 3.125rem;
         height: 1rem;
         margin-right: 0.625rem;
+        padding-inline: 0.375rem;
+        font-size: 0.6875rem;
 
         .switch-slider-dot {
           width: 1.5rem;
           height: 1.5rem;
           margin: 0 0.375rem;
-          font-size: 0.625rem;
 
           box-shadow:
             0px 2px 1px -1px rgba(0, 0, 0, 0.2),
@@ -356,15 +367,15 @@ const handleSwitchChange = () => {
   &.xl {
     font-size: 1.25rem;
     .switch-slider {
-      width: 6rem;
+      min-width: 6rem;
       height: 3rem;
       border-radius: 1.5rem;
-
+      font-size: .875rem;
+      padding-inline: 0.5rem;
       .switch-slider-dot {
         width: 2.5rem;
         height: 2.5rem;
         margin: 0 0.375rem;
-        font-size: 0.75rem;
       }
     }
 
@@ -374,15 +385,15 @@ const handleSwitchChange = () => {
 
     &.inset {
       .switch-slider {
-        width: 3rem;
+        min-width: 3.5rem;
         height: 1.25rem;
         margin-right: 0.625rem;
+        font-size: 0.75rem;
 
         .switch-slider-dot {
           width: 1.75rem;
           height: 1.75rem;
           margin: 0 0.375rem;
-          font-size: 0.75rem;
 
           box-shadow:
             0px 2px 1px -1px rgba(0, 0, 0, 0.2),
