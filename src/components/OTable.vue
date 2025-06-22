@@ -90,6 +90,11 @@ const props = defineProps({
   async: {
     type: Boolean,
     default: false
+  },
+
+  isAlternateRowColored: {
+    type: Boolean,
+    default: false
   }
 });
 
@@ -205,7 +210,7 @@ function onTableCellBlur(event, rowData, cell) {
         <tr 
           v-for="(rowData, rowIndex) in paginatedData" 
           :key="rowIndex"
-          :class="{ 'hover-enabled': enableHover }"
+          :class="{ 'hover-enabled': enableHover, 'alternate-row-colored': isAlternateRowColored }"
         >
           <td
             v-for="(cell, cellIndex) in headers"
@@ -429,14 +434,18 @@ function onTableCellBlur(event, rowData, cell) {
       &:has(th) {
         background-color: #B697ED;
       }
-      
-      &:has(td):nth-child(2n-1) {
-        background: white;
+
+      &.alternate-row-colored {
+        
+        &:has(td):nth-child(2n-1) {
+          background: white;
+        }
+        
+        &:has(td):nth-child(2n) {
+          background: #D9D9D9;
+        }
       }
       
-      &:has(td):nth-child(2n) {
-        background: #D9D9D9;
-      }
     }
     
     tbody {

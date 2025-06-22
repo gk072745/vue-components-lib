@@ -1,42 +1,48 @@
 # Table Component
 
-A versatile table component with dynamic headers, content, infinite scroll, sorting, and pagination capabilities.
+A versatile and feature-rich table component with dynamic headers, sorting, pagination, infinite scroll, and customizable content.
 
 ## Overview
 
 The Table component provides:
 
-- Dynamic header and cell rendering
-- Customizable styling for headers and cells
+- Dynamic header configuration with sorting capabilities
+- Flexible data display with custom cell content
+- Built-in sorting (client-side and server-side)
+- Pagination support with customizable page sizes
 - Infinite scroll functionality
-- Column sorting (both client-side and server-side)
-- Pagination support
+- Hover effects and alternate row coloring
 - Keyboard navigation and accessibility features
-- Event handling for cell interactions
+- Customizable styling and layout
 
 ## When to Use
 
-Use the Table component when you need to display tabular data with:
+Use the Table component when you need to:
 
-- Dynamic columns and rows
-- Custom cell rendering
-- Infinite scrolling for large datasets
-- Interactive cells with click and keyboard events
-- Sortable columns
-- Paginated data display
-- Server-side data handling
+- Display structured data in a tabular format
+- Show large datasets with pagination or infinite scroll
+- Provide sortable columns for data analysis
+- Create interactive data tables with custom cell content
+- Build data dashboards and admin interfaces
+- Display user lists, product catalogs, or financial data
+- Create responsive data tables with modern UX
 
 ## Key Features
 
-- **Dynamic Headers**: Define columns with custom styling, rendering, and sorting capabilities
-- **Custom Cell Rendering**: Use slots to customize how cells are displayed
-- **Infinite Scroll**: Built-in support for loading more data when scrolling to the bottom
-- **Sorting**: Client-side and server-side sorting support for columns
-- **Pagination**: Built-in pagination with customizable items per page
-- **Accessibility**: Keyboard navigation and focus management
-- **Styling**: Customizable styling for headers and cells with CSS classes
-- **Async Mode**: Support for server-side handling of sorting and pagination
+- **Dynamic Headers**: Configurable column headers with text, keys, and styling
+- **Sorting**: Client-side and server-side sorting with visual indicators
+- **Pagination**: Built-in pagination with Previous/Next navigation
+- **Infinite Scroll**: Load more data automatically when scrolling to bottom
+- **Custom Cell Content**: Slot-based customization for cell rendering
+- **Hover Effects**: Optional row hover highlighting
+- **Alternate Row Colors**: Optional alternating row background colors
+- **Responsive Design**: Adapts to different screen sizes
+- **Accessibility**: Keyboard navigation and ARIA support
+- **Async Mode**: Support for server-side data handling
+- **Custom Styling**: Flexible CSS classes for headers and cells
 
 [API Reference →](./api)
 
 [View Code →](./code)
+
+[View Demo →](./demo)

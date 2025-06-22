@@ -4,15 +4,15 @@
 This component requires:
 
 - Vue 3 with Composition API
-- ScrollObserver component for infinite scroll functionality
+- `OScrollObserver` component for infinite scroll functionality
 :::
 
 ## Full Component Code
 
 ```vue
 <script setup>
-import { toRefs } from "vue";
-import ScrollObserver from "./ScrollObserver.vue";
+import { toRefs, ref, computed } from "vue";
+import ScrollObserver from "./OScrollObserver.vue";
 
 /**
  * OTable - A versatile table component with dynamic headers, content, and infinite scroll
@@ -21,20 +21,22 @@ const emits = defineEmits([
   'cellClicked',
   'scrolledToEndInTable', 
   'onTableCellKeyDown', 
-  'onTableCellBlur'
+  'onTableCellBlur',
+  'onSort',
+  'onPageChange'
 ]);
 
 const props = defineProps({
   /**
    * Array of header objects that define the table columns
-   * @example [{ text: "Name", key: "name", classes: "center", headerClasses: "right" }]
+   * @example [{ text: "Name", key: "name", classes: "center", headerClasses: "right", sortable: true }]
    */
-  headers: {
+   headers: {
     type: Array,
     required: true,
-    default: () => []
+    default: () => [],
   },
-  
+
   /**
    * Array of data objects to be displayed in the table
    * Each object should have keys matching the header keys
@@ -42,9 +44,9 @@ const props = defineProps({
   tableData: {
     type: Array,
     required: true,
-    default: () => []
+    default: () => [],
   },
-  
+
   /**
    * Enables or disables the hover effect on table rows
    */
@@ -59,8 +61,130 @@ const props = defineProps({
   enableInfiniteScroll: {
     type: Boolean,
     default: true
+  },
+
+  /**
+   * Enables or disables pagination
+   */
+  enablePagination: {
+    type: Boolean,
+    default: false
+  },
+
+  /**
+   * Number of items per page when pagination is enabled
+   */
+  itemsPerPage: {
+    type: Number,
+    default: 10
+  },
+
+  /**
+   * Current page number when pagination is enabled
+   */
+  currentPage: {
+    type: Number,
+    default: 1
+  },
+
+  /**
+   * Total number of items for pagination
+   */
+  totalItems: {
+    type: Number,
+    default: 0
+  },
+
+  /**
+   * If true, all user actions (sort, pagination) will be emitted
+   * If false, actions will be handled internally
+   */
+  async: {
+    type: Boolean,
+    default: false
+  },
+
+  isAlternateRowColored: {
+    type: Boolean,
+    default: false
   }
 });
+
+// Internal state for sorting and pagination
+const sortState = ref({
+  key: null,
+  direction: 'asc'
+});
+
+// Computed properties for sorting and pagination
+const sortedData = computed(() => {
+  if (!sortState.value.key || props.async) {
+    return props.tableData;
+  }
+
+  return [...props.tableData].sort((a, b) => {
+    let aValue = a[sortState.value.key];
+    let bValue = b[sortState.value.key];
+
+    // Handle null/undefined values
+    if (aValue === null || aValue === undefined) aValue = '';
+    if (bValue === null || bValue === undefined) bValue = '';
+
+    // Check if both values are numbers (including string numbers)
+    const aIsNumber = !isNaN(aValue) && aValue !== '';
+    const bIsNumber = !isNaN(bValue) && bValue !== '';
+
+    if (aIsNumber && bIsNumber) {
+      // Numerical comparison
+      return sortState.value.direction === 'asc' 
+        ? Number(aValue) - Number(bValue)
+        : Number(bValue) - Number(aValue);
+    } else {
+      // String comparison (case-insensitive)
+      const comparison = String(aValue).toLowerCase().localeCompare(String(bValue).toLowerCase());
+      return sortState.value.direction === 'asc' ? comparison : -comparison;
+    }
+  });
+});
+
+const paginatedData = computed(() => {
+  if (!props.enablePagination || props.async) {
+    return sortedData.value;
+  }
+
+  const start = (props.currentPage - 1) * props.itemsPerPage;
+  const end = start + props.itemsPerPage;
+  return sortedData.value.slice(start, end);
+});
+
+const totalPages = computed(() => {
+  if (!props.enablePagination) return 1;
+  return Math.ceil(props.totalItems / props.itemsPerPage);
+});
+
+// Methods for handling sorting and pagination
+const handleSort = (header) => {
+  if (!header.sortable) return;
+
+  if (props.async) {
+    emits('onSort', {
+      key: header.key,
+      direction: sortState.value.key === header.key && sortState.value.direction === 'asc' ? 'desc' : 'asc'
+    });
+    return;
+  }
+
+  if (sortState.value.key === header.key) {
+    sortState.value.direction = sortState.value.direction === 'asc' ? 'desc' : 'asc';
+  } else {
+    sortState.value.key = header.key;
+    sortState.value.direction = 'asc';
+  }
+};
+
+const handlePageChange = (page) => {
+  emits('onPageChange', page);
+};
 
 /**
  * Handles cell click events and emits data
@@ -72,8 +196,8 @@ const tableCellClicked = (data, cell) => {
 /**
  * Handles reaching the end of the table for infinite scroll
  */
-function handelLoadMoreData(emit) {
-  emit("scrolledToEndInTable");
+function handelLoadMoreData() {
+  emits("scrolledToEndInTable");
 }
 
 /**
@@ -96,9 +220,9 @@ function onTableCellBlur(event, rowData, cell) {
     <table>
       <tbody>
         <tr 
-          v-for="(rowData, rowIndex) in tableData" 
+          v-for="(rowData, rowIndex) in paginatedData" 
           :key="rowIndex"
-          :class="{ 'hover-enabled': enableHover }"
+          :class="{ 'hover-enabled': enableHover, 'alternate-row-colored': isAlternateRowColored }"
         >
           <td
             v-for="(cell, cellIndex) in headers"
@@ -129,10 +253,64 @@ function onTableCellBlur(event, rowData, cell) {
           <th
             v-for="(header, index) in headers"
             :key="index"
-            :class="header.headerClasses"
+            :class="[
+              header.headerClasses,
+              { 
+                'sortable': header.sortable,
+                'sorted-asc': sortState.key === header.key && sortState.direction === 'asc',
+                'sorted-desc': sortState.key === header.key && sortState.direction === 'desc'
+              }
+            ]"
+            @click="header.sortable && handleSort(header)"
           >
-            <slot :name="'header-' + index" :cell="header">
-              {{ header.text }}
+            <slot :name="'header-' + header.key" :cell="header">
+              <div class="header-content">
+                {{ header.text }}
+                <span v-if="header.sortable" class="sort-icon">
+                  <svg
+                    v-if="sortState.key !== header.key"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M7 15l5 5 5-5M7 9l5-5 5 5"/>
+                  </svg>
+                  <svg
+                    v-else-if="sortState.direction === 'asc'"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M7 15l5 5 5-5"/>
+                  </svg>
+                  <svg
+                    v-else
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M7 9l5-5 5 5"/>
+                  </svg>
+                </span>
+              </div>
             </slot>
           </th>
         </tr>
@@ -140,8 +318,27 @@ function onTableCellBlur(event, rowData, cell) {
     </table>
     <ScrollObserver 
       v-if="enableInfiniteScroll"
-      @scrolledToEnd="(...args) => handelLoadMoreData(emits)"
+      @scrolledToEnd="(...args) => handelLoadMoreData()"
     />
+    <div v-if="enablePagination" class="pagination">
+      <button 
+        :disabled="currentPage === 1"
+        @click="handlePageChange(currentPage - 1)"
+        class="pagination-button"
+      >
+        Previous
+      </button>
+      <span class="page-info">
+        Page {{ currentPage }} of {{ totalPages }}
+      </span>
+      <button 
+        :disabled="currentPage === totalPages"
+        @click="handlePageChange(currentPage + 1)"
+        class="pagination-button"
+      >
+        Next
+      </button>
+    </div>
   </div>
 </template>
 
@@ -192,6 +389,31 @@ function onTableCellBlur(event, rowData, cell) {
         &.right {
           text-align: right;
         }
+
+        &.sortable {
+          cursor: pointer;
+          user-select: none;
+
+          &:hover {
+            background-color: rgba(182, 151, 237, 0.1);
+          }
+
+          .header-content {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+          }
+
+          .sort-icon {
+            display: flex;
+            align-items: center;
+          }
+        }
+
+        &.sorted-asc,
+        &.sorted-desc {
+          background-color: rgba(182, 151, 237, 0.2);
+        }
       }
       
       td {
@@ -224,14 +446,18 @@ function onTableCellBlur(event, rowData, cell) {
       &:has(th) {
         background-color: #B697ED;
       }
-      
-      &:has(td):nth-child(2n-1) {
-        background: white;
+
+      &.alternate-row-colored {
+        
+        &:has(td):nth-child(2n-1) {
+          background: white;
+        }
+        
+        &:has(td):nth-child(2n) {
+          background: #D9D9D9;
+        }
       }
       
-      &:has(td):nth-child(2n) {
-        background: #D9D9D9;
-      }
     }
     
     tbody {
@@ -252,6 +478,42 @@ function onTableCellBlur(event, rowData, cell) {
   &::-webkit-scrollbar-thumb {
     background-color: #B697ED;
     border-radius: 1rem;
+  }
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: white;
+  border-top: 1px solid #D9D9D9;
+
+  .pagination-button {
+    padding: 0.5rem 1rem;
+    border: 1px solid #B697ED;
+    border-radius: 0.25rem;
+    background: white;
+    color: #B697ED;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover:not(:disabled) {
+      background: #B697ED;
+      color: white;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  .page-info {
+    font-size: 0.875rem;
+    color: #666;
   }
 }
 </style>
