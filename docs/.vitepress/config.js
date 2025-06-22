@@ -247,7 +247,17 @@ export default {
                 { text: 'Code', link: '/components/sliderGroup/code' },
                 { text: 'Demo', link: '/components/sliderGroup/demo' }
               ]
-            }
+            },
+            {
+              text: 'Snackbar',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/snackbar/' },
+                { text: 'API Reference', link: '/components/snackbar/api' },
+                { text: 'Code', link: '/components/snackbar/code' },
+                { text: 'Demo', link: '/components/snackbar/demo' }
+              ]
+            },
           ]
         },
         {
