@@ -89,6 +89,16 @@ export default {
                 { text: 'Demo', link: '/components/toast/demo' }
               ]
             },
+            {
+              text: 'Tooltip',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/tooltip/' },
+                { text: 'API Reference', link: '/components/tooltip/api' },
+                { text: 'Code', link: '/components/tooltip/code' },
+                { text: 'Demo', link: '/components/tooltip/demo' }
+              ]
+            },
           ]
         },
         {

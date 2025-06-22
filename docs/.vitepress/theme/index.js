@@ -28,6 +28,7 @@ import OToast from '../../../src/components/OToast.vue'
 import OPopOver from '../../../src/components/OPopOver.vue'
 import OBreadCrumb from '../../../src/components/OBreadCrumb.vue' 
 import { useToast } from '../../../src/composables/useToast'
+import OTooltip from '../../../src/components/OTooltip.vue'
 
 export default {
   extends: DefaultTheme,
@@ -63,5 +64,6 @@ export default {
     app.component('OPopOver', OPopOver);
     app.component('OBreadCrumb', OBreadCrumb);
     app.component('OToast', OToast)
+    app.component('OTooltip', OTooltip)
   }
 }
