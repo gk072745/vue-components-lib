@@ -223,36 +223,59 @@ const containerStyle = computed(() => {
   // Type-specific styling
   &.success {
     border-left: 4px solid #10b981;
-    .toast-content .toast-primary-message {
-      color: #10b981;
+    .toast-content {
+
+      .toast-primary-message {
+        color: #10b981;
+      }
     }
   }
 
   &.error {
     border-left: 4px solid #ef4444;
-    .toast-content .toast-primary-message {
-      color: #ef4444;
+    .toast-content {
+
+      .toast-primary-message {
+        color: #ef4444;
+      }
     }
   }
 
   &.warning {
     border-left: 4px solid #f59e0b;
-    .toast-content .toast-primary-message {
-      color: #f59e0b;
+    .toast-content {
+
+      .toast-primary-message {
+        color: #f59e0b;
+      }
     }
   }
 
   &.info {
     border-left: 4px solid #3b82f6;
-    .toast-content .toast-primary-message {
-      color: #3b82f6;
+    .toast-content {
+
+      .toast-primary-message {
+        color: #3b82f6;
+      }
     }
   }
 }
 
 // Position-specific stack ordering
-.position-bottom-right,
-.position-bottom-left,
+
+.position-bottom-right {
+  .toast-stack {
+    flex-direction: column-reverse;
+  }
+}
+
+.position-bottom-left {
+  .toast-stack {
+    flex-direction: column-reverse;
+  }
+}
+
 .position-bottom {
   .toast-stack {
     flex-direction: column-reverse;
