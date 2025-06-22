@@ -4,28 +4,23 @@
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `value` | String | - | The selected time value in format "HH:MM" |
-| `placeholder` | String | "Select time" | Placeholder text when no time is selected |
+| `modelValue` | String | `''` | The selected time value in "HH:MM" format (v-model) |
+| `label` | String | `''` | Label text displayed above the time picker |
+| `placeholder` | String | `'Select time'` | Placeholder text when no time is selected |
 | `disabled` | Boolean | `false` | Whether the time picker is disabled |
 | `use12HourFormat` | Boolean | `true` | Whether to use 12-hour format with AM/PM |
-| `hideHeader` | Boolean | `false` | Whether to hide the header in the time picker dropdown |
-| `elevation` | Number | `1` | Elevation level for the time picker dropdown (0-24) |
-| `scale` | Number | `1` | Scale factor for the time picker dropdown (0 - 1) (EX: .5, 0.25, .75) |
-| `bgColor` | String | `'white'` | Background color for the time picker |
-| `color` | String | `'black'` | Accent color for the time picker |
-| `emitTimeOnCloseDropdown` | Boolean | `false` | Whether to emit time only when dropdown closes |
+| `minuteStep` | Number | `1` | Step interval for minutes (1, 5, 15, 30, etc.) |
 
 ## Events
 
 | Event | Payload | Description |
 |-------|---------|-------------|
-| `onSelectTime` | String | Emitted when the selected time changes, with the new time value in "HH:MM" format |
+| `update:modelValue` | String | Emitted when the selected time changes (v-model) |
+| `change` | String | Emitted when the selected time changes, with the new time value in "HH:MM" format |
 
 ## Slots
 
-| Slot | Props | Description |
-|------|-------|-------------|
-| `formattedTime` | - | Custom formatting for the selected time display |
+The component doesn't provide any slots for customization.
 
 ## Methods
 
@@ -36,36 +31,48 @@ The component doesn't expose any methods via template refs.
 ```vue
 <template>
   <OTimePicker
-    :value="selectedTime"
-    placeholder="Select time"
+    v-model="selectedTime"
+    label="Meeting Time"
+    placeholder="Select meeting time"
     :use12HourFormat="true"
-    @onSelectTime="handleTimeChange"
-  >
-    <template #formattedTime>
-      {{ customFormattedTime }}
-    </template>
-  </OTimePicker>
+    :minuteStep="15"
+    :disabled="false"
+    @change="handleTimeChange"
+  />
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
-import { OTimePicker } from 'your-component-library'
+import { ref } from 'vue'
 
-const selectedTime = ref(null)
-
-const customFormattedTime = computed(() => {
-  if (!selectedTime.value) return 'No time selected'
-  // Custom time formatting logic here
-  return selectedTime.value
-})
+const selectedTime = ref('')
 
 const handleTimeChange = (time) => {
-  selectedTime.value = time
+  console.log('Time changed:', time)
+  // Handle time change logic
 }
 </script>
 ```
 
+## Time Format
+
+The component uses the following time format:
+- **Input/Output**: "HH:MM" format (e.g., "14:30", "09:15")
+- **Display**: Formatted based on `use12HourFormat`:
+  - 12-hour: "2:30 PM", "9:15 AM"
+  - 24-hour: "14:30", "09:15"
+
+## Minute Step Options
+
+The `minuteStep` prop controls the available minute options:
+- `1`: Every minute (0, 1, 2, ..., 59)
+- `5`: Every 5 minutes (0, 5, 10, ..., 55)
+- `15`: Every 15 minutes (0, 15, 30, 45)
+- `30`: Every 30 minutes (0, 30)
+- Any other value: Custom intervals
+
 ## Dependencies
 
-This component requires the `v-time-picker` component from Vuetify labs to be available, which should be imported and registered in your application.
+This component depends on:
+- Vue 3 with Composition API
+- `OMenu` component for the dropdown interface
 
