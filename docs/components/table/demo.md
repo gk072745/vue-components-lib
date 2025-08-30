@@ -19,10 +19,10 @@ A simple table with static data.
 import { ref } from 'vue'
 
 const headers = [
-  { text: "Name", key: "name", classes: "center" },
+  { text: "Name", key: "name", classes: ["center"] },
   { text: "Email", key: "email" },
   { text: "Role", key: "role" },
-  { text: "Status", key: "status", headerClasses: "right" }
+  { text: "Status", key: "status", headerClasses: ["right"] }
 ]
 
 const data = [
@@ -41,10 +41,10 @@ const handleCellClick = (rowData, cell) => {
 
 <OTable
   :headers="[
-    { text: 'Name', key: 'name', classes: 'center' },
+    { text: 'Name', key: 'name', classes: ['center'] },
     { text: 'Email', key: 'email' },
     { text: 'Role', key: 'role' },
-    { text: 'Status', key: 'status', headerClasses: 'right' }
+    { text: 'Status', key: 'status', headerClasses: ['right'] }
   ]"
   :tableData="[
     { name: 'John Doe', email: 'john@example.com', role: 'Developer', status: 'Active' },
@@ -53,6 +53,7 @@ const handleCellClick = (rowData, cell) => {
     { name: 'Alice Brown', email: 'alice@example.com', role: 'Developer', status: 'Inactive' },
     { name: 'Charlie Wilson', email: 'charlie@example.com', role: 'Designer', status: 'Active' }
   ]"
+  :defaultCellWidth="'10rem'"
 />
 
 ## Table with Custom Cell Rendering
@@ -171,6 +172,7 @@ const deleteItem = (item) => {
     { name: 'Bob Johnson', email: 'bob@example.com', role: 'Manager', status: 'Away' },
     { name: 'Alice Brown', email: 'alice@example.com', role: 'Developer', status: 'Inactive' }
   ]"
+  :defaultCellWidth="'10rem'"
 >
   <template #cell-status="{ rowData }">
     <span 
@@ -295,6 +297,7 @@ const data = [
     { name: 'Jane Smith', email: 'jane@example.com', role: 'Designer' },
     { name: 'Bob Johnson', email: 'bob@example.com', role: 'Manager' }
   ]"
+  :defaultCellWidth="'10rem'"
 >
   <template #header-0="{ cell }">
     <div class="custom-header">
@@ -350,7 +353,7 @@ const formatCurrency = (value) => {
 const headers = [
   { text: "Name", key: "name" },
   { text: "Joined Date", key: "joinedDate", domFunc: formatDate },
-  { text: "Salary", key: "salary", domFunc: formatCurrency, classes: "right" }
+  { text: "Salary", key: "salary", domFunc: formatCurrency, classes: ["right"] }
 ]
 
 const data = [
@@ -385,7 +388,7 @@ const data = [
         if (!value && value !== 0) return '-'
         return `$${parseFloat(value).toFixed(2)}`
       },
-      classes: 'right'
+      classes: ['right']
     }
   ]"
   :tableData="[
@@ -394,4 +397,173 @@ const data = [
     { name: 'Bob Johnson', joinedDate: '2023-03-10', salary: 65000 },
     { name: 'Alice Brown', joinedDate: '2022-11-05', salary: 78000 }
   ]"
+  :defaultCellWidth="'10rem'"
+/>
+
+## Table with Alternate colored rows & columns
+
+This example demonstrates how to use the `domFunc` property to transform cell data before display.
+
+```vue
+<template>
+  <OTable
+    :headers="headers"
+    :tableData="data"
+    :isAlternateColumnColored="true"
+    :isAlternateRowColored="true"
+  />
+</template>
+
+<script setup>
+import { ref } from 'vue'
+
+const formatDate = (dateString) => {
+  if (!dateString) return '-'
+  const date = new Date(dateString)
+  return date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric'
+  })
+}
+
+const formatCurrency = (value) => {
+  if (!value && value !== 0) return '-'
+  return `$${parseFloat(value).toFixed(2)}`
+}
+
+const headers = [
+  { text: "Name", key: "name" },
+  { text: "Joined Date", key: "joinedDate", domFunc: formatDate },
+  { text: "Salary", key: "salary", domFunc: formatCurrency, classes: ["right"] }
+]
+
+const data = [
+  { name: "John Doe", joinedDate: "2022-01-15", salary: 75000 },
+  { name: "Jane Smith", joinedDate: "2021-06-22", salary: 82000 },
+  { name: "Bob Johnson", joinedDate: "2023-03-10", salary: 65000 },
+  { name: "Alice Brown", joinedDate: "2022-11-05", salary: 78000 }
+]
+</script>
+```
+
+<OTable
+  :headers="[
+    { text: 'Name', key: 'name' },
+    { 
+      text: 'Joined Date', 
+      key: 'joinedDate', 
+      domFunc: (dateString) => {
+        if (!dateString) return '-'
+        const date = new Date(dateString)
+        return date.toLocaleDateString('en-US', {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric'
+        })
+      } 
+    },
+    { 
+      text: 'Salary', 
+      key: 'salary', 
+      domFunc: (value) => {
+        if (!value && value !== 0) return '-'
+        return `$${parseFloat(value).toFixed(2)}`
+      },
+      classes: ['right']
+    }
+  ]"
+  :tableData="[
+    { name: 'John Doe', joinedDate: '2022-01-15', salary: 75000 },
+    { name: 'Jane Smith', joinedDate: '2021-06-22', salary: 82000 },
+    { name: 'Bob Johnson', joinedDate: '2023-03-10', salary: 65000 },
+    { name: 'Alice Brown', joinedDate: '2022-11-05', salary: 78000 }
+  ]"
+  :defaultCellWidth="'10rem'"
+  :isAlternateColumnColored="true"
+  :isAlternateRowColored="true"
+/>
+
+## Table with Header & Body cell Alignment, with copy Body cell value
+
+This example demonstrates how to use the `domFunc` property to transform cell data before display.
+
+```vue
+<template>
+  <OTable
+    :headers="headers"
+    :tableData="data"
+    :isAlternateColumnColored="true"
+    :isAlternateRowColored="true"
+  />
+</template>
+
+<script setup>
+import { ref } from 'vue'
+
+const formatDate = (dateString) => {
+  if (!dateString) return '-'
+  const date = new Date(dateString)
+  return date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric'
+  })
+}
+
+const formatCurrency = (value) => {
+  if (!value && value !== 0) return '-'
+  return `$${parseFloat(value).toFixed(2)}`
+}
+
+const headers = [
+  { text: "Name", key: "name", enableCopy: true, headerClasses: ['right-align'] },
+  { text: "Joined Date", key: "joinedDate", domFunc: formatDate },
+  { text: "Salary", key: "salary", domFunc: formatCurrency, classes: "right", classes:['right-align'] }
+]
+
+const data = [
+  { name: "John Doe", joinedDate: "2022-01-15", salary: 75000 },
+  { name: "Jane Smith", joinedDate: "2021-06-22", salary: 82000 },
+  { name: "Bob Johnson", joinedDate: "2023-03-10", salary: 65000 },
+  { name: "Alice Brown", joinedDate: "2022-11-05", salary: 78000 }
+]
+</script>
+```
+
+<OTable
+  :headers="[
+    { text: 'Name', key: 'name', enableCopy: true, headerClasses: ['right-align'] },
+    { 
+      text: 'Joined Date', 
+      key: 'joinedDate', 
+      domFunc: (dateString) => {
+        if (!dateString) return '-'
+        const date = new Date(dateString)
+        return date.toLocaleDateString('en-US', {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric'
+        })
+      } 
+    },
+    { 
+      text: 'Salary', 
+      key: 'salary', 
+      domFunc: (value) => {
+        if (!value && value !== 0) return '-'
+        return `$${parseFloat(value).toFixed(2)}`
+      },
+      classes: ['right-align'],
+    }
+  ]"
+  :tableData="[
+    { name: 'John Doe', joinedDate: '2022-01-15', salary: 75000 },
+    { name: 'Jane Smith', joinedDate: '2021-06-22', salary: 82000 },
+    { name: 'Bob Johnson', joinedDate: '2023-03-10', salary: 65000 },
+    { name: 'Alice Brown', joinedDate: '2022-11-05', salary: 78000 }
+  ]"
+  :defaultCellWidth="'10rem'"
+  :isAlternateColumnColored="true"
+  :isAlternateRowColored="true"
 />
