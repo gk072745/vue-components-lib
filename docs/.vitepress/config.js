@@ -310,6 +310,21 @@ export default {
             },
           ]
         },
+        {
+          text: 'Onboarding/Tour Components',
+          items: [
+            {
+              text: 'Spotlight Overlay',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/spotlightOverlay/' },
+                { text: 'API Reference', link: '/components/spotlightOverlay/api' },
+                { text: 'Code', link: '/components/spotlightOverlay/code' },
+                { text: 'Demo', link: '/components/spotlightOverlay/demo' }
+              ]
+            },
+          ]
+        },
       ]
     }
   }
