@@ -58,7 +58,37 @@ export default {
                 { text: 'API Reference', link: '/components/scrollobserver/api' },
                 { text: 'Code', link: '/components/scrollobserver/code' }
               ]
-            }
+            },
+            {
+              text: 'PopOver',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/popover/' },
+                { text: 'API Reference', link: '/components/popover/api' },
+                { text: 'Code', link: '/components/popover/code' },
+                { text: 'Demo', link: '/components/popover/demo' }
+              ]
+            },
+            {
+              text: 'Chip',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/chip/' },
+                { text: 'API Reference', link: '/components/chip/api' },
+                { text: 'Code', link: '/components/chip/code' },
+                { text: 'Demo', link: '/components/chip/demo' }
+              ]
+            },
+            {
+              text: 'Toast',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/toast/' },
+                { text: 'API Reference', link: '/components/toast/api' },
+                { text: 'Code', link: '/components/toast/code' },
+                { text: 'Demo', link: '/components/toast/demo' }
+              ]
+            },
           ]
         },
         {
@@ -110,7 +140,8 @@ export default {
               items: [
                 { text: 'Overview', link: '/components/fileinput/' },
                 { text: 'API Reference', link: '/components/fileinput/api' },
-                { text: 'Code', link: '/components/fileinput/code' }
+                { text: 'Code', link: '/components/fileinput/code' },
+                { text: 'Demo', link: '/components/fileinput/demo' }
               ]
             },
             {
@@ -152,6 +183,26 @@ export default {
                 { text: 'Demo', link: '/components/slider/demo' }
               ]
             },
+            {
+              text: 'TimePicker',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/timepicker/' },
+                { text: 'API Reference', link: '/components/timepicker/api' },
+                { text: 'Code', link: '/components/timepicker/code' },
+                // { text: 'Demo', link: '/components/timepicker/demo' }
+              ]
+            },
+            {
+              text: 'ColorPicker',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/colorpicker/' },
+                { text: 'API Reference', link: '/components/colorpicker/api' },
+                { text: 'Code', link: '/components/colorpicker/code' },
+                { text: 'Demo', link: '/components/colorpicker/demo' }
+              ]
+            },
           ]
         },
         {
@@ -178,13 +229,23 @@ export default {
               ]
             },
             {
+              text: 'BreadCrumb',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/breadcrumb/' },
+                { text: 'API Reference', link: '/components/breadcrumb/api' },
+                { text: 'Code', link: '/components/breadcrumb/code' },
+                { text: 'Demo', link: '/components/breadcrumb/demo' }
+              ]
+            },
+            {
               text: 'SliderGroup',
               collapsed: true,
               items: [
-                { text: 'Overview', link: '/components/slidergroup/' },
-                { text: 'API Reference', link: '/components/slidergroup/api' },
-                { text: 'Code', link: '/components/slidergroup/code' },
-                { text: 'Demo', link: '/components/slidergroup/demo' }
+                { text: 'Overview', link: '/components/sliderGroup/' },
+                { text: 'API Reference', link: '/components/sliderGroup/api' },
+                { text: 'Code', link: '/components/sliderGroup/code' },
+                { text: 'Demo', link: '/components/sliderGroup/demo' }
               ]
             }
           ]
@@ -203,17 +264,52 @@ export default {
               ]
             },
             {
-              text: 'Chip',
+              text: 'LinearProgress',
               collapsed: true,
               items: [
-                { text: 'Overview', link: '/components/chip/' },
-                { text: 'API Reference', link: '/components/chip/api' },
-                { text: 'Code', link: '/components/chip/code' },
-                { text: 'Demo', link: '/components/chip/demo' }
+                { text: 'Overview', link: '/components/linearprogress/' },
+                { text: 'API Reference', link: '/components/linearprogress/api' },
+                { text: 'Code', link: '/components/linearprogress/code' },
+                { text: 'Demo', link: '/components/linearprogress/demo' }
+              ]
+            },
+            {
+              text: 'CircularProgress',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/circularprogress/' },
+                { text: 'API Reference', link: '/components/circularprogress/api' },
+                { text: 'Code', link: '/components/circularprogress/code' },
+                { text: 'Demo', link: '/components/circularprogress/demo' }
               ]
             }
           ]
-        }
+        },
+        {
+          text: 'Navigation Components',
+          items: [
+            {
+              text: 'HorizontalAppBar',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/horizontalAppBar/' },
+                { text: 'API Reference', link: '/components/horizontalAppBar/api' },
+                { text: 'Code', link: '/components/horizontalAppBar/code' },
+                { text: 'Demo', link: '/components/horizontalAppBar/demo' }
+              ]
+            },
+            {
+              text: 'VerticalAppBar',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/verticalAppBar/' },
+                { text: 'API Reference', link: '/components/verticalAppBar/api' },
+                { text: 'Code', link: '/components/verticalAppBar/code' },
+                { text: 'Demo', link: '/components/verticalAppBar/demo' }
+              ]
+            },
+          ]
+        },
       ]
     }
   }

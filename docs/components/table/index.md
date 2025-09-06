@@ -28,6 +28,9 @@ Use the Table component when you need to display tabular data with:
 - Modern grid-based layout
 - Server-side data operations
 - Interactive cells with click and keyboard events
+- Sortable columns
+- Paginated data display
+- Server-side data handling
 
 ## Key Features
 

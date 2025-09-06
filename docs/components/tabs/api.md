@@ -8,6 +8,9 @@
 | `selected` | Array/String | `null` | Currently selected tab(s) |
 | `multiple` | Boolean | `false` | Allow selection of multiple tabs |
 | `isLabeli18String` | Boolean | `true` | Whether tab labels are i18n translation keys |
+| `singlePacked` | Boolean | `false` | Whether to display tabs in a single packed container |
+| `tabClasses` | Array | `[]` | Additional CSS classes to apply to the tabs container |
+| `bottomLineStyle` | Boolean | `false` | Whether to use the bottom line animation style |
 
 ### Tab Item Object Structure
 
@@ -17,7 +20,9 @@ Each item in the `tabItems` array should have this structure:
 {
   value: 'tab1', // Unique identifier for the tab
   name: 'Tab 1', // Display name or i18n key
-  icon: '<svg>...</svg>' // Optional: SVG icon as string
+  icon: '<svg>...</svg>', // Optional: SVG icon as string
+  prepend: '<svg>...</svg>', // Optional: Icon to prepend to the tab
+  append: '<svg>...</svg>' // Optional: Icon to append to the tab
 }
 ```
 
@@ -32,6 +37,8 @@ Each item in the `tabItems` array should have this structure:
 | Slot | Props | Description |
 |------|-------|-------------|
 | `tab-icon` | `{ item }` | Custom content for each tab |
+| `prepend` | `{ item }` | Content to prepend to each tab |
+| `append` | `{ item }` | Content to append to each tab |
 
 ## Methods
 
@@ -84,14 +91,14 @@ const currentTabComponent = computed(() => {
 </script>
 ```
 
-#### With Icons
+#### With Bottom Line Style
 
 ```vue
 <template>
   <OTabs
     :tabItems="tabs"
     :selected="selectedTab"
-    :isLabeli18String="false"
+    :bottomLineStyle="true"
     @item:clicked="handleTabClick"
   />
 </template>
@@ -101,21 +108,9 @@ import { ref } from 'vue'
 import { OTabs } from 'your-component-library'
 
 const tabs = [
-  { 
-    value: 'home', 
-    name: 'Home',
-    icon: '<svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>'
-  },
-  { 
-    value: 'favorites', 
-    name: 'Favorites',
-    icon: '<svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>'
-  },
-  { 
-    value: 'profile', 
-    name: 'Profile',
-    icon: '<svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>'
-  }
+  { value: 'home', name: 'Home' },
+  { value: 'favorites', name: 'Favorites' },
+  { value: 'profile', name: 'Profile' }
 ]
 
 const selectedTab = ref('home')
@@ -126,42 +121,71 @@ const handleTabClick = (tab) => {
 </script>
 ```
 
-#### Multiple Selection Mode
+#### Single Packed Style
 
 ```vue
 <template>
   <OTabs
-    :tabItems="filterOptions"
-    :selected="selectedFilters"
-    :multiple="true"
-    @item:clicked="toggleFilter"
+    :tabItems="tabs"
+    :selected="selectedTab"
+    :singlePacked="true"
+    @item:clicked="handleTabClick"
   />
-  
-  <div>
-    Selected filters: {{ selectedFilters.join(', ') }}
-  </div>
 </template>
 
 <script setup>
 import { ref } from 'vue'
 import { OTabs } from 'your-component-library'
 
-const filterOptions = [
-  { value: 'new', name: 'New' },
-  { value: 'sale', name: 'On Sale' },
-  { value: 'popular', name: 'Popular' },
-  { value: 'trending', name: 'Trending' }
+const tabs = [
+  { value: 'option1', name: 'Option 1' },
+  { value: 'option2', name: 'Option 2' },
+  { value: 'option3', name: 'Option 3' }
 ]
 
-const selectedFilters = ref(['new'])
+const selectedTab = ref('option1')
 
-const toggleFilter = (filter) => {
-  const index = selectedFilters.value.indexOf(filter.value)
-  if (index === -1) {
-    selectedFilters.value.push(filter.value)
-  } else {
-    selectedFilters.value.splice(index, 1)
+const handleTabClick = (tab) => {
+  selectedTab.value = tab.value
+}
+</script>
+```
+
+#### With Prepend and Append Icons
+
+```vue
+<template>
+  <OTabs
+    :tabItems="tabs"
+    :selected="selectedTab"
+    @item:clicked="handleTabClick"
+  >
+    <template #prepend="{ item }">
+      <div v-if="item.prepend" v-html="item.prepend"></div>
+    </template>
+    <template #append="{ item }">
+      <div v-if="item.append" v-html="item.append"></div>
+    </template>
+  </OTabs>
+</template>
+
+<script setup>
+import { ref } from 'vue'
+import { OTabs } from 'your-component-library'
+
+const tabs = [
+  { 
+    value: 'notifications', 
+    name: 'Notifications',
+    prepend: '<svg>...</svg>',
+    append: '<svg>...</svg>'
   }
+]
+
+const selectedTab = ref('notifications')
+
+const handleTabClick = (tab) => {
+  selectedTab.value = tab.value
 }
 </script>
 ```

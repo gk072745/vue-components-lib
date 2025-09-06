@@ -56,6 +56,70 @@ const handleCellClick = (rowData, cell) => {
   :defaultCellWidth="'10rem'"
 />
 
+## Table with Pagination
+
+This example demonstrates the pagination functionality.
+
+```vue
+<template>
+  <OTable
+    :headers="headers"
+    :tableData="data"
+    :enablePagination="true"
+    :itemsPerPage="2"
+    :currentPage="currentPage"
+    :totalItems="totalItems"
+    :async="true"
+    @onPageChange="handlePageChange"
+  />
+</template>
+
+<script setup>
+import { ref } from 'vue'
+
+const headers = [
+  { text: "Name", key: "name", classes: "center", sortable: true },
+  { text: "Email", key: "email", sortable: true },
+  { text: "Role", key: "role", sortable: true },
+  { text: "Status", key: "status", headerClasses: "right", sortable: true }
+]
+
+const data = [
+  { name: "John Doe", email: "john@example.com", role: "Developer", status: "Active" },
+  { name: "Jane Smith", email: "jane@example.com", role: "Designer", status: "Active" },
+  { name: "Bob Johnson", email: "bob@example.com", role: "Manager", status: "Away" },
+  { name: "Alice Brown", email: "alice@example.com", role: "Developer", status: "Inactive" },
+  { name: "Charlie Wilson", email: "charlie@example.com", role: "Designer", status: "Active" }
+]
+
+const currentPage = ref(1)
+const totalItems = ref(5)
+
+const handlePageChange = (page) => {
+  currentPage.value = page
+  // In a real application, you would fetch the data for the new page here
+  console.log('Page changed to:', page)
+}
+</script>
+```
+
+<OTable
+  :headers="[
+    { text: 'Name', key: 'name', classes: 'center', sortable: true },
+    { text: 'Email', key: 'email', sortable: true },
+    { text: 'Role', key: 'role', sortable: true },
+    { text: 'Status', key: 'status', headerClasses: 'right', sortable: true }
+  ]"
+  :tableData="[
+    { name: 'John Doe', email: 'john@example.com', role: 'Developer', status: 'Active' },
+    { name: 'Jane Smith', email: 'jane@example.com', role: 'Designer', status: 'Active' }
+  ]"
+  :enablePagination="true"
+  :itemsPerPage="2"
+  :currentPage="1"
+  :totalItems="5"
+/>
+
 ## Table with Custom Cell Rendering
 
 This example demonstrates how to use slots to customize cell rendering.
@@ -90,10 +154,10 @@ This example demonstrates how to use slots to customize cell rendering.
 import { ref } from 'vue'
 
 const headers = [
-  { text: "Name", key: "name" },
-  { text: "Email", key: "email" },
-  { text: "Role", key: "role" },
-  { text: "Status", key: "status" },
+  { text: "Name", key: "name", sortable: true },
+  { text: "Email", key: "email", sortable: true },
+  { text: "Role", key: "role", sortable: true },
+  { text: "Status", key: "status", sortable: true },
   { text: "Actions", key: "actions" }
 ]
 
@@ -160,10 +224,10 @@ const deleteItem = (item) => {
 
 <OTable
   :headers="[
-    { text: 'Name', key: 'name' },
-    { text: 'Email', key: 'email' },
-    { text: 'Role', key: 'role' },
-    { text: 'Status', key: 'status' },
+    { text: 'Name', key: 'name', sortable: true },
+    { text: 'Email', key: 'email', sortable: true },
+    { text: 'Role', key: 'role', sortable: true },
+    { text: 'Status', key: 'status', sortable: true },
     { text: 'Actions', key: 'actions' }
   ]"
   :tableData="[
@@ -237,38 +301,33 @@ const deleteItem = (item) => {
 }
 </style>
 
-## Table with Custom Header
+## Table with Server-Side Sorting and Pagination
 
-This example shows how to customize the table headers.
+This example demonstrates how to use the table with server-side sorting and pagination.
 
 ```vue
 <template>
   <OTable
     :headers="headers"
     :tableData="data"
-  >
-    <template #header-0="{ cell }">
-      <div class="custom-header">
-        <span>{{ cell.text }}</span>
-        <span class="sort-icon">↑</span>
-      </div>
-    </template>
-  </OTable>
+    :enablePagination="true"
+    :itemsPerPage="10"
+    :currentPage="currentPage"
+    :totalItems="totalItems"
+    :async="true"
+    @onSort="handleSort"
+    @onPageChange="handlePageChange"
+  />
 </template>
 
 <script setup>
 import { ref } from 'vue'
 
 const headers = [
-  { text: "Name", key: "name" },
-  { text: "Email", key: "email" },
-  { text: "Role", key: "role" }
-]
-
-const data = [
-  { name: "John Doe", email: "john@example.com", role: "Developer" },
-  { name: "Jane Smith", email: "jane@example.com", role: "Designer" },
-  { name: "Bob Johnson", email: "bob@example.com", role: "Manager" }
+  { text: "Name", key: "name", classes: "center", sortable: true },
+  { text: "Email", key: "email", sortable: true },
+  { text: "Role", key: "role", sortable: true },
+  { text: "Status", key: "status", headerClasses: "right", sortable: true }
 ]
 </script>
 

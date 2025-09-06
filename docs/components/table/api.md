@@ -31,6 +31,7 @@ Each header object in the `headers` array can have the following properties:
 | `width` | String | Custom width for the column (e.g., "200px", "2fr") |
 | `enableCopy` | Boolean | Enables copy to clipboard functionality for cells in this column |
 | `domFunc` | Function | Optional function to transform cell data before display |
+| `sortable` | Boolean | Whether the column can be sorted |
 
 ## Events
 
