@@ -113,10 +113,10 @@ watch(selected, () => {
           <div v-if="item && item.prepend" class="prepend-icon" v-html="item.prepend"></div>
         </slot>
         <slot name="tab-icon" :item="item">
-          <!-- <template v-if="isLabeli18String && item.name">
+          <template v-if="isLabeli18String && item.name">
             {{ $t(item.name) }}
-          </template> -->
-          <template v-if="item.name">
+          </template>
+          <template v-else-if="item.name">
             {{ item.name }}
           </template>
           <div class="icon" v-else-if="item.icon" v-html="item.icon"></div>
