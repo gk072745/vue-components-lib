@@ -280,6 +280,15 @@ export default {
               ]
             },
             {
+              text: 'Snackbar',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/snackbar/' },
+                { text: 'API Reference', link: '/components/snackbar/api' },
+                { text: 'Code', link: '/components/snackbar/code' },
+                { text: 'Demo', link: '/components/snackbar/demo' }
+              ]
+            },
               text: 'Pagination',
               collapsed: true,
               items: [

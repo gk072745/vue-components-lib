@@ -34,6 +34,7 @@ Our Vue component library is organized into several categories of reusable Vue c
 - [Tabs Component →](/components/tabs/)
 - [SliderGroup Component →](/components/slidergroup/)
 - [BreadCrumb Component →](/components/breadcrumb/)
+- [Snackbar Component →](/components/snackbar/)
 - [Pagination Component →](/components/pagination/)
 
 ### Progress Components
