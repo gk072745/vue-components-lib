@@ -30,6 +30,9 @@ Use the Switch component when you need to:
 - **Disabled & Readonly States**: Support for disabled and readonly modes
 - **Smooth Animations**: Smooth transitions for state changes
 - **Responsive Design**: Adapts to different screen sizes and contexts
+- **Inset Style**: Support for inset style
+- **Dot Labels**: Support for dot labels
+- **Dot Label Colors**: Support for dot label colors
 
 [API Reference →](./api)
 
