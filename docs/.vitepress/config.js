@@ -211,7 +211,7 @@ export default {
                 { text: 'Overview', link: '/components/timepicker/' },
                 { text: 'API Reference', link: '/components/timepicker/api' },
                 { text: 'Code', link: '/components/timepicker/code' },
-                // { text: 'Demo', link: '/components/timepicker/demo' }
+                { text: 'Demo', link: '/components/timepicker/demo' }
               ]
             },
             {

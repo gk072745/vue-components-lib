@@ -1,191 +1,234 @@
-# Time Picker Demo
+# TimePicker Component Demo
 
-The OTimePicker component provides a user-friendly interface for selecting time values.
+This page demonstrates the TimePicker component with various configurations and examples.
+
+<script setup>
+import { ref } from 'vue'
+
+// All reactive variables used in the interactive examples
+const selectedTime = ref('')
+const time12h = ref('')
+const time24h = ref('')
+const time30min = ref('')
+const time15min = ref('')
+const disabledTime = ref('14:30')
+const preselectedTime = ref('09:30')
+const formStartTime = ref('')
+const formEndTime = ref('')
+</script>
 
 ## Basic Usage
 
-<div class="example-wrapper">
-  <OTimePicker
-    :value="selectedTime"
-    placeholder="Select time"
-    :use12HourFormat="true"
-    @onSelectTime="handleTimeChange"
-  />
-</div>
+A simple time picker with default settings.
 
 ```vue
 <template>
   <OTimePicker
-    :value="selectedTime"
-    placeholder="Select time"
-    :use12HourFormat="true"
-    @onSelectTime="handleTimeChange"
+    v-model="selectedTime"
+    label="Select Time"
+    placeholder="Choose a time"
+    @change="handleTimeChange"
   />
 </template>
 
 <script setup>
 import { ref } from 'vue'
 
-const selectedTime = ref(null)
+const selectedTime = ref('')
 
 const handleTimeChange = (time) => {
-  selectedTime.value = time
+  console.log('Time selected:', time)
 }
 </script>
 ```
 
-## With Custom Formatting
+<OTimePicker
+  v-model="selectedTime"
+  label="Select Time"
+  placeholder="Choose a time"
+/>
 
-<div class="example-wrapper">
-  <OTimePicker
-    :value="selectedTime"
-    placeholder="Select time"
-    :use12HourFormat="true"
-    @onSelectTime="handleTimeChange"
-  >
-    <template #formattedTime>
-      {{ customFormattedTime }}
-    </template>
-  </OTimePicker>
-</div>
+## 12-Hour Format (Default)
+
+Time picker with 12-hour format and AM/PM selection.
 
 ```vue
 <template>
   <OTimePicker
-    :value="selectedTime"
-    placeholder="Select time"
+    v-model="time12h"
+    label="12-Hour Format"
     :use12HourFormat="true"
-    @onSelectTime="handleTimeChange"
-  >
-    <template #formattedTime>
-      {{ customFormattedTime }}
-    </template>
-  </OTimePicker>
+    :minuteStep="15"
+    @change="handleTimeChange"
+  />
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref } from 'vue'
 
-const selectedTime = ref(null)
-
-const customFormattedTime = computed(() => {
-  if (!selectedTime.value) return 'No time selected'
-  // Custom time formatting logic here
-  return selectedTime.value
-})
+const time12h = ref('')
 
 const handleTimeChange = (time) => {
-  selectedTime.value = time
+  console.log('12-hour time selected:', time)
 }
 </script>
 ```
+
+<OTimePicker
+  v-model="time12h"
+  label="12-Hour Format"
+  :use12HourFormat="true"
+  :minuteStep="15"
+/>
 
 ## 24-Hour Format
 
-<div class="example-wrapper">
-  <OTimePicker
-    :value="selectedTime24h"
-    placeholder="Select time (24h)"
-    :use12HourFormat="false"
-    @onSelectTime="handleTimeChange24h"
-  />
-</div>
+Time picker with 24-hour format.
 
 ```vue
 <template>
   <OTimePicker
-    :value="selectedTime"
-    placeholder="Select time (24h)"
+    v-model="time24h"
+    label="24-Hour Format"
     :use12HourFormat="false"
-    @onSelectTime="handleTimeChange"
+    :minuteStep="5"
+    @change="handleTimeChange"
   />
 </template>
 
 <script setup>
 import { ref } from 'vue'
 
-const selectedTime = ref(null)
+const time24h = ref('')
 
 const handleTimeChange = (time) => {
-  selectedTime.value = time
+  console.log('24-hour time selected:', time)
 }
 </script>
 ```
 
-## Custom Colors and Scaling
+<OTimePicker
+  v-model="time24h"
+  label="24-Hour Format"
+  :use12HourFormat="false"
+  :minuteStep="5"
+/>
 
-<div class="example-wrapper">
-  <OTimePicker
-    :value="selectedTimeCustom"
-    placeholder="Custom styled picker"
-    :use12HourFormat="true"
-    bgColor="#f5f5f5"
-    color="primary"
-    :scale="0.9"
-    @onSelectTime="handleTimeChangeCustom"
-  />
-</div>
+## Custom Minute Steps
+
+Time picker with different minute step intervals.
+
+### 30-Minute Steps
 
 ```vue
 <template>
   <OTimePicker
-    :value="selectedTime"
-    placeholder="Custom styled picker"
-    :use12HourFormat="true"
-    bgColor="#f5f5f5"
-    color="primary"
-    :scale="0.9"
-    @onSelectTime="handleTimeChange"
+    v-model="time30min"
+    label="30-Minute Intervals"
+    :minuteStep="30"
+    @change="handleTimeChange"
   />
 </template>
 
 <script setup>
 import { ref } from 'vue'
 
-const selectedTime = ref(null)
+const time30min = ref('')
 
 const handleTimeChange = (time) => {
-  selectedTime.value = time
+  console.log('30-minute time selected:', time)
 }
 </script>
 ```
 
+<OTimePicker
+  v-model="time30min"
+  label="30-Minute Intervals"
+  :minuteStep="30"
+/>
+
+### 15-Minute Steps
+
+```vue
+<template>
+  <OTimePicker
+    v-model="time15min"
+    label="15-Minute Intervals"
+    :minuteStep="15"
+    @change="handleTimeChange"
+  />
+</template>
+
 <script setup>
-import { ref, computed } from 'vue'
+import { ref } from 'vue'
 
-const selectedTime = ref(null)
-const selectedTime24h = ref(null)
-const selectedTimeCustom = ref(null)
-
-const customFormattedTime = computed(() => {
-  if (!selectedTime.value) return 'Click to select a time'
-  
-  try {
-    const [hours, minutes] = selectedTime.value.split(':')
-    return `${hours}:${minutes} (custom formatted)`
-  } catch (e) {
-    return selectedTime.value
-  }
-})
+const time15min = ref('')
 
 const handleTimeChange = (time) => {
-  selectedTime.value = time
-}
-
-const handleTimeChange24h = (time) => {
-  selectedTime24h.value = time
-}
-
-const handleTimeChangeCustom = (time) => {
-  selectedTimeCustom.value = time
+  console.log('15-minute time selected:', time)
 }
 </script>
+```
 
-<style>
-.example-wrapper {
-  margin: 20px 0;
-  padding: 20px;
-  border: 1px solid #eee;
-  border-radius: 4px;
+<OTimePicker
+  v-model="time15min"
+  label="15-Minute Intervals"
+  :minuteStep="15"
+/>
+
+## Disabled State
+
+Time picker in disabled state.
+
+```vue
+<template>
+  <OTimePicker
+    v-model="disabledTime"
+    label="Disabled Time Picker"
+    :disabled="true"
+  />
+</template>
+
+<script setup>
+import { ref } from 'vue'
+
+const disabledTime = ref('14:30')
+</script>
+```
+
+<OTimePicker
+  v-model="disabledTime"
+  label="Disabled Time Picker"
+  :disabled="true"
+/>
+
+## With Pre-selected Time
+
+Time picker with a pre-selected time value.
+
+```vue
+<template>
+  <OTimePicker
+    v-model="preselectedTime"
+    label="Meeting Time"
+    placeholder="Select meeting time"
+    @change="handleTimeChange"
+  />
+</template>
+
+<script setup>
+import { ref } from 'vue'
+
+const preselectedTime = ref('09:30')
+
+const handleTimeChange = (time) => {
+  console.log('Meeting time changed to:', time)
 }
-</style>
+</script>
+```
+
+<OTimePicker
+  v-model="preselectedTime"
+  label="Meeting Time"
+  placeholder="Select meeting time"
+/>
