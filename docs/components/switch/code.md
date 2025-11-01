@@ -38,11 +38,11 @@ const props = defineProps({
   },
   sliderColor: {
     type: String,
-    default: "white",
+    default: (props) => props.inset ? "grey" : "white",
   },
   activeSliderColor: {
     type: String,
-    default: "white",
+    default: (props) => (props.inset ? "grey" : "white"),
   },
   size: {
     type: String,
@@ -50,11 +50,30 @@ const props = defineProps({
   },
   label: {
     type: String,
-    default: "label",
+    default: "",
   },
   labelPosition: {
     type: String,
     default: "right", //left, right
+  },
+  inset: {
+    type: Boolean,
+    default: false,
+  },
+  dotLabels: {
+    type: Object,
+    default: () => null,
+    // {
+    //   true: 'On',
+    //   false: 'Off',
+    // }
+  },
+  dotLabelColors: {
+    type: Object,
+    default: () => ({
+      true: '#000',
+      false: '#000',
+    }),
   },
 });
 
@@ -87,6 +106,7 @@ const handleSwitchChange = () => {
       readonly: readonly,
       checked: internalValue,
       [size]: true,
+      inset: inset,
     }"
     @click.prevent="handleSwitchChange"
   >
@@ -102,15 +122,21 @@ const handleSwitchChange = () => {
     />
     <span
       class="switch-slider"
-      :style="{ '--bg-color': bgColor, '--active-bg-color': activeBgColor }"
+      :style="{
+        '--bg-color': bgColor,
+        '--active-bg-color': activeBgColor,
+        color: dotLabelColors?.[internalValue] || '#000',
+      }"
     >
+      {{ dotLabels?.[internalValue] }}
       <span
         class="switch-slider-dot"
         :style="{
           '--slider-color': sliderColor,
           '--active-slider-color': activeSliderColor,
         }"
-      ></span>
+      >
+      </span>
     </span>
     <slot name="right-label" v-if="label && labelPosition === 'right'">
       {{ label }}
@@ -137,6 +163,7 @@ const handleSwitchChange = () => {
 
     &:checked + .switch-slider {
       background-color: var(--active-bg-color);
+      justify-content: flex-start;
 
       .switch-slider-dot {
         background-color: var(--active-slider-color);
@@ -148,7 +175,7 @@ const handleSwitchChange = () => {
 
   .switch-slider {
     position: relative;
-    width: 4rem;
+    min-width: 4rem;
     height: 2rem;
     background-color: var(--bg-color);
     border-radius: 1rem;
@@ -156,6 +183,7 @@ const handleSwitchChange = () => {
     display: flex;
     align-items: center;
     cursor: pointer;
+    justify-content: flex-end;
 
     .switch-slider-dot {
       position: absolute;
@@ -164,6 +192,24 @@ const handleSwitchChange = () => {
       transition: all 0.3s ease;
       background-color: var(--slider-color);
       transform: translateX(0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.5rem;
+      overflow: hidden;
+    }
+  }
+
+  &.inset {
+    input + .switch-slider .switch-slider-dot {
+      transform: translateX(-50%);
+      left: 0;
+      margin: 0;
+    }
+
+    input:checked + .switch-slider .switch-slider-dot {
+      left: calc(100%);
+      margin: 0;
     }
   }
 
@@ -171,8 +217,10 @@ const handleSwitchChange = () => {
   &.xs {
     font-size: 0.75rem;
     .switch-slider {
-      width: 2.5rem;
+      min-width: 2.5rem;
       height: 1.25rem;
+      font-size: 0.375rem;
+      padding-inline: 0.25rem;
 
       .switch-slider-dot {
         width: 1rem;
@@ -184,13 +232,34 @@ const handleSwitchChange = () => {
     input:checked + .switch-slider .switch-slider-dot {
       left: calc(100% - 0.1875rem);
     }
+
+    &.inset {
+      .switch-slider {
+        min-width: 1.75rem;
+        height: 0.75rem;
+        margin-right: 0.5rem;
+        font-size: 0.375rem;
+
+        .switch-slider-dot {
+          width: 1rem;
+          height: 1rem;
+          margin: 0 0.1875rem;
+          box-shadow:
+            0px 2px 1px -1px rgba(0, 0, 0, 0.2),
+            0px 1px 1px 0px rgba(0, 0, 0, 0.14),
+            0px 1px 3px 0px rgba(0, 0, 0, 0.12);
+        }
+      }
+    }
   }
 
   &.sm {
     font-size: 0.875rem;
     .switch-slider {
-      width: 3rem;
+      min-width: 3rem;
       height: 1.5rem;
+      font-size: 0.4375rem;
+      padding-inline: .3125rem;
 
       .switch-slider-dot {
         width: 1.25rem;
@@ -202,32 +271,76 @@ const handleSwitchChange = () => {
     input:checked + .switch-slider .switch-slider-dot {
       left: calc(100% - 0.1875rem);
     }
+
+    &.inset {
+      .switch-slider {
+        min-width: 2.125rem;
+        height: 0.875rem;
+        margin-right: 0.5rem;
+        font-size: 0.4375rem;
+
+        .switch-slider-dot {
+          width: 1.125rem;
+          height: 1.125rem;
+          margin: 0 0.1875rem;
+          box-shadow:
+            0px 2px 1px -1px rgba(0, 0, 0, 0.2),
+            0px 1px 1px 0px rgba(0, 0, 0, 0.14),
+            0px 1px 3px 0px rgba(0, 0, 0, 0.12);
+        }
+      }
+    }
   }
 
   &.md {
     font-size: 1rem;
     .switch-slider {
-      width: 4rem;
+      min-width: 4rem;
       height: 2rem;
+      font-size: 0.5625rem;
+      padding-inline: 0.375rem;
 
       .switch-slider-dot {
         width: 1.5rem;
         height: 1.5rem;
         margin: 0 0.25rem;
+        font-size: 0.5625rem;
       }
     }
 
     input:checked + .switch-slider .switch-slider-dot {
       left: calc(100% - 0.25rem);
     }
+
+    &.inset {
+      .switch-slider {
+        min-width: 2.5rem;
+        height: 1rem;
+        margin-right: 0.625rem;
+        font-size: 0.5625rem;
+        padding-inline: 0.25rem;
+
+        .switch-slider-dot {
+          width: 1.25rem;
+          height: 1.25rem;
+          margin: 0 0.25rem;
+          box-shadow:
+            0px 2px 1px -1px rgba(0, 0, 0, 0.2),
+            0px 1px 1px 0px rgba(0, 0, 0, 0.14),
+            0px 1px 3px 0px rgba(0, 0, 0, 0.12);
+        }
+      }
+    }
   }
 
   &.lg {
     font-size: 1.125rem;
     .switch-slider {
-      width: 5rem;
+      min-width: 5rem;
       height: 2.5rem;
       border-radius: 1.25rem;
+      font-size: 0.6875rem;
+      padding-inline: 0.5rem;
 
       .switch-slider-dot {
         width: 2rem;
@@ -239,15 +352,37 @@ const handleSwitchChange = () => {
     input:checked + .switch-slider .switch-slider-dot {
       left: calc(100% - 0.375rem);
     }
+
+    &.inset {
+      .switch-slider {
+        min-width: 3.125rem;
+        height: 1rem;
+        margin-right: 0.625rem;
+        padding-inline: 0.375rem;
+        font-size: 0.6875rem;
+
+        .switch-slider-dot {
+          width: 1.5rem;
+          height: 1.5rem;
+          margin: 0 0.375rem;
+
+          box-shadow:
+            0px 2px 1px -1px rgba(0, 0, 0, 0.2),
+            0px 1px 1px 0px rgba(0, 0, 0, 0.14),
+            0px 1px 3px 0px rgba(0, 0, 0, 0.12);
+        }
+      }
+    }
   }
 
   &.xl {
     font-size: 1.25rem;
     .switch-slider {
-      width: 6rem;
+      min-width: 6rem;
       height: 3rem;
       border-radius: 1.5rem;
-
+      font-size: .875rem;
+      padding-inline: 0.5rem;
       .switch-slider-dot {
         width: 2.5rem;
         height: 2.5rem;
@@ -257,6 +392,26 @@ const handleSwitchChange = () => {
 
     input:checked + .switch-slider .switch-slider-dot {
       left: calc(100% - 0.375rem);
+    }
+
+    &.inset {
+      .switch-slider {
+        min-width: 3.5rem;
+        height: 1.25rem;
+        margin-right: 0.625rem;
+        font-size: 0.75rem;
+
+        .switch-slider-dot {
+          width: 1.75rem;
+          height: 1.75rem;
+          margin: 0 0.375rem;
+
+          box-shadow:
+            0px 2px 1px -1px rgba(0, 0, 0, 0.2),
+            0px 1px 1px 0px rgba(0, 0, 0, 0.14),
+            0px 1px 3px 0px rgba(0, 0, 0, 0.12);
+        }
+      }
     }
   }
 

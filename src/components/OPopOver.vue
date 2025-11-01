@@ -1,13 +1,16 @@
 <template>
-  <div class="default-pop-over-styles" @click.stop="closePopup($event, 'overlayClick')">
-    <div class="popup-body" @click.stop>
+  <div 
+    v-if="popup" 
+    class="default-pop-over-styles" 
+    @click.stop="handleOverlayClick($event, 'overlayClick')"
+  >
+    <div class="popup-body" :class="popup.customClass" @click.stop>
       <slot name="header">
         <div class="popup-header">
           <div v-if="popup && popup.title" class="title">
-            {{ getI18nString(popup.title) }}
-            {{ $t('popupTitle') }}
+            {{ popup.title }}
           </div>
-          <div v-if="showCloseIcon" class="icon-wrapper close-icon" @click="closePopup">
+          <div v-if="popup.showCloseIcon" class="icon-wrapper close-icon" @click="closePopup">
             <svg
               width="20"
               height="20"
@@ -26,15 +29,30 @@
           </div>
         </div>
       </slot>
+      
       <div class="popup-content-container">
-        <slot name="main"></slot>
+        <slot name="main">
+          <!-- Content slot -->
+          <div v-if="popup.content" class="popup-content">
+            {{ popup.content }}
+          </div>
+          
+          <!-- Dynamic component slot -->
+          <component 
+            v-if="popup.component" 
+            :is="popup.component" 
+            v-bind="popup.componentProps"
+            @update="handleComponentUpdate"
+          />
+        </slot>
+        
         <slot name="footer">
           <div
             class="popup-actions"
-            v-if="buttonConfig && buttonConfig.length"
-            @click="footerClicked"
+            v-if="popup.buttonConfig && popup.buttonConfig.length"
+            @click="handleFooterClick"
           >
-            <div v-if="showMandatoryFieldsError" class="error-foot">
+            <div v-if="popup.showMandatoryFieldsError" class="error-foot">
               <div class="error-icon-svg">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -51,21 +69,20 @@
                   />
                 </svg>
               </div>
-              {{ showMandatoryFieldsErrorMsg }}
+              {{ popup.showMandatoryFieldsErrorMsg }}
             </div>
             <div
-              v-for="(button, index) in buttonConfig"
+              v-for="(button, index) in popup.buttonConfig"
               :key="index"
               class="popup-button"
               :class="[...button.classNames, { disabled: button.isDisabled }]"
               @click="button.action(button)"
             >
               <div v-if="button.icon" class="icon-wrapper">
-                <img :src="$appImages[button.icon]"/>
+                <img :src="button.icon"/>
               </div>
               <div v-if="button.buttonText" class="">
-                <!-- @click="button.action(button)" -->
-                {{ getI18nString(button.buttonText) }}
+                {{ button.buttonText }}
               </div>
               <span v-if="button?.showSpinningLoader" class="spinning-loader"></span>
             </div>
@@ -75,104 +92,61 @@
     </div>
   </div>
 </template>
+
 <script setup>
-import { toRefs } from 'vue';
-// import { useI18n } from 'vue-i18n'
+import { usePopup } from '../composables/usePopupComposable';
 
-// const { t } = useI18n()
-const props = defineProps({
-  popup: {
-    type: [String, Object],
-    required: true,
-    default: "",
-  },
-  buttonConfig: {
-    type: Array,
-    required: false,
-    default: () => [],
-  },
-  isI18String: {
-    type: Boolean,
-    required: false,
-    default: true,
-  },
-  showMandatoryFieldsError: {
-    type: Boolean,
-    required: false,
-    default: false,
-  },
-  showMandatoryFieldsErrorMsg: {
-    type: String,
-    required: false,
-    default: "Please fill mandatory fields",
-  },
-  showCloseIcon: {
-    type: Boolean,
-    required: false,
-    default: false,
-  },
-});
-const { popup, buttonConfig, isI18String } = toRefs(props);
-const emit = defineEmits();
+const { popup, closePopup, handleOverlayClick, handleFooterClick } = usePopup();
 
-
-
-function getI18nString(string) {
-  // if (isI18String.value) {
-  //   return t(string);
-  // }
-  return string;
-}
-
-function closePopup(event, value) {
-  if (event) {
-    event.stopPropagation();
-  }
-  emit("on-close-popup", value);
-}
-
-function footerClicked(e) {
-  emit("footerClicked", e);
-}
+// Handle component updates (for dynamic components)
+const handleComponentUpdate = (data) => {
+  // You can emit this data or handle it as needed
+  console.log('Component updated:', data);
+};
 </script>
 
 <style lang="scss" scoped>
 .close-icon {
   cursor: pointer;
 }
-.default-pop-over-styles {
-	pointer-events: all;
-	box-sizing: border-box;
-	position: fixed;
-	top: 0;
-	left: 0;
-	background: rgba(52, 52, 52, 0.40);
-  backdrop-filter: blur(10px);
-	height: 100%;
-	width: 100%;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	z-index: 10;
-	/* Prevent clicks from propagating to elements underneath */
-	isolation: isolate;
 
-	.popup-body {
-		display: flex;
+.default-pop-over-styles {
+  pointer-events: all;
+  box-sizing: border-box;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: rgba(52, 52, 52, 0.40);
+  backdrop-filter: blur(10px);
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  /* Prevent clicks from propagating to elements underneath */
+  isolation: isolate;
+
+  .popup-body {
+    display: flex;
     padding-bottom: 1.5rem;
     flex-direction: column;
     align-items: flex-start;
-		border-radius: 10px;
+    border-radius: 10px;
     background: #FFF;
     box-shadow: 0px 1px 30px 0px rgba(0, 0, 0, 0.05);
+    max-width: 90vw;
+    max-height: 90vh;
+    overflow-y: auto;
 
-		.popup-header {
+    .popup-header {
       display: flex;
       padding: .5rem 1.5rem;
       justify-content: space-between;
       align-items: center;
       align-self: stretch;
       border-radius: 10px 10px 0px 0px;
+      
       .title {
         color: #000;
         font-size: 1.25rem;
@@ -180,15 +154,21 @@ function footerClicked(e) {
         font-weight: 700;
         line-height: normal;
       }
-      .close-icon {
-      }
     }
+    
     .popup-content-container {
       width: 100%;
       display: flex;
       padding: 0px 1.5rem;
       flex-direction: column;
       gap: 1rem;
+      
+      .popup-content {
+        color: #374151;
+        font-size: 0.875rem;
+        line-height: 1.5;
+      }
+      
       .popup-actions {
         display: flex;
         justify-content: flex-end;
@@ -211,83 +191,90 @@ function footerClicked(e) {
           font-size: .875rem;
           font-weight: 700;
           cursor: pointer;
+          transition: all 0.2s ease;
+          gap: 0.5rem;
+
+          &:hover:not(.disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0px 2px 4px 0px rgba(0, 0, 0, 0.1);
+          }
         }
 
         .primary-button {
           background: #FFC500;
-          &:hover{
+          border-color: #FFC500;
+          
+          &:hover:not(.disabled) {
             background: #FFE41B;
           }
         }
 
-        .primary-button-v2{
-          // padding: .5rem 1rem;
-          // border-radius: .5rem;
+        .primary-button-v2 {
           background: #FFC500;
           border: none;
-          height: 100%;
-          &:hover{
+          
+          &:hover:not(.disabled) {
             background: #FFE41B;
           }
         }
 
-        .secondary-button-v2{
-          border: 1px solid var(--gray-200, #E5E7EB);
-          &:hover{
-            color: var(--gray-600, #4B5563);
-            background: var(--gray-50, #F9FAFB);
+        .secondary-button-v2 {
+          border: 1px solid #E5E7EB;
+          
+          &:hover:not(.disabled) {
+            color: #4B5563;
+            background: #F9FAFB;
           }
         }
 
-        .secondary-button-v3{
+        .secondary-button-v3 {
           color: #6B7280;
-          text-align: center;
-          font-size: .875re;
-          font-style: normal;
-          font-weight: 700;
-          line-height: 1.25rem; /* 142.857% */
           border: none;
           padding-left: 0;
           padding-right: 0;
           box-shadow: none;
+          background: transparent;
+          
+          &:hover:not(.disabled) {
+            color: #374151;
+          }
         }
-
-
 
         .disabled {
           opacity: 0.5;
+          cursor: not-allowed;
         }
       }
     }
-	}
+  }
 }
+
 .error-foot {
   display: flex;
   flex-flow: row nowrap;
   align-items: center;
   justify-content: center;
   color: #ef4444;
-  font-family: Nunito;
   font-size: 0.75rem;
-  font-style: normal;
   font-weight: 500;
-  line-height: normal;
   height: 2.25rem;
   gap: 0.25rem;
+  
   .error-icon-svg {
     width: 0.875rem;
     height: 0.875rem;
     aspect-ratio: 1/1;
   }
 }
+
 .popup-body {
   animation: popupAnimation 0.15s ease-in;
 }
 
 @keyframes popupAnimation {
   from {
-    transform: scale(0.5);
-    opacity: 0.5;
+    transform: scale(0.95);
+    opacity: 0;
   }
   to {
     transform: scale(1);
@@ -304,8 +291,8 @@ function footerClicked(e) {
     conic-gradient(#0000 30%,#3246D2);
   -webkit-mask: radial-gradient(farthest-side,#0000 calc(100% - 3px),#000 0);
   animation: l13 1s infinite linear;
-  margin-top: .125rem;
 }
+
 @keyframes l13{ 
   100%{transform: rotate(1turn)}
 }
