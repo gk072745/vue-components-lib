@@ -26,6 +26,7 @@ Our Vue component library is organized into several categories of reusable Vue c
 - [TimePicker Component →](/components/timepicker/)
 - [Switch Component →](/components/switch/)
 - [Range Component →](/components/range/)
+- [Dropdown Component →](/components/dropdown/)
 
 ### UI Components
 
