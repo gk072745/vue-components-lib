@@ -222,6 +222,12 @@ File input in different states: disabled and readonly.
     />
 
     <OFileInput
+      label="Disabled File Input"
+      :disabled="true"
+      :modelValue="dummyFile"
+    />
+
+    <OFileInput
       label="Readonly File Input"
       :readonly="true"
       :modelValue="selectedFile"
@@ -244,6 +250,16 @@ const selectedFile = ref(null);
 </style>
 ```
 
+<script setup>
+import { ref } from "vue";
+
+const fileBlob = new Blob(["Dummy file content"], { type: "application/pdf" });
+const dummyFile = new File([fileBlob], "sample-file.pdf", {
+  type: "application/pdf",
+  lastModified: new Date().getTime(),
+});
+</script>
+
 <div class="state-demo">
   <OFileInput
     label="Normal File Input"
@@ -254,6 +270,12 @@ const selectedFile = ref(null);
     label="Disabled File Input"
     :disabled="true"
     :modelValue="null"
+  />
+
+  <OFileInput 
+  label="Disabled File Input" 
+  :disabled="true" 
+  :modelValue="dummyFile" 
   />
 
 <OFileInput

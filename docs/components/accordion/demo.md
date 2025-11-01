@@ -118,11 +118,14 @@ Accordions can contain any type of content, including other components, images, 
         </ul>
         
         <div class="code-example">
-          <pre><code>// Example code
-function example() {
-  console.log("This is an example");
-}
-</code></pre>
+          <h4>Code Example</h4>
+          <pre>
+            <code>
+                function example() {
+                  console.log("This is an example");
+                }
+            </code>
+          </pre>
         </div>
       </div>
     </template>
@@ -165,7 +168,7 @@ function example() {
       <h3>Nested Heading</h3>
       <p>This accordion contains rich content with various elements.</p>
       <div class="image-container">
-        <img src="https://via.placeholder.com/300x150" alt="Placeholder Image">
+        <img src="https://picsum.photos/300/150" alt="Random Image">
       </div>
       <h4>Features List</h4>
       <ul>
@@ -174,12 +177,15 @@ function example() {
         <li>Feature 3: Sed do eiusmod tempor incididunt</li>
       </ul>
       <div class="code-example">
-        <pre><code>
-        <!-- // Example code
-        function example() {
-          console.log("This is an example");
-        } -->
-        </code></pre>
+      <h4>Code Example</h4>
+        <pre>
+          <code>
+            <!-- Example code -->
+            function example() {
+              console.log("This is an example");
+            }
+          </code>
+        </pre>
       </div>
     </div>
   </template>
@@ -202,7 +208,7 @@ function example() {
 }
 
 .code-example {
-  background-color: #f5f5f5;
+  background-color:rgba(233, 233, 233, 0.41);
   border-radius: 4px;
   padding: 16px;
   margin: 16px 0;

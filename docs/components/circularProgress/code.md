@@ -159,11 +159,11 @@ const valueFontSize = computed(() => `${Math.min(props.size * 0.25, 24)}px`);
     stroke-dashoffset: 0;
   }
   30% {
-    stroke-dasharray: calc(var(--circumference) * 0.01), var(--circumference);
+    stroke-dasharray: calc(var(--circumference) * 0.2), var(--circumference);
     stroke-dashoffset: calc(var(--circumference) * -1);
   }
   50% {
-    stroke-dasharray: calc(var(--circumference) * 0.01), var(--circumference);
+    stroke-dasharray: calc(var(--circumference) * 0.2), var(--circumference);
     stroke-dashoffset: calc(var(--circumference) * -1);
   }
   70% {
