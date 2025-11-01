@@ -1,191 +1,128 @@
 # PopOver API Reference
 
-## Props
+## Component Props
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `popup` | String \| Object | `""` | **Required.** Popup configuration object or string containing popup title |
-| `buttonConfig` | Array | `[]` | Array of button configuration objects for footer actions |
-| `isI18String` | Boolean | `true` | Whether to apply internationalization to text strings |
-| `showMandatoryFieldsError` | Boolean | `false` | Shows validation error message for mandatory fields |
-| `showMandatoryFieldsErrorMsg` | String | `"Please fill mandatory fields"` | Custom error message for mandatory field validation |
-| `showCloseIcon` | Boolean | `false` | Shows close icon (×) in the header |
+The `OPopOver` component itself doesn't accept any props directly. Instead, it uses the `usePopup` composable for state management.
 
-### Popup Object Properties
+## Composable API
 
-When `popup` is an object, it can have the following properties:
+The `usePopup` composable provides the main API for controlling popups.
+
+### State
 
 | Property | Type | Description |
 |----------|------|-------------|
-| `title` | String | The title text to display in the popup header |
+| `popup` | Object \| null | Current popup configuration object or null if no popup is open |
+| `config` | Object | Global configuration object |
+| `isPopupOpen` | Boolean | Computed property indicating if a popup is currently open |
 
-### Button Configuration Object Properties
+### Methods
 
-Each button object in the `buttonConfig` array can have the following properties:
+#### Core Methods
+
+| Method | Parameters | Description |
+|--------|------------|-------------|
+| `showPopup(options)` | `options: PopupOptions` | Shows a popup with the specified configuration |
+| `closePopup(reason?)` | `reason?: string` | Closes the current popup with optional reason |
+
+#### Convenience Methods
+
+| Method | Parameters | Description |
+|--------|------------|-------------|
+| `confirm(title, content, options?)` | `title: string, content: string, options?: ConfirmOptions` | Shows a confirmation dialog |
+| `alert(title, content, options?)` | `title: string, content: string, options?: AlertOptions` | Shows an alert dialog |
+| `prompt(title, content, options?)` | `title: string, content: string, options?: PromptOptions` | Shows a prompt dialog |
+| `custom(component, props?, options?)` | `component: Component, props?: object, options?: CustomOptions` | Shows a custom component popup |
+
+#### Configuration Methods
+
+| Method | Parameters | Description |
+|--------|------------|-------------|
+| `setCloseOnOverlayClick(value)` | `value: boolean` | Sets whether clicking overlay closes popup |
+| `setShowCloseIcon(value)` | `value: boolean` | Sets whether to show close icon by default |
+| `setEnableAnimation(value)` | `value: boolean` | Sets whether to enable animations |
+
+### Popup Options
+
+The `showPopup` method accepts a configuration object with the following properties:
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `title` | String | `''` | Title text for the popup header |
+| `content` | String | `''` | Static content text |
+| `component` | Component | `null` | Dynamic component to render |
+| `componentProps` | Object | `{}` | Props to pass to the dynamic component |
+| `buttonConfig` | Array | `[]` | Array of button configuration objects |
+| `showCloseIcon` | Boolean | `true` | Whether to show close icon |
+| `closeOnOverlayClick` | Boolean | `true` | Whether clicking overlay closes popup |
+| `showMandatoryFieldsError` | Boolean | `false` | Shows validation error message |
+| `showMandatoryFieldsErrorMsg` | String | `'Please fill mandatory fields'` | Custom error message |
+| `customClass` | String | `''` | Additional CSS class for popup body |
+| `onClose` | Function | `null` | Callback when popup closes |
+| `onFooterClick` | Function | `null` | Callback when footer is clicked |
+
+### Button Configuration
+
+Each button object in `buttonConfig` can have the following properties:
 
 | Property | Type | Description |
 |----------|------|-------------|
-| `buttonText` | String | The text to display on the button |
-| `action` | Function | Function to execute when button is clicked, receives the button object as parameter |
-| `classNames` | Array | Array of CSS class names to apply to the button |
-| `isDisabled` | Boolean | Whether the button should be disabled |
-| `icon` | String | Icon key to display alongside button text |
-| `showSpinningLoader` | Boolean | Whether to show a loading spinner on the button |
+| `buttonText` | String | Text to display on the button |
+| `action` | Function | Function to execute when button is clicked |
+| `classNames` | Array | Array of CSS class names |
+| `isDisabled` | Boolean | Whether the button is disabled |
+| `icon` | String | Icon URL or path |
+| `showSpinningLoader` | Boolean | Whether to show loading spinner |
 
 ### Pre-defined Button Classes
-
-The component includes several pre-defined button style classes:
 
 - `primary-button` - Yellow primary button with hover effect
 - `primary-button-v2` - Alternative primary button style
 - `secondary-button-v2` - Secondary button with gray border
 - `secondary-button-v3` - Text-only secondary button
 
-## Events
-
-| Event | Payload | Description |
-|-------|---------|-------------|
-| `on-close-popup` | `value` | Emitted when popup should be closed. Value can be 'overlayClick' when clicking outside |
-| `footerClicked` | `event` | Emitted when footer area is clicked |
-
-## Slots
+## Component Slots
 
 | Slot | Props | Description |
 |------|-------|-------------|
-| `header` | - | Custom content for the popup header. Replaces default title and close icon |
+| `header` | - | Custom content for the popup header |
 | `main` | - | Main content area of the popup |
-| `footer` | - | Custom footer content. Replaces default button configuration |
+| `footer` | - | Custom footer content |
+
+## Events
+
+The component handles these events internally:
+
+| Event | Description |
+|-------|-------------|
+| `overlayClick` | Triggered when clicking the backdrop |
+| `closeIconClick` | Triggered when clicking the close icon |
+| `buttonClick` | Triggered when clicking any button |
 
 ## Example Usage
 
-### Basic Popup with Buttons
-
 ```vue
 <template>
-  <OPopOver
-    :popup="{ title: 'Confirm Action' }"
-    :buttonConfig="buttons"
-    :showCloseIcon="true"
-    @on-close-popup="handleClose"
-  >
-    <template #main>
-      <p>Are you sure you want to delete this item?</p>
-    </template>
-  </OPopOver>
+  <OPopOver />
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { usePopup } from '../composables/usePopupComposable';
 
-const buttons = [
-  {
-    buttonText: 'Cancel',
-    classNames: ['secondary-button-v2'],
-    action: (button) => handleCancel()
-  },
-  {
-    buttonText: 'Delete',
-    classNames: ['primary-button'],
-    action: (button) => handleDelete(),
-    showSpinningLoader: false
-  }
-]
+const { showPopup, closePopup } = usePopup();
 
-const handleClose = (reason) => {
-  console.log('Popup closed:', reason)
-}
-
-const handleCancel = () => {
-  // Handle cancel action
-}
-
-const handleDelete = () => {
-  // Handle delete action
-}
-</script>
-```
-
-### Custom Header and Footer
-
-```vue
-<template>
-  <OPopOver
-    :popup="{ title: 'Custom Popup' }"
-    @on-close-popup="handleClose"
-  >
-    <template #header>
-      <div class="custom-header">
-        <h2>Custom Title</h2>
-        <button @click="handleClose">×</button>
-      </div>
-    </template>
-    
-    <template #main>
-      <form>
-        <input type="text" placeholder="Enter name" />
-        <textarea placeholder="Enter description"></textarea>
-      </form>
-    </template>
-    
-    <template #footer>
-      <div class="custom-footer">
-        <button @click="handleSave">Save</button>
-        <button @click="handleClose">Cancel</button>
-      </div>
-    </template>
-  </OPopOver>
-</template>
-```
-
-### With Validation Error
-
-```vue
-<template>
-  <OPopOver
-    :popup="{ title: 'Form Popup' }"
-    :buttonConfig="buttons"
-    :showMandatoryFieldsError="hasValidationError"
-    :showMandatoryFieldsErrorMsg="errorMessage"
-    @on-close-popup="handleClose"
-  >
-    <template #main>
-      <form>
-        <input v-model="formData.name" type="text" placeholder="Name *" required />
-        <input v-model="formData.email" type="email" placeholder="Email *" required />
-      </form>
-    </template>
-  </OPopOver>
-</template>
-
-<script setup>
-import { ref, computed } from 'vue'
-
-const formData = ref({
-  name: '',
-  email: ''
-})
-
-const hasValidationError = ref(false)
-const errorMessage = ref('Please fill all required fields')
-
-const buttons = [
-  {
-    buttonText: 'Submit',
-    classNames: ['primary-button'],
-    action: () => handleSubmit()
-  }
-]
-
-const handleSubmit = () => {
-  if (!formData.value.name || !formData.value.email) {
-    hasValidationError.value = true
-    return
-  }
-  // Process form
-}
-
-const handleClose = () => {
-  hasValidationError.value = false
-}
+const showBasicPopup = () => {
+  showPopup({
+    title: 'Hello World',
+    content: 'This is a basic popup message.',
+    buttonConfig: [
+      {
+        buttonText: 'OK',
+        classNames: ['primary-button'],
+        action: () => closePopup()
+      }
+    ]
+  });
+};
 </script>
 ``` 

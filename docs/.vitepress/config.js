@@ -73,10 +73,10 @@ export default {
               text: 'PopOver',
               collapsed: true,
               items: [
-                { text: 'Overview', link: '/components/popover/' },
-                { text: 'API Reference', link: '/components/popover/api' },
-                { text: 'Code', link: '/components/popover/code' },
-                { text: 'Demo', link: '/components/popover/demo' }
+                { text: 'Overview', link: '/components/popOver/' },
+                { text: 'API Reference', link: '/components/popOver/api' },
+                { text: 'Code', link: '/components/popOver/code' },
+                { text: 'Demo', link: '/components/popOver/demo' }
               ]
             },
             {
