@@ -15,7 +15,8 @@ export default {
   themeConfig: {
     nav: [
       { text: 'Setup', link: '/setup/' },
-      { text: 'Components', link: '/components/' }
+      { text: 'Components', link: '/components/' },
+      {text: 'Guides', link: '/guides/'}
     ],
     sidebar: {
       '/setup/': [
@@ -24,6 +25,14 @@ export default {
           items: [
             { text: 'Getting Started', link: '/setup/' },
             { text: 'REM Conversion', link: '/setup/rem-conversion' }
+          ]
+        }
+      ],
+      '/guides/': [
+        {
+          text: 'Guides',
+          items: [
+            { text: 'Uploading assets to CDN and deployment Flow', link: '/guides/uploading-assets-to-cdn-and-deployment-flow' }
           ]
         }
       ],
@@ -320,7 +329,23 @@ export default {
             },
           ]
         },
-      ]
+        {
+          text: 'Onboarding/Tour Components',
+          items: [
+            {
+              text: 'Spotlight Overlay',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/spotlightOverlay/' },
+                { text: 'API Reference', link: '/components/spotlightOverlay/api' },
+                { text: 'Code', link: '/components/spotlightOverlay/code' },
+                { text: 'Demo', link: '/components/spotlightOverlay/demo' }
+              ]
+            },
+          ]
+        },
+      ],
+
     }
   }
 }
