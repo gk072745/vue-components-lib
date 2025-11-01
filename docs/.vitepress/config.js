@@ -278,6 +278,16 @@ export default {
                 { text: 'Code', link: '/components/sliderGroup/code' },
                 { text: 'Demo', link: '/components/sliderGroup/demo' }
               ]
+            },
+            {
+              text: 'Pagination',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/pagination/' },
+                { text: 'API Reference', link: '/components/pagination/api' },
+                { text: 'Code', link: '/components/pagination/code' },
+                { text: 'Demo', link: '/components/pagination/demo' }
+              ]
             }
           ]
         },
