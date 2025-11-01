@@ -12,6 +12,7 @@ Our Vue component library is organized into several categories of reusable Vue c
 - [Chip Component →](/components/chip/)
 - [Toast Component →](/components/toast/)
 - [PopOver Component →](/components/popOver/)
+- [Tooltip Component →](/components/tooltip/)
 
 ### Form Components
 
@@ -25,6 +26,7 @@ Our Vue component library is organized into several categories of reusable Vue c
 - [TimePicker Component →](/components/timepicker/)
 - [Switch Component →](/components/switch/)
 - [Range Component →](/components/range/)
+- [Dropdown Component →](/components/dropdown/)
 
 ### UI Components
 
@@ -32,6 +34,8 @@ Our Vue component library is organized into several categories of reusable Vue c
 - [Tabs Component →](/components/tabs/)
 - [SliderGroup Component →](/components/slidergroup/)
 - [BreadCrumb Component →](/components/breadcrumb/)
+- [Snackbar Component →](/components/snackbar/)
+- [Pagination Component →](/components/pagination/)
 
 ### Progress Components
 

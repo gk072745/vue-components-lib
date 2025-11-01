@@ -1,18 +1,43 @@
-# PopOver Component Source Code
+# PopOver Component Code
 
-## Complete Component Code
+::: warning Dependencies
+This component requires:
+
+- Vue 3 with Composition API
+- SCSS support for styling
+- UUID library for generating unique popup IDs
+- usePopup composable for state management
+:::
+
+::: info Features
+The PopOver component includes:
+
+- Modal overlay with backdrop blur effect
+- Composable-based global state management
+- Dynamic component rendering with props
+- Configurable button actions with loading states
+- Built-in error handling for mandatory fields
+- Smooth animation with scale and fade effects
+- Click outside to close functionality
+- Convenience methods for common popup types
+:::
+
+## Full Component Code
 
 ```vue
 <template>
-  <div class="default-pop-over-styles" @click.stop="closePopup($event, 'overlayClick')">
-    <div class="popup-body" @click.stop>
+  <div 
+    v-if="popup" 
+    class="default-pop-over-styles" 
+    @click.stop="handleOverlayClick($event, 'overlayClick')"
+  >
+    <div class="popup-body" :class="popup.customClass" @click.stop>
       <slot name="header">
         <div class="popup-header">
           <div v-if="popup && popup.title" class="title">
-            {{ getI18nString(popup.title) }}
-            {{ $t('popupTitle') }}
+            {{ popup.title }}
           </div>
-          <div v-if="showCloseIcon" class="icon-wrapper close-icon" @click="closePopup">
+          <div v-if="popup.showCloseIcon" class="icon-wrapper close-icon" @click="closePopup">
             <svg
               width="20"
               height="20"
@@ -31,15 +56,30 @@
           </div>
         </div>
       </slot>
+      
       <div class="popup-content-container">
-        <slot name="main"></slot>
+        <slot name="main">
+          <!-- Content slot -->
+          <div v-if="popup.content" class="popup-content">
+            {{ popup.content }}
+          </div>
+          
+          <!-- Dynamic component slot -->
+          <component 
+            v-if="popup.component" 
+            :is="popup.component" 
+            v-bind="popup.componentProps"
+            @update="handleComponentUpdate"
+          />
+        </slot>
+        
         <slot name="footer">
           <div
             class="popup-actions"
-            v-if="buttonConfig && buttonConfig.length"
-            @click="footerClicked"
+            v-if="popup.buttonConfig && popup.buttonConfig.length"
+            @click="handleFooterClick"
           >
-            <div v-if="showMandatoryFieldsError" class="error-foot">
+            <div v-if="popup.showMandatoryFieldsError" class="error-foot">
               <div class="error-icon-svg">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -56,20 +96,20 @@
                   />
                 </svg>
               </div>
-              {{ showMandatoryFieldsErrorMsg }}
+              {{ popup.showMandatoryFieldsErrorMsg }}
             </div>
             <div
-              v-for="(button, index) in buttonConfig"
+              v-for="(button, index) in popup.buttonConfig"
               :key="index"
               class="popup-button"
               :class="[...button.classNames, { disabled: button.isDisabled }]"
               @click="button.action(button)"
             >
               <div v-if="button.icon" class="icon-wrapper">
-                <img :src="$appImages[button.icon]"/>
+                <img :src="button.icon"/>
               </div>
               <div v-if="button.buttonText" class="">
-                {{ getI18nString(button.buttonText) }}
+                {{ button.buttonText }}
               </div>
               <span v-if="button?.showSpinningLoader" class="spinning-loader"></span>
             </div>
@@ -81,61 +121,15 @@
 </template>
 
 <script setup>
-import { toRefs } from 'vue';
+import { usePopup } from '../../composables/usePopupComposable';
 
-const props = defineProps({
-  popup: {
-    type: [String, Object],
-    required: true,
-    default: "",
-  },
-  buttonConfig: {
-    type: Array,
-    required: false,
-    default: () => [],
-  },
-  isI18String: {
-    type: Boolean,
-    required: false,
-    default: true,
-  },
-  showMandatoryFieldsError: {
-    type: Boolean,
-    required: false,
-    default: false,
-  },
-  showMandatoryFieldsErrorMsg: {
-    type: String,
-    required: false,
-    default: "Please fill mandatory fields",
-  },
-  showCloseIcon: {
-    type: Boolean,
-    required: false,
-    default: false,
-  },
-});
+const { popup, closePopup, handleOverlayClick, handleFooterClick } = usePopup();
 
-const { popup, buttonConfig, isI18String } = toRefs(props);
-const emit = defineEmits();
-
-function getI18nString(string) {
-  // if (isI18String.value) {
-  //   return t(string);
-  // }
-  return string;
-}
-
-function closePopup(event, value) {
-  if (event) {
-    event.stopPropagation();
-  }
-  emit("on-close-popup", value);
-}
-
-function footerClicked(e) {
-  emit("footerClicked", e);
-}
+// Handle component updates (for dynamic components)
+const handleComponentUpdate = (data) => {
+  // You can emit this data or handle it as needed
+  console.log('Component updated:', data);
+};
 </script>
 
 <style lang="scss" scoped>
@@ -157,6 +151,7 @@ function footerClicked(e) {
   align-items: center;
   justify-content: center;
   z-index: 10;
+  /* Prevent clicks from propagating to elements underneath */
   isolation: isolate;
 
   .popup-body {
@@ -167,6 +162,9 @@ function footerClicked(e) {
     border-radius: 10px;
     background: #FFF;
     box-shadow: 0px 1px 30px 0px rgba(0, 0, 0, 0.05);
+    max-width: 90vw;
+    max-height: 90vh;
+    overflow-y: auto;
 
     .popup-header {
       display: flex;
@@ -192,6 +190,12 @@ function footerClicked(e) {
       flex-direction: column;
       gap: 1rem;
       
+      .popup-content {
+        color: #374151;
+        font-size: 0.875rem;
+        line-height: 1.5;
+      }
+      
       .popup-actions {
         display: flex;
         justify-content: flex-end;
@@ -214,47 +218,58 @@ function footerClicked(e) {
           font-size: .875rem;
           font-weight: 700;
           cursor: pointer;
+          transition: all 0.2s ease;
+          gap: 0.5rem;
+
+          &:hover:not(.disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0px 2px 4px 0px rgba(0, 0, 0, 0.1);
+          }
         }
 
         .primary-button {
           background: #FFC500;
-          &:hover{
+          border-color: #FFC500;
+          
+          &:hover:not(.disabled) {
             background: #FFE41B;
           }
         }
 
-        .primary-button-v2{
+        .primary-button-v2 {
           background: #FFC500;
           border: none;
-          height: 100%;
-          &:hover{
+          
+          &:hover:not(.disabled) {
             background: #FFE41B;
           }
         }
 
-        .secondary-button-v2{
-          border: 1px solid var(--gray-200, #E5E7EB);
-          &:hover{
-            color: var(--gray-600, #4B5563);
-            background: var(--gray-50, #F9FAFB);
+        .secondary-button-v2 {
+          border: 1px solid #E5E7EB;
+          
+          &:hover:not(.disabled) {
+            color: #4B5563;
+            background: #F9FAFB;
           }
         }
 
-        .secondary-button-v3{
+        .secondary-button-v3 {
           color: #6B7280;
-          text-align: center;
-          font-size: .875re;
-          font-style: normal;
-          font-weight: 700;
-          line-height: 1.25rem;
           border: none;
           padding-left: 0;
           padding-right: 0;
           box-shadow: none;
+          background: transparent;
+          
+          &:hover:not(.disabled) {
+            color: #374151;
+          }
         }
 
         .disabled {
           opacity: 0.5;
+          cursor: not-allowed;
         }
       }
     }
@@ -267,11 +282,8 @@ function footerClicked(e) {
   align-items: center;
   justify-content: center;
   color: #ef4444;
-  font-family: Nunito;
   font-size: 0.75rem;
-  font-style: normal;
   font-weight: 500;
-  line-height: normal;
   height: 2.25rem;
   gap: 0.25rem;
   
@@ -288,8 +300,8 @@ function footerClicked(e) {
 
 @keyframes popupAnimation {
   from {
-    transform: scale(0.5);
-    opacity: 0.5;
+    transform: scale(0.95);
+    opacity: 0;
   }
   to {
     transform: scale(1);
@@ -306,7 +318,6 @@ function footerClicked(e) {
     conic-gradient(#0000 30%,#3246D2);
   -webkit-mask: radial-gradient(farthest-side,#0000 calc(100% - 3px),#000 0);
   animation: l13 1s infinite linear;
-  margin-top: .125rem;
 }
 
 @keyframes l13{ 
@@ -315,107 +326,202 @@ function footerClicked(e) {
 </style>
 ```
 
-## Code Structure Analysis
 
-### Template Structure
+## usePopup Composable
+```js
+import { ref, computed } from 'vue'
+import { v4 as uuidv4 } from 'uuid'
 
-The component uses a three-layer structure:
+// Global state for popup
+const popup = ref(null)
+const config = ref({
+  closeOnOverlayClick: true,
+  showCloseIcon: true,
+  enableAnimation: true
+})
 
-1. **Overlay Layer** (`default-pop-over-styles`): Full-screen backdrop with blur effect
-2. **Modal Body** (`popup-body`): The actual popup container with animation
-3. **Content Areas**: Header, main content, and footer sections
+export function usePopup() {
+  // Generate unique ID for each popup
+  const generateId = () => uuidv4()
 
-### Key Features
+  // Show popup
+  const showPopup = (options) => {
+    const {
+      title = '',
+      content = '',
+      component = null,
+      componentProps = {},
+      buttonConfig = [],
+      showCloseIcon = config.value.showCloseIcon,
+      closeOnOverlayClick = config.value.closeOnOverlayClick,
+      showMandatoryFieldsError = false,
+      showMandatoryFieldsErrorMsg = 'Please fill mandatory fields',
+      customClass = '',
+      onClose = null,
+      onFooterClick = null
+    } = options
 
-#### Backdrop & Positioning
-- Fixed positioning covers entire viewport
-- Backdrop blur effect with semi-transparent overlay
-- Click outside to close functionality
-- Centered modal with flexbox
+    // Create popup object
+    const newPopup = {
+      id: generateId(),
+      title,
+      content,
+      component,
+      componentProps,
+      buttonConfig,
+      showCloseIcon,
+      closeOnOverlayClick,
+      showMandatoryFieldsError,
+      showMandatoryFieldsErrorMsg,
+      customClass,
+      onClose,
+      onFooterClick,
+      createdAt: Date.now()
+    }
 
-#### Header Section
-- Optional title display with internationalization support
-- Optional close icon (X button)
-- Customizable via `header` slot
+    // Set the popup (replaces any existing popup)
+    popup.value = newPopup
 
-#### Main Content
-- Flexible content area via `main` slot
-- No restrictions on content type
+    return newPopup
+  }
 
-#### Footer Actions
-- Dynamic button rendering from configuration
-- Built-in error message display
-- Loading spinner support per button
-- Customizable via `footer` slot
+  // Close popup
+  const closePopup = (reason = 'manual') => {
+    if (popup.value?.onClose) {
+      popup.value.onClose(reason)
+    }
+    popup.value = null
+  }
 
-### Styling Architecture
+  // Convenience methods for common popup types
+  const confirm = (title, content, options = {}) => {
+    const defaultButtons = [
+      {
+        buttonText: 'Cancel',
+        classNames: ['secondary-button-v2'],
+        action: () => {
+          closePopup('cancel')
+          options.onCancel?.()
+        }
+      },
+      {
+        buttonText: 'Confirm',
+        classNames: ['primary-button'],
+        action: () => {
+          closePopup('confirm')
+          options.onConfirm?.()
+        }
+      }
+    ]
 
-#### CSS Custom Properties
-The component uses several predefined button classes:
-- `primary-button`: Yellow primary button (#FFC500)
-- `primary-button-v2`: Alternative primary style
-- `secondary-button-v2`: Gray border button
-- `secondary-button-v3`: Text-only button
+    return showPopup({
+      title,
+      content,
+      buttonConfig: options.buttonConfig || defaultButtons,
+      showCloseIcon: options.showCloseIcon ?? true,
+      ...options
+    })
+  }
 
-#### Animation System
-- Popup entrance animation with scale and fade
-- Smooth transitions on hover states
-- Loading spinner animation for buttons
+  const alert = (title, content, options = {}) => {
+    const defaultButtons = [
+      {
+        buttonText: 'OK',
+        classNames: ['primary-button'],
+        action: () => {
+          closePopup('ok')
+          options.onOk?.()
+        }
+      }
+    ]
 
-### Event Handling
+    return showPopup({
+      title,
+      content,
+      buttonConfig: options.buttonConfig || defaultButtons,
+      showCloseIcon: options.showCloseIcon ?? true,
+      ...options
+    })
+  }
 
-#### Close Events
-- Overlay click detection
-- Close icon click
-- Custom close actions from parent
+  const prompt = (title, content, options = {}) => {
+    return showPopup({
+      title,
+      content,
+      component: 'PromptInput', // You can create this component
+      componentProps: options.componentProps || {},
+      buttonConfig: options.buttonConfig || [],
+      showCloseIcon: options.showCloseIcon ?? true,
+      ...options
+    })
+  }
 
-#### Button Actions
-- Each button executes its configured action function
-- Button receives itself as parameter for context
-- Footer click events bubble up to parent
+  const custom = (component, props = {}, options = {}) => {
+    return showPopup({
+      title: options.title || '',
+      component,
+      componentProps: props,
+      buttonConfig: options.buttonConfig || [],
+      showCloseIcon: options.showCloseIcon ?? false,
+      ...options
+    })
+  }
 
-### Internationalization
+  // Configuration methods
+  const setCloseOnOverlayClick = (value) => {
+    config.value.closeOnOverlayClick = value
+  }
 
-The component includes support for i18n:
-- `getI18nString()` function for text translation
-- Currently commented out but ready for implementation
-- `isI18String` prop controls translation behavior
+  const setShowCloseIcon = (value) => {
+    config.value.showCloseIcon = value
+  }
 
-### Accessibility Features
+  const setEnableAnimation = (value) => {
+    config.value.enableAnimation = value
+  }
 
-- Proper event handling with `stopPropagation`
-- Keyboard-friendly close icon
-- Screen reader friendly SVG icons
-- Focus management considerations
+  // Handle overlay click
+  const handleOverlayClick = (event, reason = 'overlayClick') => {
+    if (popup.value?.closeOnOverlayClick) {
+      closePopup(reason)
+    }
+  }
 
-## Usage Patterns
+  // Handle footer click
+  const handleFooterClick = (event) => {
+    if (popup.value?.onFooterClick) {
+      popup.value.onFooterClick(event)
+    }
+  }
 
-### Basic Confirmation Dialog
-```vue
-<OPopOver 
-  :popup="{ title: 'Confirm' }"
-  :buttonConfig="[
-    { buttonText: 'Cancel', classNames: ['secondary-button-v2'], action: cancel },
-    { buttonText: 'OK', classNames: ['primary-button'], action: confirm }
-  ]"
-/>
-```
+  // Computed properties
+  const isPopupOpen = computed(() => popup.value !== null)
+  const currentPopup = computed(() => popup.value)
 
-### Form Dialog with Validation
-```vue
-<OPopOver 
-  :popup="{ title: 'Form' }"
-  :buttonConfig="buttons"
-  :showMandatoryFieldsError="hasErrors"
-  :showMandatoryFieldsErrorMsg="errorMessage"
-/>
-```
+  return {
+    // State
+    popup: currentPopup,
+    config: computed(() => config.value),
 
-### Custom Layout
-```vue
-<OPopOver :popup="{}">
-  <template #header><!-- Custom header --></template>
-  <template #main><!-- Form content --></template>
-  <template #footer><!-- Custom actions --></template>
-</OPopOver>
+    // Computed
+    isPopupOpen,
+
+    // Methods
+    showPopup,
+    closePopup,
+    handleOverlayClick,
+    handleFooterClick,
+
+    // Convenience methods
+    confirm,
+    alert,
+    prompt,
+    custom,
+
+    // Configuration
+    setCloseOnOverlayClick,
+    setShowCloseIcon,
+    setEnableAnimation
+  }
+}
 ``` 

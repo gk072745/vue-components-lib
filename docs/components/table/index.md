@@ -1,6 +1,5 @@
 # Table Component
-
-A versatile and feature-rich table component with dynamic headers, sorting, pagination, infinite scroll, and customizable content.
+A versatile table component with dynamic headers, content, infinite scroll, sorting, pagination, and copy functionality.
 
 ## Overview
 

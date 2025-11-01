@@ -15,7 +15,7 @@ import { toRefs, ref, computed } from "vue";
 import ScrollObserver from "./OScrollObserver.vue";
 
 /**
- * OTable - A versatile table component with dynamic headers, content, and infinite scroll
+ * OTable - A versatile table component with dynamic headers, content, infinite scroll, sorting, and pagination
  */
 const emits = defineEmits([
   'cellClicked',
@@ -107,6 +107,28 @@ const props = defineProps({
   isAlternateRowColored: {
     type: Boolean,
     default: false
+  /**
+   * Enables alternate row coloring
+   */
+  isAlternateRowColored: {
+    type: Boolean,
+    default: false
+  },
+
+  /**
+   * Default width for table cells
+   */
+  defaultCellWidth: {
+    type: String,
+    default: "1fr"
+  },
+
+  /**
+   * Enables alternate column coloring
+   */
+  isAlternateColumnColored: {
+    type: Boolean,
+    default: false
   }
 });
 
@@ -171,6 +193,13 @@ const handleSort = (header) => {
       key: header.key,
       direction: sortState.value.key === header.key && sortState.value.direction === 'asc' ? 'desc' : 'asc'
     });
+    let direction = sortState.value.key === header.key && sortState.value.direction === 'asc' ? 'desc' : 'asc'
+    emits('onSort', {
+      key: header.key,
+      direction,
+    });
+    sortState.value.direction = direction;
+    sortState.value.key = header.key;
     return;
   }
 
@@ -213,6 +242,20 @@ function onTableCellKeyDown(event, rowData, cell) {
 function onTableCellBlur(event, rowData, cell) {
   emits('onTableCellBlur', rowData, cell);
 }
+
+/**
+ * Computes grid template columns based on header widths
+ */
+const gridTemplate = computed(() =>
+  props.headers.map(h => h.width || props.defaultCellWidth).join(" ")
+);
+
+/**
+ * Copies cell value to clipboard
+ */
+const copyValue = (rowData, cell) => {
+  navigator.clipboard.writeText(rowData[cell.key]);
+}
 </script>
 
 <template>
@@ -223,8 +266,88 @@ function onTableCellBlur(event, rowData, cell) {
           v-for="(rowData, rowIndex) in paginatedData" 
           :key="rowIndex"
           :class="{ 'hover-enabled': enableHover, 'alternate-row-colored': isAlternateRowColored }"
+    <div class="table-container">
+      <div class="table-body">
+        <!-- Header Row -->
+        <div class="table-body-row table-header" :style="{ gridTemplateColumns: gridTemplate }">
+          <div 
+            class="table-header-cell" 
+            v-for="(header, index) in headers"
+            :key="index"
+            :class="[
+              header.headerClasses,
+              { 
+                'sortable': header.sortable,
+                'sorted-asc': sortState.key === header.key && sortState.direction === 'asc',
+                'sorted-desc': sortState.key === header.key && sortState.direction === 'desc'
+              }
+            ]"
+            @click="header.sortable && handleSort(header)"
+          >
+            <slot :name="'header-' + header.key" :cell="header">
+              <div class="header-content">
+                {{ header.text }}
+                <span v-if="header.sortable" class="sort-icon">
+                  <svg
+                    v-if="sortState.key !== header.key"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M7 15l5 5 5-5M7 9l5-5 5 5"/>
+                  </svg>
+                  <svg
+                    v-else-if="sortState.direction === 'asc'"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M7 15l5 5 5-5"/>
+                  </svg>
+                  <svg
+                    v-else
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M7 9l5-5 5 5"/>
+                  </svg>
+                </span>
+              </div>
+            </slot>
+          </div>
+        </div>
+
+        <!-- Data Rows -->
+        <div class="table-body-row"
+          v-for="(rowData, rowIndex) in paginatedData" 
+          :key="rowIndex"
+          :class="{ 
+            'hover-enabled': enableHover, 
+            'alternate-row-colored': isAlternateRowColored, 
+            'alternate-column-colored': isAlternateColumnColored 
+          }"
+          :style="{ gridTemplateColumns: gridTemplate }"
         >
-          <td
+          <div class="table-body-cell"
             v-for="(cell, cellIndex) in headers"
             :key="cellIndex"
             :class="cell.classes"
@@ -239,11 +362,49 @@ function onTableCellBlur(event, rowData, cell) {
               :cell="cell" 
               :tableCellClicked="{ tableCellClicked }"
             >
-              {{
-                cell.domFunc
-                  ? cell.domFunc(rowData[cell.key] ? rowData[cell.key] : "-")
-                  : rowData[cell.key]
-              }}
+              <div class="cell-content" :class="{ 'copy-enabled': cell.enableCopy }">
+                <div class="cell-content-text">
+                  {{
+                    cell.domFunc
+                      ? cell.domFunc(rowData[cell.key] != undefined ? rowData[cell.key] : "-")
+                      : rowData[cell.key]
+                  }}
+                </div>
+                <svg
+                  v-if="cell.enableCopy"
+                  @click.stop="copyValue(rowData, cell)"
+                  class="copy-icon"
+                  fill="#555"
+                  viewBox="0 0 36 36"
+                  version="1.1"
+                  preserveAspectRatio="xMidYMid meet"
+                  xmlns="http://www.w3.org/2000/svg"
+                  xmlns:xlink="http://www.w3.org/1999/xlink"
+                >
+                  <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                  <g
+                    id="SVGRepo_tracerCarrier"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></g>
+                  <g id="SVGRepo_iconCarrier">
+                    <path
+                      d="M27,3.56A1.56,1.56,0,0,0,25.43,2H5.57A1.56,1.56,0,0,0,4,3.56V28.44A1.56,1.56,0,0,0,5.57,30h.52V4.07H27Z"
+                      class="clr-i-solid clr-i-solid-path-1"
+                    ></path>
+                    <rect
+                      x="8"
+                      y="6"
+                      width="23"
+                      height="28"
+                      rx="1.5"
+                      ry="1.5"
+                      class="clr-i-solid clr-i-solid-path-2"
+                    ></rect>
+                    <rect x="0" y="0" width="36" height="36" fill-opacity="0"></rect>
+                  </g>
+                </svg>
+              </div>
             </slot>
           </td>
         </tr>
@@ -320,6 +481,12 @@ function onTableCellBlur(event, rowData, cell) {
       v-if="enableInfiniteScroll"
       @scrolledToEnd="(...args) => handelLoadMoreData()"
     />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pagination -->
     <div v-if="enablePagination" class="pagination">
       <button 
         :disabled="currentPage === 1"
@@ -346,48 +513,131 @@ function onTableCellBlur(event, rowData, cell) {
 .table-wrapper {
   width: 100%;
   height: 100%;
-  overflow: auto;
+  overflow: hidden;
   padding: 0 0.25rem;
   border-radius: 0.25rem;
   background: white;
+  overflow-x: auto;
+  overflow-y: hidden;
   
-  table {
-    border-collapse: collapse;
-    width: 100%;
+  .table-container {
+    height: 100%;
+    overflow: none;
+    border-radius: 0.25rem;
+    background: white;
     
-    thead {
+    .table-body {
+      display: grid;
+      grid-template-rows: max-content 1fr;
+      overflow-y: auto;
+      overflow-x: none;
       width: 100%;
-      position: sticky;
-      top: 0;
-      z-index: 1;
-    }
-    
-    tr {
-      th {
-        padding: 0.5rem;
-        text-align: left;
-        color: black;
-        font-size: 0.75rem;
-        font-weight: 600;
-        line-height: 138%;
-        word-wrap: break-word;
-        vertical-align: middle;
-        text-transform: capitalize;
+      height: 100%;
+      position: relative;
+      
+      .table-body-row {
+        display: grid;
+        align-items: center;
+        width: 100%;
         
-        &:first-child {
-          padding-left: 1rem;
+        .table-body-cell {
+          border: 1px solid blue;
+          
+          .cell-content {
+            padding: 0;
+            margin: 0;
+            overflow: hidden;
+            
+            .cell-content-text {
+              text-overflow: ellipsis;
+              white-space: nowrap;
+            }
+            
+            &.copy-enabled {
+              cursor: pointer;
+              display: grid;
+              width: 100%;
+              grid-template-columns: minmax(0, 1fr) max-content;
+              align-items: center;
+              gap: 0.25rem;
+              
+              .cell-content-text {
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+              }
+              
+              svg {
+                display: none;
+                width: 1rem;
+                height: 1rem;
+              }
+            }
+            
+            &:hover {
+              &.copy-enabled {
+                svg {
+                  display: inline-flex;
+                }
+              }
+            }
+          }
+          
+          &.left-align {
+            .cell-content-text {
+              text-align: left;
+            }
+          }
+          
+          &.right-align {
+            .cell-content-text {
+              text-align: right;
+            }
+          }
+          
+          &.center-align {
+            .cell-content-text {
+              text-align: center;
+            }
+          }
         }
         
-        &:last-child {
-          padding-right: 1rem;
-        }
-        
-        &.center {
-          text-align: center;
-        }
-        
-        &.right {
-          text-align: right;
+        &.table-header {
+          position: sticky;
+          top: 0;
+          left: 0;
+          z-index: 1;
+          
+          .table-header-cell {
+            background: skyblue;
+            border: 1px solid red;
+            
+            &:first-child {
+              border-top-left-radius: 0.5rem;
+            }
+            
+            &:last-child {
+              border-top-right-radius: 0.5rem;
+            }
+            
+            &.left-align {
+              .header-content {
+                text-align: left;
+              }
+            }
+            
+            &.right-align {
+              .header-content {
+                text-align: right;
+              }
+            }
+            
+            &.center-align {
+              .header-content {
+                text-align: center;
+              }
+            }
+          }
         }
 
         &.sortable {
@@ -426,16 +676,32 @@ function onTableCellBlur(event, rowData, cell) {
         height: 3.5rem;
         padding: 0 0.5rem;
         
-        &:first-child {
-          padding-left: 0.75rem;
+        &.alternate-row-colored {
+          &:nth-child(odd) {
+            .table-body-cell {
+              background: #e2fff4;
+            }
+          }
         }
         
         &:last-child {
-          padding-right: 0.75rem;
+          .table-body-cell {
+            &:first-child {
+              border-bottom-left-radius: 0.5rem;
+            }
+            
+            &:last-child {
+              border-bottom-right-radius: 0.5rem;
+            }
+          }
         }
         
-        &.center {
-          text-align: center;
+        &.alternate-column-colored {
+          .table-body-cell {
+            &:nth-child(even) {
+              background: #e2fff4;
+            }
+          }
         }
         
         &.right {
@@ -458,20 +724,13 @@ function onTableCellBlur(event, rowData, cell) {
         }
       }
       
+      }
     }
     
-    tbody {
-      position: relative;
-      
-      tr {
-        border-bottom: 0.0625rem solid #D9D9D9;
-        background: white;
-        
-        &.hover-enabled:hover, &:hover {
-          background: #CBB8ED;
-          cursor: pointer;
-        }
-      }
+    .table-body-cell, .table-header-cell {
+      padding: 0.5rem;
+      align-self: stretch;
+      place-content: center;
     }
   }
   

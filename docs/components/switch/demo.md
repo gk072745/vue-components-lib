@@ -324,7 +324,7 @@ Switches with custom label content using slots.
 ```vue
 <template>
   <div class="custom-label-demo">
-    <OSwitch v-model="isEnabled" labelPosition="left">
+    <OSwitch v-model="isEnabled" labelPosition="left" label="Notifications">
       <template #left-label>
         <div class="custom-label">
           <span class="label-icon">🔔</span>
@@ -333,7 +333,7 @@ Switches with custom label content using slots.
       </template>
     </OSwitch>
 
-    <OSwitch v-model="isEnabled">
+    <OSwitch v-model="isEnabled" label="Dark Mode">
       <template #right-label>
         <div class="custom-label">
           <span class="label-icon">🌙</span>
@@ -374,7 +374,7 @@ const isEnabled = ref(false);
 ```
 
 <div class="custom-label-demo">
-  <OSwitch v-model="isEnabled" labelPosition="left">
+  <OSwitch v-model="isEnabled" labelPosition="left" label="Notifications">
     <template #left-label>
       <div class="custom-label">
         <span class="label-icon">🔔</span>
@@ -383,7 +383,7 @@ const isEnabled = ref(false);
     </template>
   </OSwitch>
 
-  <OSwitch v-model="isEnabled">
+  <OSwitch v-model="isEnabled" label="Dark Mode">
     <template #right-label>
       <div class="custom-label">
         <span class="label-icon">🌙</span>
@@ -491,5 +491,89 @@ const handleChange = (newValue) => {
   padding: 8px;
   background-color: #f5f5f5;
   border-radius: 4px;
+}
+</style>
+
+## Inset Style
+
+Switches with inset style.
+
+```vue
+<template>
+  <div class="event-demo">
+    <OSwitch
+      v-model="isEnabled"
+      label="Inset Switch"
+      inset
+    />
+  </div>
+</template>
+
+<script setup>
+import { ref } from "vue";
+
+const isEnabled = ref(false);
+</script>
+```
+
+<div class="inset-demo">
+  <OSwitch v-model="isEnabled" label="Inset Switch" inset />
+</div>
+
+# Dot Labels
+
+Switches with dot labels.
+
+```vue
+<template>
+  <div class="dot-label-demo">
+    <OSwitch
+      v-model="isEnabled"
+      label="Dot Labels"
+      :dotLabels="{ true: 'On', false: 'Off' }"
+    />
+    <OSwitch
+      v-model="isEnabled"
+      label="Dot Labels"
+      :dotLabels="{ true: 'On', false: 'Off' }"
+      inset
+    />
+  </div>
+</template>
+
+<script setup>
+import { ref } from "vue";
+
+const isEnabled = ref(false);
+</script>
+
+<style>
+.dot-label-demo {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+</style>
+```
+
+<div class="dot-label-demo">
+    <OSwitch
+     v-model="isEnabled" 
+     label="Dot Labels" 
+     :dotLabels="{ true: 'On', false: 'Off' }"
+    />
+    <OSwitch
+      v-model="isEnabled"
+      label="Dot Labels"
+      :dotLabels="{ true: 'On', false: 'Off' }"
+      inset
+    />
+</div>
+
+<style>
+.dot-label-demo {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
 }
 </style>

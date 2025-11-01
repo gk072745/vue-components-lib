@@ -27,7 +27,12 @@ import OTimePicker from "../../../src/components/OTimePicker.vue";
 import OToast from '../../../src/components/OToast.vue'
 import OPopOver from '../../../src/components/OPopOver.vue'
 import OBreadCrumb from '../../../src/components/OBreadCrumb.vue' 
+import OSnackbar from '../../../src/components/OSnackbar.vue'
+import OPagination from '../../../src/components/OPagination.vue'
+import ODropdown from '../../../src/components/ODropdown.vue'
+import OSpotOverlay from '../../../src/components/OSpotOverlay.vue'
 import { useToast } from '../../../src/composables/useToast'
+import OTooltip from '../../../src/components/OTooltip.vue'
 
 export default {
   extends: DefaultTheme,
@@ -63,5 +68,10 @@ export default {
     app.component('OPopOver', OPopOver);
     app.component('OBreadCrumb', OBreadCrumb);
     app.component('OToast', OToast)
+    app.component('OSnackbar', OSnackbar)
+    app.component('OPagination', OPagination)
+    app.component('ODropdown', ODropdown)
+    app.component('OTooltip', OTooltip
+    app.component('OSpotOverlay', OSpotOverlay
   }
 }
