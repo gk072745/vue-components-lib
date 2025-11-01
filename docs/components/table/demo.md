@@ -19,10 +19,10 @@ A simple table with static data.
 import { ref } from 'vue'
 
 const headers = [
-  { text: "Name", key: "name", classes: "center", sortable: true },
-  { text: "Email", key: "email", sortable: true },
-  { text: "Role", key: "role", sortable: true },
-  { text: "Status", key: "status", headerClasses: "right", sortable: true }
+  { text: "Name", key: "name", classes: ["center"] },
+  { text: "Email", key: "email" },
+  { text: "Role", key: "role" },
+  { text: "Status", key: "status", headerClasses: ["right"] }
 ]
 
 const data = [
@@ -41,10 +41,10 @@ const handleCellClick = (rowData, cell) => {
 
 <OTable
   :headers="[
-    { text: 'Name', key: 'name', classes: 'center', sortable: true },
-    { text: 'Email', key: 'email', sortable: true },
-    { text: 'Role', key: 'role', sortable: true },
-    { text: 'Status', key: 'status', headerClasses: 'right', sortable: true }
+    { text: 'Name', key: 'name', classes: ['center'] },
+    { text: 'Email', key: 'email' },
+    { text: 'Role', key: 'role' },
+    { text: 'Status', key: 'status', headerClasses: ['right'] }
   ]"
   :tableData="[
     { name: 'John Doe', email: 'john@example.com', role: 'Developer', status: 'Active' },
@@ -53,60 +53,7 @@ const handleCellClick = (rowData, cell) => {
     { name: 'Alice Brown', email: 'alice@example.com', role: 'Developer', status: 'Inactive' },
     { name: 'Charlie Wilson', email: 'charlie@example.com', role: 'Designer', status: 'Active' }
   ]"
-/>
-
-## Table with Sorting
-
-This example demonstrates the sorting functionality.
-
-```vue
-<template>
-  <OTable
-    :headers="headers"
-    :tableData="data"
-    :async="false"
-    @onSort="handleSort"
-  />
-</template>
-
-<script setup>
-import { ref } from 'vue'
-
-const headers = [
-  { text: "Name", key: "name", classes: "center", sortable: true },
-  { text: "Email", key: "email", sortable: true },
-  { text: "Role", key: "role", sortable: true },
-  { text: "Status", key: "status", headerClasses: "right", sortable: true }
-]
-
-const data = [
-  { name: "John Doe", email: "john@example.com", role: "Developer", status: "Active" },
-  { name: "Jane Smith", email: "jane@example.com", role: "Designer", status: "Active" },
-  { name: "Bob Johnson", email: "bob@example.com", role: "Manager", status: "Away" },
-  { name: "Alice Brown", email: "alice@example.com", role: "Developer", status: "Inactive" },
-  { name: "Charlie Wilson", email: "charlie@example.com", role: "Designer", status: "Active" }
-]
-
-const handleSort = ({ key, direction }) => {
-  console.log('Sorting by:', key, direction)
-}
-</script>
-```
-
-<OTable
-  :headers="[
-    { text: 'Name', key: 'name', classes: 'center', sortable: true },
-    { text: 'Email', key: 'email', sortable: true },
-    { text: 'Role', key: 'role', sortable: true },
-    { text: 'Status', key: 'status', headerClasses: 'right', sortable: true }
-  ]"
-  :tableData="[
-    { name: 'John Doe', email: 'john@example.com', role: 'Developer', status: 'Active' },
-    { name: 'Jane Smith', email: 'jane@example.com', role: 'Designer', status: 'Active' },
-    { name: 'Bob Johnson', email: 'bob@example.com', role: 'Manager', status: 'Away' },
-    { name: 'Alice Brown', email: 'alice@example.com', role: 'Developer', status: 'Inactive' },
-    { name: 'Charlie Wilson', email: 'charlie@example.com', role: 'Designer', status: 'Active' }
-  ]"
+  :defaultCellWidth="'10rem'"
 />
 
 ## Table with Pagination
@@ -289,6 +236,7 @@ const deleteItem = (item) => {
     { name: 'Bob Johnson', email: 'bob@example.com', role: 'Manager', status: 'Away' },
     { name: 'Alice Brown', email: 'alice@example.com', role: 'Developer', status: 'Inactive' }
   ]"
+  :defaultCellWidth="'10rem'"
 >
   <template #cell-status="{ rowData }">
     <span 
@@ -381,44 +329,300 @@ const headers = [
   { text: "Role", key: "role", sortable: true },
   { text: "Status", key: "status", headerClasses: "right", sortable: true }
 ]
+</script>
 
-const data = ref([])
-const currentPage = ref(1)
-const totalItems = ref(0)
-
-const fetchData = async (page, sortKey, sortDirection) => {
-  // In a real application, you would make an API call here
-  // Example:
-  // const response = await fetch(`/api/users?page=${page}&sort=${sortKey}&direction=${sortDirection}`)
-  // data.value = response.data
-  // totalItems.value = response.total
+<style>
+.custom-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
 }
 
-const handleSort = async ({ key, direction }) => {
-  await fetchData(currentPage.value, key, direction)
+.sort-icon {
+  font-size: 14px;
+}
+</style>
+```
+
+<OTable
+  :headers="[
+    { text: 'Name', key: 'name' },
+    { text: 'Email', key: 'email' },
+    { text: 'Role', key: 'role' }
+  ]"
+  :tableData="[
+    { name: 'John Doe', email: 'john@example.com', role: 'Developer' },
+    { name: 'Jane Smith', email: 'jane@example.com', role: 'Designer' },
+    { name: 'Bob Johnson', email: 'bob@example.com', role: 'Manager' }
+  ]"
+  :defaultCellWidth="'10rem'"
+>
+  <template #header-0="{ cell }">
+    <div class="custom-header">
+      <span>{{ cell.text }}</span>
+      <span class="sort-icon">↑</span>
+    </div>
+  </template>
+</OTable>
+
+<style>
+.custom-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
 }
 
-const handlePageChange = async (page) => {
-  currentPage.value = page
-  await fetchData(page)
+.sort-icon {
+  font-size: 14px;
+}
+</style>
+
+## Table with Data Transformation
+
+This example demonstrates how to use the `domFunc` property to transform cell data before display.
+
+```vue
+<template>
+  <OTable
+    :headers="headers"
+    :tableData="data"
+  />
+</template>
+
+<script setup>
+import { ref } from 'vue'
+
+const formatDate = (dateString) => {
+  if (!dateString) return '-'
+  const date = new Date(dateString)
+  return date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric'
+  })
 }
 
-// Initial data fetch
-fetchData(1)
+const formatCurrency = (value) => {
+  if (!value && value !== 0) return '-'
+  return `$${parseFloat(value).toFixed(2)}`
+}
+
+const headers = [
+  { text: "Name", key: "name" },
+  { text: "Joined Date", key: "joinedDate", domFunc: formatDate },
+  { text: "Salary", key: "salary", domFunc: formatCurrency, classes: ["right"] }
+]
+
+const data = [
+  { name: "John Doe", joinedDate: "2022-01-15", salary: 75000 },
+  { name: "Jane Smith", joinedDate: "2021-06-22", salary: 82000 },
+  { name: "Bob Johnson", joinedDate: "2023-03-10", salary: 65000 },
+  { name: "Alice Brown", joinedDate: "2022-11-05", salary: 78000 }
+]
 </script>
 ```
 
 <OTable
   :headers="[
-    { text: 'Name', key: 'name', classes: 'center', sortable: true },
-    { text: 'Email', key: 'email', sortable: true },
-    { text: 'Role', key: 'role', sortable: true },
-    { text: 'Status', key: 'status', headerClasses: 'right', sortable: true }
+    { text: 'Name', key: 'name' },
+    { 
+      text: 'Joined Date', 
+      key: 'joinedDate', 
+      domFunc: (dateString) => {
+        if (!dateString) return '-'
+        const date = new Date(dateString)
+        return date.toLocaleDateString('en-US', {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric'
+        })
+      } 
+    },
+    { 
+      text: 'Salary', 
+      key: 'salary', 
+      domFunc: (value) => {
+        if (!value && value !== 0) return '-'
+        return `$${parseFloat(value).toFixed(2)}`
+      },
+      classes: ['right']
+    }
   ]"
-  :tableData="[]"
-  :enablePagination="true"
-  :itemsPerPage="10"
-  :currentPage="1"
-  :totalItems="0"
-  :async="true"
+  :tableData="[
+    { name: 'John Doe', joinedDate: '2022-01-15', salary: 75000 },
+    { name: 'Jane Smith', joinedDate: '2021-06-22', salary: 82000 },
+    { name: 'Bob Johnson', joinedDate: '2023-03-10', salary: 65000 },
+    { name: 'Alice Brown', joinedDate: '2022-11-05', salary: 78000 }
+  ]"
+  :defaultCellWidth="'10rem'"
+/>
+
+## Table with Alternate colored rows & columns
+
+This example demonstrates how to use the `domFunc` property to transform cell data before display.
+
+```vue
+<template>
+  <OTable
+    :headers="headers"
+    :tableData="data"
+    :isAlternateColumnColored="true"
+    :isAlternateRowColored="true"
+  />
+</template>
+
+<script setup>
+import { ref } from 'vue'
+
+const formatDate = (dateString) => {
+  if (!dateString) return '-'
+  const date = new Date(dateString)
+  return date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric'
+  })
+}
+
+const formatCurrency = (value) => {
+  if (!value && value !== 0) return '-'
+  return `$${parseFloat(value).toFixed(2)}`
+}
+
+const headers = [
+  { text: "Name", key: "name" },
+  { text: "Joined Date", key: "joinedDate", domFunc: formatDate },
+  { text: "Salary", key: "salary", domFunc: formatCurrency, classes: ["right"] }
+]
+
+const data = [
+  { name: "John Doe", joinedDate: "2022-01-15", salary: 75000 },
+  { name: "Jane Smith", joinedDate: "2021-06-22", salary: 82000 },
+  { name: "Bob Johnson", joinedDate: "2023-03-10", salary: 65000 },
+  { name: "Alice Brown", joinedDate: "2022-11-05", salary: 78000 }
+]
+</script>
+```
+
+<OTable
+  :headers="[
+    { text: 'Name', key: 'name' },
+    { 
+      text: 'Joined Date', 
+      key: 'joinedDate', 
+      domFunc: (dateString) => {
+        if (!dateString) return '-'
+        const date = new Date(dateString)
+        return date.toLocaleDateString('en-US', {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric'
+        })
+      } 
+    },
+    { 
+      text: 'Salary', 
+      key: 'salary', 
+      domFunc: (value) => {
+        if (!value && value !== 0) return '-'
+        return `$${parseFloat(value).toFixed(2)}`
+      },
+      classes: ['right']
+    }
+  ]"
+  :tableData="[
+    { name: 'John Doe', joinedDate: '2022-01-15', salary: 75000 },
+    { name: 'Jane Smith', joinedDate: '2021-06-22', salary: 82000 },
+    { name: 'Bob Johnson', joinedDate: '2023-03-10', salary: 65000 },
+    { name: 'Alice Brown', joinedDate: '2022-11-05', salary: 78000 }
+  ]"
+  :defaultCellWidth="'10rem'"
+  :isAlternateColumnColored="true"
+  :isAlternateRowColored="true"
+/>
+
+## Table with Header & Body cell Alignment, with copy Body cell value
+
+This example demonstrates how to use the `domFunc` property to transform cell data before display.
+
+```vue
+<template>
+  <OTable
+    :headers="headers"
+    :tableData="data"
+    :isAlternateColumnColored="true"
+    :isAlternateRowColored="true"
+  />
+</template>
+
+<script setup>
+import { ref } from 'vue'
+
+const formatDate = (dateString) => {
+  if (!dateString) return '-'
+  const date = new Date(dateString)
+  return date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric'
+  })
+}
+
+const formatCurrency = (value) => {
+  if (!value && value !== 0) return '-'
+  return `$${parseFloat(value).toFixed(2)}`
+}
+
+const headers = [
+  { text: "Name", key: "name", enableCopy: true, headerClasses: ['right-align'] },
+  { text: "Joined Date", key: "joinedDate", domFunc: formatDate },
+  { text: "Salary", key: "salary", domFunc: formatCurrency, classes: "right", classes:['right-align'] }
+]
+
+const data = [
+  { name: "John Doe", joinedDate: "2022-01-15", salary: 75000 },
+  { name: "Jane Smith", joinedDate: "2021-06-22", salary: 82000 },
+  { name: "Bob Johnson", joinedDate: "2023-03-10", salary: 65000 },
+  { name: "Alice Brown", joinedDate: "2022-11-05", salary: 78000 }
+]
+</script>
+```
+
+<OTable
+  :headers="[
+    { text: 'Name', key: 'name', enableCopy: true, headerClasses: ['right-align'] },
+    { 
+      text: 'Joined Date', 
+      key: 'joinedDate', 
+      domFunc: (dateString) => {
+        if (!dateString) return '-'
+        const date = new Date(dateString)
+        return date.toLocaleDateString('en-US', {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric'
+        })
+      } 
+    },
+    { 
+      text: 'Salary', 
+      key: 'salary', 
+      domFunc: (value) => {
+        if (!value && value !== 0) return '-'
+        return `$${parseFloat(value).toFixed(2)}`
+      },
+      classes: ['right-align'],
+    }
+  ]"
+  :tableData="[
+    { name: 'John Doe', joinedDate: '2022-01-15', salary: 75000 },
+    { name: 'Jane Smith', joinedDate: '2021-06-22', salary: 82000 },
+    { name: 'Bob Johnson', joinedDate: '2023-03-10', salary: 65000 },
+    { name: 'Alice Brown', joinedDate: '2022-11-05', salary: 78000 }
+  ]"
+  :defaultCellWidth="'10rem'"
+  :isAlternateColumnColored="true"
+  :isAlternateRowColored="true"
 />

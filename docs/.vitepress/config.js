@@ -15,7 +15,8 @@ export default {
   themeConfig: {
     nav: [
       { text: 'Setup', link: '/setup/' },
-      { text: 'Components', link: '/components/' }
+      { text: 'Components', link: '/components/' },
+      {text: 'Guides', link: '/guides/'}
     ],
     sidebar: {
       '/setup/': [
@@ -24,6 +25,14 @@ export default {
           items: [
             { text: 'Getting Started', link: '/setup/' },
             { text: 'REM Conversion', link: '/setup/rem-conversion' }
+          ]
+        }
+      ],
+      '/guides/': [
+        {
+          text: 'Guides',
+          items: [
+            { text: 'Uploading assets to CDN and deployment Flow', link: '/guides/uploading-assets-to-cdn-and-deployment-flow' }
           ]
         }
       ],
@@ -37,7 +46,8 @@ export default {
               items: [
                 { text: 'Overview', link: '/components/menu/' },
                 { text: 'API Reference', link: '/components/menu/api' },
-                { text: 'Code', link: '/components/menu/code' }
+                { text: 'Code', link: '/components/menu/code' },
+                { text: 'Demo', link: '/components/menu/demo' }
               ]
             },
             {
@@ -87,6 +97,16 @@ export default {
                 { text: 'API Reference', link: '/components/toast/api' },
                 { text: 'Code', link: '/components/toast/code' },
                 { text: 'Demo', link: '/components/toast/demo' }
+              ]
+            },
+            {
+              text: 'Tooltip',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/tooltip/' },
+                { text: 'API Reference', link: '/components/tooltip/api' },
+                { text: 'Code', link: '/components/tooltip/code' },
+                { text: 'Demo', link: '/components/tooltip/demo' }
               ]
             },
           ]
@@ -150,7 +170,8 @@ export default {
               items: [
                 { text: 'Overview', link: '/components/datepicker/' },
                 { text: 'API Reference', link: '/components/datepicker/api' },
-                { text: 'Code', link: '/components/datepicker/code' }
+                { text: 'Code', link: '/components/datepicker/code' },
+                { text: 'Demo', link: '/components/datepicker/demo' }
               ]
             },
             {
@@ -203,6 +224,16 @@ export default {
                 { text: 'Demo', link: '/components/colorpicker/demo' }
               ]
             },
+            {
+              text: 'Dropdown',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/dropdown/' },
+                { text: 'API Reference', link: '/components/dropdown/api' },
+                { text: 'Code', link: '/components/dropdown/code' },
+                { text: 'Demo', link: '/components/dropdown/demo' }
+              ]
+            }
           ]
         },
         {
@@ -320,7 +351,23 @@ export default {
             },
           ]
         },
-      ]
+        {
+          text: 'Onboarding/Tour Components',
+          items: [
+            {
+              text: 'Spotlight Overlay',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/spotlightOverlay/' },
+                { text: 'API Reference', link: '/components/spotlightOverlay/api' },
+                { text: 'Code', link: '/components/spotlightOverlay/code' },
+                { text: 'Demo', link: '/components/spotlightOverlay/demo' }
+              ]
+            },
+          ]
+        },
+      ],
+
     }
   }
 }

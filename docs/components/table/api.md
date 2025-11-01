@@ -12,7 +12,10 @@
 | `itemsPerPage` | Number | `10` | Number of items per page when pagination is enabled |
 | `currentPage` | Number | `1` | Current page number when pagination is enabled |
 | `totalItems` | Number | `0` | Total number of items for pagination |
-| `async` | Boolean | `false` | If true, all user actions (sort, pagination) will be emitted instead of handled internally |
+| `async` | Boolean | `false` | If true, all user actions (sort, pagination) will be emitted |
+| `isAlternateRowColored` | Boolean | `false` | Enables alternate row coloring |
+| `isAlternateColumnColored` | Boolean | `false` | Enables alternate column coloring |
+| `defaultCellWidth` | String | `"1fr"` | Default width for table cells |
 
 ### Header Object Properties
 
@@ -24,6 +27,9 @@ Each header object in the `headers` array can have the following properties:
 | `key` | String | The key to match with data objects |
 | `classes` | String | CSS classes to apply to cells in this column |
 | `headerClasses` | String | CSS classes to apply to the header cell |
+| `sortable` | Boolean | Whether the column can be sorted |
+| `width` | String | Custom width for the column (e.g., "200px", "2fr") |
+| `enableCopy` | Boolean | Enables copy to clipboard functionality for cells in this column |
 | `domFunc` | Function | Optional function to transform cell data before display |
 | `sortable` | Boolean | Whether the column can be sorted |
 
@@ -35,8 +41,8 @@ Each header object in the `headers` array can have the following properties:
 | `scrolledToEndInTable` | - | Emitted when the user scrolls to the bottom of the table |
 | `onTableCellKeyDown` | `(event, rowData, cell)` | Emitted when a key is pressed while a cell has focus |
 | `onTableCellBlur` | `(rowData, cell)` | Emitted when a cell loses focus |
-| `onSort` | `{ key, direction }` | Emitted when a sortable column header is clicked (only when async is true) |
-| `onPageChange` | `page` | Emitted when the page is changed (only when async is true) |
+| `onSort` | `{ key, direction }` | Emitted when a sortable header is clicked (only when `async: true`) |
+| `onPageChange` | `page` | Emitted when pagination page changes (only when `async: true`) |
 
 ## Slots
 
@@ -53,7 +59,7 @@ Each header object in the `headers` array can have the following properties:
     :headers="headers"
     :tableData="data"
     :enablePagination="true"
-    :itemsPerPage="10"
+    :itemsPerPage="5"
     :currentPage="currentPage"
     :totalItems="totalItems"
     :async="true"
@@ -78,9 +84,9 @@ Each header object in the `headers` array can have the following properties:
 import { ref } from 'vue'
 
 const headers = [
-  { text: "Name", key: "name", classes: "center", sortable: true },
-  { text: "Email", key: "email", sortable: true },
-  { text: "Actions", key: "action", headerClasses: "right" }
+  { text: "Name", key: "name", classes: "center", sortable: true, width: "200px" },
+  { text: "Email", key: "email", enableCopy: true },
+  { text: "Actions", key: "action", headerClasses: "right", width: "150px" }
 ]
 
 const data = ref([
@@ -101,7 +107,7 @@ const loadMoreData = () => {
 
 const handleSort = ({ key, direction }) => {
   // Handle sorting on the server
-  console.log('Sorting by:', key, direction)
+  console.log('Sort by:', key, 'Direction:', direction)
 }
 
 const handlePageChange = (page) => {
