@@ -95,18 +95,6 @@ const props = defineProps({
   isAlternateRowColored: {
     type: Boolean,
     default: false
-  },
-
-  /**
-   * Default width for table cells
-   */
-  defaultCellWidth: {
-    type: String,
-    default: "1fr"
-  },
-  isAlternateColumnColored: {
-    type: Boolean,
-    default: false
   }
 }); 
 
@@ -633,9 +621,24 @@ const copyValue = (rowData, cell) => {
               background: #e2fff4;
             }
           }
-        }
-
+        }https://github.com/altersquare/altersquare-vue-ui-component-lib/pull/34/conflict?name=src%252Fcomponents%252FOTable.vue&ancestor_oid=ab8b854994a83310d244f3307df74a3cc1812179&base_oid=77348aa9f7f0f2c270c759612f9a17d39e8cc74f&head_oid=13ab24ecd3dbf5d0acff364b35868a565f6ee966
       }
+      
+      &:has(th) {
+        background-color: #B697ED;
+      }
+
+      &.alternate-row-colored {
+        
+        &:has(td):nth-child(2n-1) {
+          background: white;
+        }
+        
+        &:has(td):nth-child(2n) {
+          background: #D9D9D9;
+        }
+      }
+      
     }
     .table-body-cell, .table-header-cell {
       padding: 0.5rem;

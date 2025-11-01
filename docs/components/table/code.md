@@ -4,7 +4,7 @@
 This component requires:
 
 - Vue 3 with Composition API
-- ScrollObserver component for infinite scroll functionality
+- `OScrollObserver` component for infinite scroll functionality
 :::
 
 ## Full Component Code
@@ -31,12 +31,12 @@ const props = defineProps({
    * Array of header objects that define the table columns
    * @example [{ text: "Name", key: "name", classes: "center", headerClasses: "right", sortable: true }]
    */
-  headers: {
+   headers: {
     type: Array,
     required: true,
-    default: () => []
+    default: () => [],
   },
-  
+
   /**
    * Array of data objects to be displayed in the table
    * Each object should have keys matching the header keys
@@ -44,9 +44,9 @@ const props = defineProps({
   tableData: {
     type: Array,
     required: true,
-    default: () => []
+    default: () => [],
   },
-  
+
   /**
    * Enables or disables the hover effect on table rows
    */
@@ -104,6 +104,9 @@ const props = defineProps({
     default: false
   },
 
+  isAlternateRowColored: {
+    type: Boolean,
+    default: false
   /**
    * Enables alternate row coloring
    */
@@ -186,6 +189,10 @@ const handleSort = (header) => {
   if (!header.sortable) return;
 
   if (props.async) {
+    emits('onSort', {
+      key: header.key,
+      direction: sortState.value.key === header.key && sortState.value.direction === 'asc' ? 'desc' : 'asc'
+    });
     let direction = sortState.value.key === header.key && sortState.value.direction === 'asc' ? 'desc' : 'asc'
     emits('onSort', {
       key: header.key,
@@ -253,6 +260,12 @@ const copyValue = (rowData, cell) => {
 
 <template>
   <div class="table-wrapper">
+    <table>
+      <tbody>
+        <tr 
+          v-for="(rowData, rowIndex) in paginatedData" 
+          :key="rowIndex"
+          :class="{ 'hover-enabled': enableHover, 'alternate-row-colored': isAlternateRowColored }"
     <div class="table-container">
       <div class="table-body">
         <!-- Header Row -->
@@ -393,6 +406,81 @@ const copyValue = (rowData, cell) => {
                 </svg>
               </div>
             </slot>
+          </td>
+        </tr>
+      </tbody>
+      <thead>
+        <tr>
+          <th
+            v-for="(header, index) in headers"
+            :key="index"
+            :class="[
+              header.headerClasses,
+              { 
+                'sortable': header.sortable,
+                'sorted-asc': sortState.key === header.key && sortState.direction === 'asc',
+                'sorted-desc': sortState.key === header.key && sortState.direction === 'desc'
+              }
+            ]"
+            @click="header.sortable && handleSort(header)"
+          >
+            <slot :name="'header-' + header.key" :cell="header">
+              <div class="header-content">
+                {{ header.text }}
+                <span v-if="header.sortable" class="sort-icon">
+                  <svg
+                    v-if="sortState.key !== header.key"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M7 15l5 5 5-5M7 9l5-5 5 5"/>
+                  </svg>
+                  <svg
+                    v-else-if="sortState.direction === 'asc'"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M7 15l5 5 5-5"/>
+                  </svg>
+                  <svg
+                    v-else
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M7 9l5-5 5 5"/>
+                  </svg>
+                </span>
+              </div>
+            </slot>
+          </th>
+        </tr>
+      </thead>
+    </table>
+    <ScrollObserver 
+      v-if="enableInfiniteScroll"
+      @scrolledToEnd="(...args) => handelLoadMoreData()"
+    />
           </div>
         </div>
       </div>
@@ -551,6 +639,42 @@ const copyValue = (rowData, cell) => {
             }
           }
         }
+
+        &.sortable {
+          cursor: pointer;
+          user-select: none;
+
+          &:hover {
+            background-color: rgba(182, 151, 237, 0.1);
+          }
+
+          .header-content {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+          }
+
+          .sort-icon {
+            display: flex;
+            align-items: center;
+          }
+        }
+
+        &.sorted-asc,
+        &.sorted-desc {
+          background-color: rgba(182, 151, 237, 0.2);
+        }
+      }
+      
+      td {
+        text-align: left;
+        overflow: hidden;
+        color: #B697ED;
+        font-size: 0.875rem;
+        font-weight: 600;
+        line-height: 138%;
+        height: 3.5rem;
+        padding: 0 0.5rem;
         
         &.alternate-row-colored {
           &:nth-child(odd) {
@@ -579,6 +703,27 @@ const copyValue = (rowData, cell) => {
             }
           }
         }
+        
+        &.right {
+          text-align: right;
+        }
+      }
+      
+      &:has(th) {
+        background-color: #B697ED;
+      }
+
+      &.alternate-row-colored {
+        
+        &:has(td):nth-child(2n-1) {
+          background: white;
+        }
+        
+        &:has(td):nth-child(2n) {
+          background: #D9D9D9;
+        }
+      }
+      
       }
     }
     
