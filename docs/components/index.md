@@ -12,6 +12,7 @@ Our Vue component library is organized into several categories of reusable Vue c
 - [Chip Component →](/components/chip/)
 - [Toast Component →](/components/toast/)
 - [PopOver Component →](/components/popOver/)
+- [Tooltip Component →](/components/tooltip/)
 
 ### Form Components
 
