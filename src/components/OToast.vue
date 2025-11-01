@@ -3,6 +3,7 @@
   v-if="notifications.length > 0"
   :class="[
     'toast-container',
+    `position-${notificationPosition}`
   ]"
   :style="containerStyle"
 >
