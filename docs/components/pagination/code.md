@@ -24,134 +24,6 @@ The pagination component includes:
 ## Full Component Code
 
 ```vue
-<template>
-  <nav class="o-pagination" :class="paginationClasses">
-    <!-- First page button -->
-    <template v-if="showFirstLast && totalPages > 0">
-      <slot
-        name="first"
-        :icon="defaultFirstIcon"
-        :onClick="handleFirstClick"
-        :disabled="isFirstDisabled"
-        :aria-label="'Go to first page'"
-        :aria-disabled="isFirstDisabled"
-      >
-        <button
-          class="o-btn o-btn--icon"
-          :class="firstButtonClasses"
-          :disabled="isFirstDisabled"
-          :aria-label="'Go to first page'"
-          :aria-disabled="isFirstDisabled"
-          @click="handleFirstClick"
-          type="button"
-        >
-          <component :is="defaultFirstIcon" />
-        </button>
-      </slot>
-    </template>
-
-    <!-- Previous page button -->
-    <template v-if="showPrevNext">
-      <slot
-        name="prev"
-        :icon="defaultPrevIcon"
-        :onClick="handlePrevClick"
-        :disabled="isPrevDisabled"
-        :aria-label="'Go to previous page'"
-        :aria-disabled="isPrevDisabled"
-      >
-        <button
-          class="o-btn o-btn--icon"
-          :class="prevButtonClasses"
-          :disabled="isPrevDisabled"
-          :aria-label="'Go to previous page'"
-          :aria-disabled="isPrevDisabled"
-          @click="handlePrevClick"
-          type="button"
-        >
-          <component :is="defaultPrevIcon" />
-        </button>
-      </slot>
-    </template>
-
-    <!-- Page numbers -->
-    <template v-for="(pageItem, pageIndex) in visiblePageNumbers" :key="`pagination-item-${pageIndex}`">
-      <!-- Ellipsis -->
-      <span v-if="pageItem === '...'" class="o-pagination__more">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-          <path
-            d="M12,16A2,2 0 0,1 14,18A2,2 0 0,1 12,20A2,2 0 0,1 10,18A2,2 0 0,1 12,16M12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12A2,2 0 0,1 12,10M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4Z"
-          />
-        </svg>
-      </span>
-
-      <!-- Page number button -->
-      <template v-else>
-        <slot name="item" :isActive="pageItem === modelValue" :page="pageItem" :props="getItemProps(pageItem)">
-          <button
-            class="o-btn o-btn--page"
-            :class="getPageButtonClasses(pageItem)"
-            :aria-label="`Go to page ${pageItem}`"
-            :aria-current="pageItem === modelValue ? 'page' : undefined"
-            @click="handlePageClick(pageItem)"
-            type="button"
-          >
-            {{ pageItem }}
-          </button>
-        </slot>
-      </template>
-    </template>
-
-    <!-- Next page button -->
-    <template v-if="showPrevNext">
-      <slot
-        name="next"
-        :icon="defaultNextIcon"
-        :onClick="handleNextClick"
-        :disabled="isNextDisabled"
-        :aria-label="'Go to next page'"
-        :aria-disabled="isNextDisabled"
-      >
-        <button
-          class="o-btn o-btn--icon"
-          :class="nextButtonClasses"
-          :disabled="isNextDisabled"
-          :aria-label="'Go to next page'"
-          :aria-disabled="isNextDisabled"
-          @click="handleNextClick"
-          type="button"
-        >
-          <component :is="defaultNextIcon" />
-        </button>
-      </slot>
-    </template>
-
-    <!-- Last page button -->
-    <template v-if="showFirstLast && totalPages > 0">
-      <slot
-        name="last"
-        :icon="defaultLastIcon"
-        :onClick="handleLastClick"
-        :disabled="isLastDisabled"
-        :aria-label="'Go to last page'"
-        :aria-disabled="isLastDisabled"
-      >
-        <button
-          class="o-btn o-btn--icon"
-          :class="lastButtonClasses"
-          :disabled="isLastDisabled"
-          :aria-label="'Go to last page'"
-          :aria-disabled="isLastDisabled"
-          @click="handleLastClick"
-          type="button"
-        >
-          <component :is="defaultLastIcon" />
-        </button>
-      </slot>
-    </template>
-  </nav>
-</template>
-
 <script setup>
 import { computed, defineEmits, defineProps, h } from 'vue';
 
@@ -360,7 +232,135 @@ const handlePageClick = (page) => {
 };
 </script>
 
-<style  lang="scss" scoped>
+<template>
+  <nav class="o-pagination" :class="paginationClasses">
+    <!-- First page button -->
+    <template v-if="showFirstLast && totalPages > 0">
+      <slot
+        name="first"
+        :icon="defaultFirstIcon"
+        :onClick="handleFirstClick"
+        :disabled="isFirstDisabled"
+        :aria-label="'Go to first page'"
+        :aria-disabled="isFirstDisabled"
+      >
+        <button
+          class="o-btn o-btn--icon"
+          :class="firstButtonClasses"
+          :disabled="isFirstDisabled"
+          :aria-label="'Go to first page'"
+          :aria-disabled="isFirstDisabled"
+          @click="handleFirstClick"
+          type="button"
+        >
+          <component :is="defaultFirstIcon" />
+        </button>
+      </slot>
+    </template>
+
+    <!-- Previous page button -->
+    <template v-if="showPrevNext">
+      <slot
+        name="prev"
+        :icon="defaultPrevIcon"
+        :onClick="handlePrevClick"
+        :disabled="isPrevDisabled"
+        :aria-label="'Go to previous page'"
+        :aria-disabled="isPrevDisabled"
+      >
+        <button
+          class="o-btn o-btn--icon"
+          :class="prevButtonClasses"
+          :disabled="isPrevDisabled"
+          :aria-label="'Go to previous page'"
+          :aria-disabled="isPrevDisabled"
+          @click="handlePrevClick"
+          type="button"
+        >
+          <component :is="defaultPrevIcon" />
+        </button>
+      </slot>
+    </template>
+
+    <!-- Page numbers -->
+    <template v-for="(pageItem, pageIndex) in visiblePageNumbers" :key="`pagination-item-${pageIndex}`">
+      <!-- Ellipsis -->
+      <span v-if="pageItem === '...'" class="o-pagination__more">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+          <path
+            d="M12,16A2,2 0 0,1 14,18A2,2 0 0,1 12,20A2,2 0 0,1 10,18A2,2 0 0,1 12,16M12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12A2,2 0 0,1 12,10M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4Z"
+          />
+        </svg>
+      </span>
+
+      <!-- Page number button -->
+      <template v-else>
+        <slot name="item" :isActive="pageItem === modelValue" :page="pageItem" :props="getItemProps(pageItem)">
+          <button
+            class="o-btn o-btn--page"
+            :class="getPageButtonClasses(pageItem)"
+            :aria-label="`Go to page ${pageItem}`"
+            :aria-current="pageItem === modelValue ? 'page' : undefined"
+            @click="handlePageClick(pageItem)"
+            type="button"
+          >
+            {{ pageItem }}
+          </button>
+        </slot>
+      </template>
+    </template>
+
+    <!-- Next page button -->
+    <template v-if="showPrevNext">
+      <slot
+        name="next"
+        :icon="defaultNextIcon"
+        :onClick="handleNextClick"
+        :disabled="isNextDisabled"
+        :aria-label="'Go to next page'"
+        :aria-disabled="isNextDisabled"
+      >
+        <button
+          class="o-btn o-btn--icon"
+          :class="nextButtonClasses"
+          :disabled="isNextDisabled"
+          :aria-label="'Go to next page'"
+          :aria-disabled="isNextDisabled"
+          @click="handleNextClick"
+          type="button"
+        >
+          <component :is="defaultNextIcon" />
+        </button>
+      </slot>
+    </template>
+
+    <!-- Last page button -->
+    <template v-if="showFirstLast && totalPages > 0">
+      <slot
+        name="last"
+        :icon="defaultLastIcon"
+        :onClick="handleLastClick"
+        :disabled="isLastDisabled"
+        :aria-label="'Go to last page'"
+        :aria-disabled="isLastDisabled"
+      >
+        <button
+          class="o-btn o-btn--icon"
+          :class="lastButtonClasses"
+          :disabled="isLastDisabled"
+          :aria-label="'Go to last page'"
+          :aria-disabled="isLastDisabled"
+          @click="handleLastClick"
+          type="button"
+        >
+          <component :is="defaultLastIcon" />
+        </button>
+      </slot>
+    </template>
+  </nav>
+</template>
+
+<style lang="scss" scoped>
 .o-pagination {
   display: flex;
   align-items: center;
