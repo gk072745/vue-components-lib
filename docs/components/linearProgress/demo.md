@@ -1,16 +1,20 @@
 # Linear Progress Component Demo
 
-This page demonstrates the Linear Progress component with various configurations and examples.
-
-## Basic Progress
-
-A simple linear progress indicator showing 75% completion.
+This page demonstrates the Linear Progress component across common configurations.
 
 <script setup>
 import { ref } from "vue";
 
-const progress = ref(75);
+const basicProgress = ref(72);
+const heightProgress = ref(45);
+const variantProgress = ref(30);
+const maxProgress = ref(150);
+const absoluteProgress = ref(60);
 </script>
+
+## Basic Progress
+
+Simple determinate progress bound with `v-model`.
 
 ```vue
 <template>
@@ -20,334 +24,125 @@ const progress = ref(75);
 <script setup>
 import { ref } from "vue";
 
-const progress = ref(75);
+const progress = ref(72);
 </script>
 ```
 
-<OLinearProgress v-model="progress" />
+<OLinearProgress v-model="basicProgress" />
 
-## Different Heights
+## Height & Rounded Track
 
-Linear progress indicators with different heights.
+Adjust the bar thickness and optionally round the track for a pill look.
 
 ```vue
 <template>
-  <div class="height-demo">
+  <div class="progress-stack">
     <OLinearProgress v-model="progress" :height="2" />
-    <OLinearProgress v-model="progress" :height="4" />
-    <OLinearProgress v-model="progress" :height="8" />
+    <OLinearProgress v-model="progress" :height="6" rounded />
+    <OLinearProgress v-model="progress" :height="10" rounded />
   </div>
 </template>
-
-<script setup>
-import { ref } from "vue";
-
-const progress = ref(75);
-</script>
-
-<style>
-.height-demo {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-</style>
 ```
 
-<div class="height-demo">
-  <OLinearProgress v-model="progress" :height="2" />
-  <OLinearProgress v-model="progress" :height="4" />
-  <OLinearProgress v-model="progress" :height="8" />
+<div class="progress-stack">
+  <OLinearProgress v-model="heightProgress" :height="2" />
+  <OLinearProgress v-model="heightProgress" :height="6" rounded />
+  <OLinearProgress v-model="heightProgress" :height="10" rounded />
 </div>
 
-<style>
-.height-demo {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-</style>
+## Variants
 
-## Custom Colors
-
-Linear progress indicators with custom colors.
+Built-in variants make it easy to align with the design system.
 
 ```vue
 <template>
-  <div class="color-demo">
-    <OLinearProgress v-model="progress" color="#4a90e2" bg-color="#e0e0e0" />
-
-    <OLinearProgress v-model="progress" color="#2ecc71" bg-color="#e0e0e0" />
-
-    <OLinearProgress v-model="progress" color="#e74c3c" bg-color="#e0e0e0" />
-
-    <OLinearProgress v-model="progress" color="#9b59b6" bg-color="#e0e0e0" />
+  <div class="progress-stack">
+    <OLinearProgress v-model="value" variant="default" />
+    <OLinearProgress v-model="value" variant="success" />
   </div>
 </template>
-
-<script setup>
-import { ref } from "vue";
-
-const progress = ref(75);
-</script>
-
-<style>
-.color-demo {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-</style>
 ```
 
-<div class="color-demo">
-  <OLinearProgress
-    v-model="progress"
-    color="#4a90e2"
-    bg-color="#e0e0e0"
-  />
-  
-  <OLinearProgress
-    v-model="progress"
-    color="#2ecc71"
-    bg-color="#e0e0e0"
-  />
-  
-  <OLinearProgress
-    v-model="progress"
-    color="#e74c3c"
-    bg-color="#e0e0e0"
-  />
-  
-  <OLinearProgress
-    v-model="progress"
-    color="#9b59b6"
-    bg-color="#e0e0e0"
-  />
+<div class="progress-stack">
+  <OLinearProgress v-model="variantProgress" variant="default" />
+  <OLinearProgress v-model="variantProgress" variant="success" />
 </div>
-
-<style>
-.color-demo {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-</style>
 
 ## Indeterminate Loading
 
-Linear progress indicators in indeterminate loading state.
+Use `indeterminate` when the duration is unknown.
 
 ```vue
 <template>
-  <div class="indeterminate-demo">
-    <OLinearProgress indeterminate color="#4a90e2" />
-
-    <OLinearProgress indeterminate color="#2ecc71" :height="8" />
+  <div class="progress-stack">
+    <OLinearProgress indeterminate />
+    <OLinearProgress indeterminate variant="success" :height="6" />
   </div>
 </template>
-
-<script setup>
-import { OLinearProgress } from "your-component-library";
-</script>
-
-<style>
-.indeterminate-demo {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-</style>
 ```
 
-<div class="indeterminate-demo">
-  <OLinearProgress
-    indeterminate
-    color="#4a90e2"
-  />
-  
-  <OLinearProgress
-    indeterminate
-    color="#2ecc71"
-    :height="8"
-  />
+<div class="progress-stack">
+  <OLinearProgress indeterminate />
+  <OLinearProgress indeterminate variant="success" :height="6" />
 </div>
-
-<style>
-.indeterminate-demo {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-</style>
-
-## Rounded Corners
-
-Linear progress indicators with rounded corners.
-
-```vue
-<template>
-  <div class="rounded-demo">
-    <OLinearProgress v-model="progress" rounded color="#4a90e2" />
-
-    <OLinearProgress v-model="progress" rounded color="#2ecc71" :height="8" />
-  </div>
-</template>
-
-<script setup>
-import { ref } from "vue";
-
-const progress = ref(75);
-</script>
-
-<style>
-.rounded-demo {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-</style>
-```
-
-<div class="rounded-demo">
-  <OLinearProgress
-    v-model="progress"
-    rounded
-    color="#4a90e2"
-  />
-  
-  <OLinearProgress
-    v-model="progress"
-    rounded
-    color="#2ecc71"
-    :height="8"
-  />
-</div>
-
-<style>
-.rounded-demo {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-</style>
 
 ## Custom Max Value
 
-Linear progress indicators with custom maximum values.
+Pair `v-model` with a larger `max` to show progress out of a custom total.
 
 ```vue
 <template>
-  <div class="max-value-demo">
-    <OLinearProgress v-model="progress" :max="200" color="#4a90e2" />
-
-    <OLinearProgress v-model="progress" :max="1000" color="#2ecc71" />
-  </div>
+  <OLinearProgress v-model="taskProgress" :max="200" variant="success" />
 </template>
 
 <script setup>
 import { ref } from "vue";
 
-const progress = ref(150);
+const taskProgress = ref(150);
 </script>
-
-<style>
-.max-value-demo {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-</style>
 ```
 
-<div class="max-value-demo">
-  <OLinearProgress
-    v-model="progress"
-    :max="200"
-    color="#4a90e2"
-  />
-  
-  <OLinearProgress
-    v-model="progress"
-    :max="1000"
-    color="#2ecc71"
-  />
-</div>
-
-<style>
-.max-value-demo {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-</style>
+<OLinearProgress v-model="maxProgress" :max="200" variant="success" />
 
 ## Absolute Positioning
 
-Linear progress indicators with absolute positioning.
+Pin the bar to the top of its container using `absolute`.
 
 ```vue
 <template>
-  <div class="absolute-demo">
-    <div class="linear-progress-container">
-      <OLinearProgress v-model="progress" absolute color="#4a90e2" />
-      <div class="content">Content goes here</div>
+  <div class="absolute-progress">
+    <OLinearProgress v-model="value" absolute />
+    <div class="absolute-progress__content">
+      Loading account data...
     </div>
   </div>
 </template>
-
-<script setup>
-import { ref } from "vue";
-
-const progress = ref(75);
-</script>
-
-<style>
-.absolute-demo {
-  margin: 20px 0;
-}
-
-.linear-progress-container {
-  position: relative;
-  min-height: 100px;
-  border: 1px solid #e0e0e0;
-  border-radius: 4px;
-}
-
-.content {
-  padding: 20px;
-  text-align: center;
-}
-</style>
 ```
 
-<div class="absolute-demo">
-  <div class="absolute-progress-container">
-    <OLinearProgress
-      v-model="progress"
-      absolute
-      color="#4a90e2"
-    />
-    <div class="absolute-progress-content">
-      Content goes here
-    </div>
+<div class="absolute-progress">
+  <OLinearProgress v-model="absoluteProgress" absolute />
+  <div class="absolute-progress__content">
+    Loading account data...
   </div>
 </div>
 
-<style>
-.absolute-demo {
-  margin: 20px 0;
+<style scoped>
+.progress-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-.absolute-progress-container {
+.absolute-progress {
   position: relative;
-  min-height: 100px;
-  border: 1px solid #e0e0e0;
-  border-radius: 4px;
+  min-height: 120px;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  overflow: hidden;
 }
 
-.absolute-progress-content {
-  padding: 20px;
+.absolute-progress__content {
+  padding: 1.5rem;
   text-align: center;
 }
 </style>
