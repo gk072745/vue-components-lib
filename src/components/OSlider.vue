@@ -1,7 +1,7 @@
 <script setup>
-import { ref, computed, watch, onBeforeUnmount } from "vue";
+import { ref, computed, watch, onBeforeUnmount } from 'vue';
 
-const emit = defineEmits(["update:modelValue", "change"]);
+const emit = defineEmits(['update:modelValue', 'change']);
 
 const props = defineProps({
   modelValue: {
@@ -24,21 +24,13 @@ const props = defineProps({
     type: Number,
     default: 0.1,
   },
-  color: {
+  variant: {
     type: String,
-    default: "black",
-  },
-  thumbColor: {
-    type: String,
-    default: "black",
-  },
-  trackColor: {
-    type: String,
-    default: "grey",
+    default: 'default',
   },
   label: {
     type: String,
-    default: "",
+    default: '',
   },
   min: {
     type: Number,
@@ -51,7 +43,7 @@ const props = defineProps({
   thumbLabel: {
     type: [String, Boolean],
     default: false,
-    validator: (value) => ["always", true, false].includes(value),
+    validator: (value) => ['always', true, false].includes(value),
   },
   thumbLabelClasses: {
     type: Array,
@@ -73,27 +65,24 @@ watch([() => props.modelValue, () => props.value], ([modelVal, val]) => {
 
 function roundToStep(value, step) {
   const stepStr = step.toString();
-  const decimals = stepStr.includes(".") ? stepStr.split(".")[1].length : 0;
+  const decimals = stepStr.includes('.') ? stepStr.split('.')[1].length : 0;
   const multiplier = Math.pow(10, decimals);
   return Math.round(value * multiplier) / multiplier;
 }
 
 const fillPercent = computed(() => {
-  const percent =
-    ((currentValue.value - props.min) / (props.max - props.min)) * 100;
+  const percent = ((currentValue.value - props.min) / (props.max - props.min)) * 100;
   return Math.min(100, Math.max(0, percent));
 });
 
 const displayValue = computed(() => {
   const stepStr = props.step.toString();
-  const decimalPlaces = stepStr.includes(".")
-    ? stepStr.split(".")[1].length
-    : 0;
+  const decimalPlaces = stepStr.includes('.') ? stepStr.split('.')[1].length : 0;
   return currentValue.value.toFixed(decimalPlaces);
 });
 
 const showThumbLabel = computed(() => {
-  if (props.thumbLabel === "always") return true;
+  if (props.thumbLabel === 'always') return true;
   if (props.thumbLabel === true) return isDragging.value || isFocused.value;
   return false;
 });
@@ -104,14 +93,11 @@ const updateValueFromPosition = (clientX) => {
   let percent = (clientX - rect.left) / rect.width;
   percent = Math.max(0, Math.min(1, percent));
   let rawValue = props.min + percent * (props.max - props.min);
-  const steppedValue = roundToStep(
-    Math.round(rawValue / props.step) * props.step,
-    props.step
-  );
+  const steppedValue = roundToStep(Math.round(rawValue / props.step) * props.step, props.step);
   if (steppedValue == currentValue.value) return;
   currentValue.value = steppedValue;
-  emit("update:modelValue", steppedValue);
-  emit("change", steppedValue);
+  emit('update:modelValue', steppedValue);
+  emit('change', steppedValue);
 };
 
 const handleMouseMove = (e) => updateValueFromPosition(e.clientX);
@@ -119,24 +105,24 @@ const handleTouchMove = (e) => updateValueFromPosition(e.touches[0].clientX);
 
 const stopDrag = () => {
   isDragging.value = false;
-  window.removeEventListener("mousemove", handleMouseMove);
-  window.removeEventListener("touchmove", handleTouchMove);
-  window.removeEventListener("mouseup", stopDrag);
-  window.removeEventListener("touchend", stopDrag);
+  window.removeEventListener('mousemove', handleMouseMove);
+  window.removeEventListener('touchmove', handleTouchMove);
+  window.removeEventListener('mouseup', stopDrag);
+  window.removeEventListener('touchend', stopDrag);
 };
 
 const startDrag = (e) => {
   if (props.disabled || props.readonly) return;
   isDragging.value = true;
 
-  if (e.type === "mousedown") {
+  if (e.type === 'mousedown') {
     updateValueFromPosition(e.clientX);
-    window.addEventListener("mousemove", handleMouseMove);
-    window.addEventListener("mouseup", stopDrag);
-  } else if (e.type === "touchstart") {
+    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mouseup', stopDrag);
+  } else if (e.type === 'touchstart') {
     updateValueFromPosition(e.touches[0].clientX);
-    window.addEventListener("touchmove", handleTouchMove);
-    window.addEventListener("touchend", stopDrag);
+    window.addEventListener('touchmove', handleTouchMove);
+    window.addEventListener('touchend', stopDrag);
   }
 };
 
@@ -144,9 +130,9 @@ const onKeydown = (e) => {
   if (props.disabled || props.readonly) return;
 
   let newValue = currentValue.value;
-  if (e.key === "ArrowRight") {
+  if (e.key === 'ArrowRight') {
     newValue = Math.min(props.max, currentValue.value + props.step);
-  } else if (e.key === "ArrowLeft") {
+  } else if (e.key === 'ArrowLeft') {
     newValue = Math.max(props.min, currentValue.value - props.step);
   } else {
     return;
@@ -155,8 +141,8 @@ const onKeydown = (e) => {
   const steppedValue = roundToStep(newValue, props.step);
   if (steppedValue !== currentValue.value) {
     currentValue.value = steppedValue;
-    emit("update:modelValue", steppedValue);
-    emit("change", steppedValue);
+    emit('update:modelValue', steppedValue);
+    emit('change', steppedValue);
   }
 
   e.preventDefault(); // prevent scrolling
@@ -177,8 +163,7 @@ onBeforeUnmount(() => stopDrag());
       @mousedown="startDrag"
       @touchstart.prevent="startDrag"
       @keydown="onKeydown"
-      :class="{ disabled, readonly }"
-      :style="{ '--track-color': trackColor }"
+      :class="[variant, { disabled, readonly }]"
       role="slider"
       :aria-valuemin="min"
       :aria-valuemax="max"
@@ -188,26 +173,15 @@ onBeforeUnmount(() => stopDrag());
       @focus="isFocused = true"
       @blur="isFocused = false"
     >
-      <div
-        class="slider-filled"
-        :style="{ width: fillPercent + '%', backgroundColor: color }"
-      />
+      <div class="slider-filled" :style="{ width: fillPercent + '%' }" />
       <div
         class="slider-thumb"
-        :style="{ left: fillPercent + '%', backgroundColor: thumbColor }"
+        :style="{ left: fillPercent + '%' }"
         @mousedown.stop.prevent="startDrag"
         @touchstart.stop.prevent="startDrag"
       />
-      <div
-        v-show="showThumbLabel"
-        class="thumb-label"
-        :style="{ left: fillPercent + '%' }"
-      >
-        {{
-          currentValue === 0 || currentValue === 100
-            ? currentValue
-            : displayValue
-        }}
+      <div v-show="showThumbLabel" class="thumb-label" :style="{ left: fillPercent + '%' }">
+        {{ currentValue === 0 || currentValue === 100 ? currentValue : displayValue }}
       </div>
     </div>
   </div>
@@ -231,7 +205,6 @@ onBeforeUnmount(() => stopDrag());
   .slider-track {
     position: relative;
     height: 0.375rem;
-    background-color: var(--track-color, grey);
     border-radius: 0.25rem;
     cursor: pointer;
     user-select: none;
@@ -280,7 +253,7 @@ onBeforeUnmount(() => stopDrag());
       margin-bottom: 1rem;
 
       &::before {
-        content: "";
+        content: '';
         position: absolute;
         left: calc(50% - 0.25rem);
         top: 100%;
@@ -289,6 +262,27 @@ onBeforeUnmount(() => stopDrag());
         background: #333;
         transform: rotate(45deg) translate(-50%, -50%);
       }
+    }
+  }
+
+  // Variants
+  .slider-track.default {
+    background-color: #e0e0e0;
+    .slider-filled {
+      background-color: #000;
+    }
+    .slider-thumb {
+      background-color: #000;
+    }
+  }
+
+  .slider-track.success {
+    background-color: #e0e0e0;
+    .slider-filled {
+      background-color: #22c55e;
+    }
+    .slider-thumb {
+      background-color: #22c55e;
     }
   }
 }

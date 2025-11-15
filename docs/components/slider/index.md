@@ -25,8 +25,8 @@ Use the Slider component when you need to:
 
 - **Custom Ranges**: Set minimum and maximum values for the slider
 - **Step Control**: Define precise step increments for value selection
+- **Variants**: Apply library-provided variants (such as `default` and `success`) via the `variant` prop
 - **Visual Customization**:
-  - Custom colors for track, thumb, and filled area
   - Customizable thumb label appearance
   - Flexible label positioning and styling
 - **Interactive States**:
@@ -38,7 +38,7 @@ Use the Slider component when you need to:
   - ARIA attributes for screen readers
   - Focus management
 - **Custom Labels**: Use slots to create custom label layouts
-- **Thumb Label Options**: Control thumb label visibility (always, hover/focus, or never)
+- **Thumb Label Options**: Control thumb label visibility (always, drag/focus, or never)
 
 [API Reference →](./api)
 
