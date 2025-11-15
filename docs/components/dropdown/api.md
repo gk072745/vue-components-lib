@@ -18,7 +18,8 @@
 | `offset` | Array | `[0, 0.125]` | Offset from trigger element `[x, y]` |
 | `closeOnOutsideClick` | Boolean | `true` | Close dropdown when clicking outside |
 | `closeOnEsc` | Boolean | `true` | Close dropdown when pressing ESC key |
-| `width` | String/Number | `null` | Custom dropdown width (auto if null) |
+| `buttonWidth` | String/Number | `'auto'` | Width applied to the trigger button |
+| `width` | String/Number | `null` | Explicit dropdown width (matches trigger width when `null`) |
 
 ## Events
 
@@ -34,7 +35,8 @@
 
 | Slot | Props | Description |
 |------|-------|-------------|
-| `trigger` | `{ isOpen: Boolean, selectedItems: Array, toggleMenu: Function, openMenu: Function, closeMenu: Function }` | Custom trigger element |
+| `trigger` | `{ isOpen, selectedItems, toggleMenu, openMenu, closeMenu }` | Custom trigger element |
+| `triggerContent` | `{ props }` | Replace only the inner content of the default trigger button |
 | `item` | `{ item: Any, selected: Boolean, toggle: Function }` | Custom item rendering |
 | `no-data` | - | Custom content when no items are available |
 

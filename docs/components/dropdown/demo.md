@@ -77,6 +77,14 @@ const selectedOnTopItems = ref([
 const noDataValue = ref([]);
 const noDataItems = ref([]);
 
+// Trigger content slot
+const triggerContentValue = ref([]);
+const triggerContentItems = ref([
+  { text: 'Pending Review', value: 'pending' },
+  { text: 'In Progress', value: 'in-progress' },
+  { text: 'Completed', value: 'done' },
+]);
+
 // Disabled state
 const disabledValue = ref(null);
 const disabledItems = ref([
@@ -84,7 +92,8 @@ const disabledItems = ref([
   { text: 'Another Option', value: 'another' },
 ]);
 
-// Custom width
+// Custom widths
+const buttonWidthValue = ref(null);
 const customWidthValue = ref(null);
 const customWidthItems = ref([
   { text: 'Short', value: 'short' },
@@ -150,7 +159,9 @@ const clearAll = () => {
   placementValue.value = null;
   selectedOnTopValue.value = [];
   noDataValue.value = [];
+  triggerContentValue.value = [];
   disabledValue.value = null;
+  buttonWidthValue.value = null;
   customWidthValue.value = null;
   formData.category = null;
   formData.tags = [];
@@ -257,6 +268,51 @@ const handleItemUnselect = (item) => {
 
 <p class="mt-2 text-sm text-gray-600">
   Selected: {{ multipleValue.length > 0 ? multipleValue.join(', ') : 'None' }}
+</p>
+
+## Selected Items on Top
+
+Keep chosen options at the top of the list to make bulk edits faster.
+
+### Code Example
+
+```vue
+<template>
+  <ODropdown
+    v-model="selectedLanguages"
+    :items="languages"
+    :multiple="true"
+    selected-on-top
+    button-text="Languages"
+  />
+</template>
+
+<script setup>
+import { ref } from 'vue';
+
+const selectedLanguages = ref(['js']);
+const languages = ref([
+  { text: 'JavaScript', value: 'js' },
+  { text: 'TypeScript', value: 'ts' },
+  { text: 'Python', value: 'py' },
+  { text: 'Java', value: 'java' },
+  { text: 'C++', value: 'cpp' },
+]);
+</script>
+```
+
+### Demo
+
+<ODropdown
+  v-model="selectedOnTopValue"
+  :items="selectedOnTopItems"
+  :multiple="true"
+  selected-on-top
+  button-text="Preferred languages"
+/>
+
+<p class="mt-2 text-sm text-gray-600">
+  Selected: {{ selectedOnTopValue.length ? selectedOnTopValue.join(', ') : 'None' }}
 </p>
 
 ## Custom Trigger
@@ -387,6 +443,84 @@ const items = ref([
 
 .arrow.rotated {
   transform: rotate(180deg);
+}
+</style>
+
+## Trigger Content Slot
+
+Use the `triggerContent` slot to change what shows inside the default trigger button while keeping its layout and icon.
+
+### Code Example
+
+```vue
+<template>
+  <ODropdown
+    v-model="selectedStatuses"
+    :items="statuses"
+    :multiple="true"
+  >
+    <template #triggerContent="{ props }">
+      <div class="status-trigger">
+        <span class="status-trigger__label">Statuses</span>
+        <span class="status-trigger__value">
+          {{ props.selectedItems.length ? `${props.selectedItems.length} selected` : 'Pick statuses' }}
+        </span>
+      </div>
+    </template>
+  </ODropdown>
+</template>
+
+<script setup>
+import { ref } from 'vue';
+
+const selectedStatuses = ref([]);
+const statuses = ref([
+  { text: 'Pending Review', value: 'pending' },
+  { text: 'In Progress', value: 'in-progress' },
+  { text: 'Completed', value: 'done' },
+]);
+</script>
+```
+
+### Demo
+
+<ODropdown
+  v-model="triggerContentValue"
+  :items="triggerContentItems"
+  :multiple="true"
+>
+  <template #triggerContent="{ props }">
+    <div class="status-trigger">
+      <span class="status-trigger__label">Statuses</span>
+      <span class="status-trigger__value">
+        {{ props.selectedItems.length ? `${props.selectedItems.length} selected` : 'Pick statuses' }}
+      </span>
+    </div>
+  </template>
+</ODropdown>
+
+<p class="mt-2 text-sm text-gray-600">
+  Selected: {{ triggerContentValue.length ? triggerContentValue.join(', ') : 'None' }}
+</p>
+
+<style scoped>
+.status-trigger {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.125rem;
+  padding-right: 0.5rem;
+}
+
+.status-trigger__label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #6b7280;
+}
+
+.status-trigger__value {
+  font-weight: 600;
 }
 </style>
 
@@ -531,7 +665,52 @@ const items = ref([
   Selected: {{ disabledValue || 'None' }}
 </p>
 
-## Custom Width
+## No Data State
+
+Display a friendly empty state using the `no-data` slot when `items` is empty.
+
+### Code Example
+
+```vue
+<template>
+  <ODropdown v-model="value" :items="[]" button-text="Empty dropdown">
+    <template #no-data>
+      <div class="empty-state">
+        <strong>No results</strong>
+        <p>Add items to show them here.</p>
+      </div>
+    </template>
+  </ODropdown>
+</template>
+
+<script setup>
+import { ref } from 'vue';
+
+const value = ref(null);
+</script>
+```
+
+### Demo
+
+<ODropdown v-model="noDataValue" :items="noDataItems" button-text="Empty dropdown">
+  <template #no-data>
+    <div class="empty-state">
+      <strong>No items found</strong>
+      <p class="text-sm text-gray-500">Provide data to populate this list.</p>
+    </div>
+  </template>
+</ODropdown>
+
+<style scoped>
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  align-items: center;
+}
+</style>
+
+## Custom Widths
 
 Dropdown with custom width setting.
 
@@ -539,18 +718,28 @@ Dropdown with custom width setting.
 
 ```vue
 <template>
-  <ODropdown
-    v-model="selectedValue"
-    :items="items"
-    :width="300"
-    button-text="Custom Width Dropdown"
-  />
+  <div class="width-examples">
+    <ODropdown
+      v-model="buttonWidthSelection"
+      :items="items"
+      button-text="Button width 220px"
+      button-width="220px"
+    />
+
+    <ODropdown
+      v-model="menuWidthSelection"
+      :items="items"
+      :width="320"
+      button-text="Menu width 320px"
+    />
+  </div>
 </template>
 
 <script setup>
 import { ref } from 'vue';
 
-const selectedValue = ref(null);
+const buttonWidthSelection = ref(null);
+const menuWidthSelection = ref(null);
 const items = ref([
   { text: 'Short', value: 'short' },
   { text: 'Medium length option', value: 'medium' },
@@ -561,16 +750,34 @@ const items = ref([
 
 ### Demo
 
-<ODropdown
-  v-model="customWidthValue"
-  :items="customWidthItems"
-  :width="300"
-  button-text="Custom Width Dropdown"
-/>
+<div class="width-examples">
+  <ODropdown
+    v-model="buttonWidthValue"
+    :items="customWidthItems"
+    button-text="Button width 220px"
+    button-width="220px"
+  />
+
+  <ODropdown
+    v-model="customWidthValue"
+    :items="customWidthItems"
+    :width="320"
+    button-text="Menu width 320px"
+  />
+</div>
 
 <p class="mt-2 text-sm text-gray-600">
-  Selected: {{ customWidthValue || 'None' }}
+  Button width selection: {{ buttonWidthValue || 'None' }} |
+  Menu width selection: {{ customWidthValue || 'None' }}
 </p>
+
+<style scoped>
+.width-examples {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+</style>
 
 ## Form Integration
 
@@ -587,7 +794,6 @@ Dropdown integrated into a form with validation.
         v-model="formData.category"
         :items="categories"
         button-text="Select category"
-        :rules="[(v) => !!v || 'Category is required']"
       />
       <span v-if="formErrors.category" class="error">{{ formErrors.category }}</span>
     </div>
@@ -599,7 +805,6 @@ Dropdown integrated into a form with validation.
         :items="tags"
         :multiple="true"
         button-text="Select tags"
-        :rules="[(v) => v.length > 0 || 'At least one tag is required']"
       />
       <span v-if="formErrors.tags" class="error">{{ formErrors.tags }}</span>
     </div>
@@ -610,7 +815,6 @@ Dropdown integrated into a form with validation.
         v-model="formData.priority"
         :items="priorities"
         button-text="Select priority"
-        :rules="[(v) => !!v || 'Priority is required']"
       />
       <span v-if="formErrors.priority" class="error">{{ formErrors.priority }}</span>
     </div>

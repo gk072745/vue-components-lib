@@ -36,6 +36,7 @@ Use the Dropdown component when you need to:
 
   - Custom trigger slot for any element
   - Default button with dropdown icon
+  - `triggerContent` slot to replace only the inner button content
   - Configurable trigger types (click, hover)
   - Disabled state support
 
@@ -51,7 +52,7 @@ Use the Dropdown component when you need to:
   - Chip display for multiple selections
   - Dynamic button text based on selection
   - Checkbox indicators for multiple mode
-  - Custom width and positioning
+  - Automatic trigger/menu width matching with optional overrides via `buttonWidth` and `width`
 
 - **Interaction**:
 
@@ -85,6 +86,7 @@ Use the Dropdown component when you need to:
 | `offset` | Array | `[0, 0.125]` | Offset from trigger |
 | `closeOnOutsideClick` | Boolean | `true` | Close on outside click |
 | `closeOnEsc` | Boolean | `true` | Close on ESC key |
+| `buttonWidth` | String/Number | `'auto'` | Width applied to the trigger button |
 | `width` | String/Number | `null` | Custom dropdown width |
 
 ## Events
@@ -102,6 +104,7 @@ Use the Dropdown component when you need to:
 | Slot | Props | Description |
 |------|-------|-------------|
 | `trigger` | `{ isOpen, selectedItems, toggleMenu, openMenu, closeMenu }` | Custom trigger element |
+| `triggerContent` | `{ props }` | Replace the contents of the default trigger button |
 | `item` | `{ item, selected, toggle }` | Custom item rendering |
 | `no-data` | - | Custom no data content |
 
