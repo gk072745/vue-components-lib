@@ -35,6 +35,9 @@ Use the Table component when you need to:
 - **Custom Cell Content**: Slot-based customization for cell rendering
 - **Hover Effects**: Optional row hover highlighting
 - **Alternate Row Colors**: Optional alternating row background colors
+- **Alternate Column Colors**: Optional alternating column background colors
+- **Copy Functionality**: Copy cell values to clipboard with one click
+- **Custom Column Widths**: Set custom widths per column or use default
 - **Responsive Design**: Adapts to different screen sizes
 - **Accessibility**: Keyboard navigation and ARIA support
 - **Async Mode**: Support for server-side data handling

@@ -1,17 +1,17 @@
 <script setup>
-import { toRefs, ref, computed } from "vue";
-import ScrollObserver from "./OScrollObserver.vue";
+import { toRefs, ref, computed } from 'vue';
+import ScrollObserver from './OScrollObserver.vue';
 
 /**
  * OTable - A versatile table component with dynamic headers, content, and infinite scroll
  */
 const emits = defineEmits([
-  "cellClicked",
-  "scrolledToEndInTable",
-  "onTableCellKeyDown",
-  "onTableCellBlur",
-  "onSort",
-  "onPageChange",
+  'cellClicked',
+  'scrolledToEndInTable',
+  'onTableCellKeyDown',
+  'onTableCellBlur',
+  'onSort',
+  'onPageChange',
 ]);
 
 const props = defineProps({
@@ -96,12 +96,24 @@ const props = defineProps({
     type: Boolean,
     default: false,
   },
+
+  /**
+   * Default width for table cells
+   */
+  defaultCellWidth: {
+    type: String,
+    default: '1fr',
+  },
+  isAlternateColumnColored: {
+    type: Boolean,
+    default: false,
+  },
 });
 
 // Internal state for sorting and pagination
 const sortState = ref({
   key: null,
-  direction: "asc",
+  direction: 'asc',
 });
 
 // Computed properties for sorting and pagination
@@ -115,24 +127,20 @@ const sortedData = computed(() => {
     let bValue = b[sortState.value.key];
 
     // Handle null/undefined values
-    if (aValue === null || aValue === undefined) aValue = "";
-    if (bValue === null || bValue === undefined) bValue = "";
+    if (aValue === null || aValue === undefined) aValue = '';
+    if (bValue === null || bValue === undefined) bValue = '';
 
     // Check if both values are numbers (including string numbers)
-    const aIsNumber = !isNaN(aValue) && aValue !== "";
-    const bIsNumber = !isNaN(bValue) && bValue !== "";
+    const aIsNumber = !isNaN(aValue) && aValue !== '';
+    const bIsNumber = !isNaN(bValue) && bValue !== '';
 
     if (aIsNumber && bIsNumber) {
       // Numerical comparison
-      return sortState.value.direction === "asc"
-        ? Number(aValue) - Number(bValue)
-        : Number(bValue) - Number(aValue);
+      return sortState.value.direction === 'asc' ? Number(aValue) - Number(bValue) : Number(bValue) - Number(aValue);
     } else {
       // String comparison (case-insensitive)
-      const comparison = String(aValue)
-        .toLowerCase()
-        .localeCompare(String(bValue).toLowerCase());
-      return sortState.value.direction === "asc" ? comparison : -comparison;
+      const comparison = String(aValue).toLowerCase().localeCompare(String(bValue).toLowerCase());
+      return sortState.value.direction === 'asc' ? comparison : -comparison;
     }
   });
 });
@@ -157,11 +165,8 @@ const handleSort = (header) => {
   if (!header.sortable) return;
 
   if (props.async) {
-    let direction =
-      sortState.value.key === header.key && sortState.value.direction === "asc"
-        ? "desc"
-        : "asc";
-    emits("onSort", {
+    let direction = sortState.value.key === header.key && sortState.value.direction === 'asc' ? 'desc' : 'asc';
+    emits('onSort', {
       key: header.key,
       direction,
     });
@@ -171,49 +176,47 @@ const handleSort = (header) => {
   }
 
   if (sortState.value.key === header.key) {
-    sortState.value.direction =
-      sortState.value.direction === "asc" ? "desc" : "asc";
+    sortState.value.direction = sortState.value.direction === 'asc' ? 'desc' : 'asc';
   } else {
     sortState.value.key = header.key;
-    sortState.value.direction = "asc";
+    sortState.value.direction = 'asc';
   }
 };
 
 const handlePageChange = (page) => {
-  emits("onPageChange", page);
+  emits('onPageChange', page);
 };
 
 /**
  * Handles cell click events and emits data
  */
 const tableCellClicked = (data, cell) => {
-  emits("cellClicked", data, cell);
+  emits('cellClicked', data, cell);
 };
 
 /**
  * Handles reaching the end of the table for infinite scroll
  */
 function handelLoadMoreData() {
-  emits("scrolledToEndInTable");
+  console.log('handelLoadMoreData');
+  emits('scrolledToEndInTable');
 }
 
 /**
  * Handles keydown events on table cells
  */
 function onTableCellKeyDown(event, rowData, cell) {
-  emits("onTableCellKeyDown", event, rowData, cell);
+  emits('onTableCellKeyDown', event, rowData, cell);
 }
 
 /**
  * Handles blur events on table cells
  */
 function onTableCellBlur(event, rowData, cell) {
-  emits("onTableCellBlur", rowData, cell);
+  emits('onTableCellBlur', rowData, cell);
 }
 
-const gridTemplate = computed(() =>
-  props.headers.map((h) => h.width || props.defaultCellWidth).join(" ")
-);
+const gridTemplate = computed(() => props.headers.map((h) => h.width || props.defaultCellWidth).join(' '));
 // const gridTemplate = computed(() =>
 //   props.headers.map(h => h.width || "1fr").join(" ")
 // );
@@ -224,115 +227,9 @@ const copyValue = (rowData, cell) => {
 
 <template>
   <div class="table-wrapper">
-    <!-- <table>
-      <tbody>
-        <tr 
-          v-for="(rowData, rowIndex) in paginatedData" 
-          :key="rowIndex"
-          :class="{ 'hover-enabled': enableHover, 'alternate-row-colored': isAlternateRowColored }"
-        >
-          <td
-            v-for="(cell, cellIndex) in headers"
-            :key="cellIndex"
-            :class="cell.classes"
-            @click.stop="tableCellClicked(rowData, cell)"
-            tabindex="0"
-            @keydown="onTableCellKeyDown($event, rowData, cell)"
-            @blur="onTableCellBlur($event, rowData, cell)"
-          >
-            <slot 
-              :name="'cell-' + cell.key" 
-              :rowData="rowData" 
-              :cell="cell" 
-              :tableCellClicked="{ tableCellClicked }"
-            >
-              {{
-                cell.domFunc
-                  ? cell.domFunc(rowData[cell.key] ? rowData[cell.key] : "-")
-                  : rowData[cell.key]
-              }}
-            </slot>
-          </td>
-        </tr>
-      </tbody>
-      <thead>
-        <tr>
-          <th
-            v-for="(header, index) in headers"
-            :key="index"
-            :class="[
-              header.headerClasses,
-              { 
-                'sortable': header.sortable,
-                'sorted-asc': sortState.key === header.key && sortState.direction === 'asc',
-                'sorted-desc': sortState.key === header.key && sortState.direction === 'desc'
-              }
-            ]"
-            @click="header.sortable && handleSort(header)"
-          >
-            <slot :name="'header-' + header.key" :cell="header">
-              <div class="header-content">
-                {{ header.text }}
-                <span v-if="header.sortable" class="sort-icon">
-                  <svg
-                    v-if="sortState.key !== header.key"
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M7 15l5 5 5-5M7 9l5-5 5 5"/>
-                  </svg>
-                  <svg
-                    v-else-if="sortState.direction === 'asc'"
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M7 15l5 5 5-5"/>
-                  </svg>
-                  <svg
-                    v-else
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M7 9l5-5 5 5"/>
-                  </svg>
-                </span>
-              </div>
-            </slot>
-          </th>
-        </tr>
-      </thead>
-    </table>
-    <ScrollObserver 
-      v-if="enableInfiniteScroll"
-      @scrolledToEnd="(...args) => handelLoadMoreData()"
-    /> -->
     <div class="table-container">
       <div class="table-body">
-        <div
-          class="table-body-row table-header"
-          :style="{ gridTemplateColumns: gridTemplate }"
-        >
+        <div class="table-body-row table-header" :style="{ gridTemplateColumns: gridTemplate }">
           <div
             class="table-header-cell"
             v-for="(header, index) in headers"
@@ -341,11 +238,8 @@ const copyValue = (rowData, cell) => {
               header.headerClasses,
               {
                 sortable: header.sortable,
-                'sorted-asc':
-                  sortState.key === header.key && sortState.direction === 'asc',
-                'sorted-desc':
-                  sortState.key === header.key &&
-                  sortState.direction === 'desc',
+                'sorted-asc': sortState.key === header.key && sortState.direction === 'asc',
+                'sorted-desc': sortState.key === header.key && sortState.direction === 'desc',
               },
             ]"
             @click="header.sortable && handleSort(header)"
@@ -401,105 +295,80 @@ const copyValue = (rowData, cell) => {
             </slot>
           </div>
         </div>
-        <div
-          class="table-body-row"
-          v-for="(rowData, rowIndex) in paginatedData"
-          :key="rowIndex"
-          :class="{
-            'hover-enabled': enableHover,
-            'alternate-row-colored': isAlternateRowColored,
-            'alternate-column-colored': isAlternateColumnColored,
-          }"
-          :style="{ gridTemplateColumns: gridTemplate }"
-        >
+        <div class="table-body-wrapper">
           <div
-            class="table-body-cell"
-            v-for="(cell, cellIndex) in headers"
-            :key="cellIndex"
-            :class="cell.classes"
-            @click.stop="tableCellClicked(rowData, cell)"
-            tabindex="0"
-            @keydown="onTableCellKeyDown($event, rowData, cell)"
-            @blur="onTableCellBlur($event, rowData, cell)"
+            class="table-body-row"
+            v-for="(rowData, rowIndex) in paginatedData"
+            :key="rowIndex"
+            :class="{
+              'hover-enabled': enableHover,
+              'alternate-row-colored': isAlternateRowColored,
+              'alternate-column-colored': isAlternateColumnColored,
+            }"
+            :style="{ gridTemplateColumns: gridTemplate }"
           >
-            <slot
-              :name="'cell-' + cell.key"
-              :rowData="rowData"
-              :cell="cell"
-              :tableCellClicked="{ tableCellClicked }"
+            <div
+              class="table-body-cell"
+              v-for="(cell, cellIndex) in headers"
+              :key="cellIndex"
+              :class="cell.classes"
+              @click.stop="tableCellClicked(rowData, cell)"
+              tabindex="0"
+              @keydown="onTableCellKeyDown($event, rowData, cell)"
+              @blur="onTableCellBlur($event, rowData, cell)"
             >
-              <div
-                class="cell-content"
-                :class="{ 'copy-enabled': cell.enableCopy }"
-              >
-                <div class="cell-content-text">
-                  {{
-                    cell.domFunc
-                      ? cell.domFunc(
-                          rowData[cell.key] != undefined
-                            ? rowData[cell.key]
-                            : "-"
-                        )
-                      : rowData[cell.key]
-                  }}
+              <slot :name="'cell-' + cell.key" :rowData="rowData" :cell="cell" :tableCellClicked="{ tableCellClicked }">
+                <div class="cell-content" :class="{ 'copy-enabled': cell.enableCopy }">
+                  <div class="cell-content-text">
+                    {{
+                      cell.domFunc
+                        ? cell.domFunc(rowData[cell.key] != undefined ? rowData[cell.key] : '-')
+                        : rowData[cell.key]
+                    }}
+                  </div>
+                  <svg
+                    v-if="cell.enableCopy"
+                    @click.stop="copyValue(rowData, cell)"
+                    class="copy-icon"
+                    fill="#555"
+                    viewBox="0 0 36 36"
+                    version="1.1"
+                    preserveAspectRatio="xMidYMid meet"
+                    xmlns="http://www.w3.org/2000/svg"
+                    xmlns:xlink="http://www.w3.org/1999/xlink"
+                  >
+                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                    <g id="SVGRepo_iconCarrier">
+                      <path
+                        d="M27,3.56A1.56,1.56,0,0,0,25.43,2H5.57A1.56,1.56,0,0,0,4,3.56V28.44A1.56,1.56,0,0,0,5.57,30h.52V4.07H27Z"
+                        class="clr-i-solid clr-i-solid-path-1"
+                      ></path>
+                      <rect
+                        x="8"
+                        y="6"
+                        width="23"
+                        height="28"
+                        rx="1.5"
+                        ry="1.5"
+                        class="clr-i-solid clr-i-solid-path-2"
+                      ></rect>
+                      <rect x="0" y="0" width="36" height="36" fill-opacity="0"></rect>
+                    </g>
+                  </svg>
                 </div>
-                <svg
-                  v-if="cell.enableCopy"
-                  @click.stop="copyValue(rowData, cell)"
-                  class="copy-icon"
-                  fill="#555"
-                  viewBox="0 0 36 36"
-                  version="1.1"
-                  preserveAspectRatio="xMidYMid meet"
-                  xmlns="http://www.w3.org/2000/svg"
-                  xmlns:xlink="http://www.w3.org/1999/xlink"
-                >
-                  <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
-                  <g
-                    id="SVGRepo_tracerCarrier"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  ></g>
-                  <g id="SVGRepo_iconCarrier">
-                    <path
-                      d="M27,3.56A1.56,1.56,0,0,0,25.43,2H5.57A1.56,1.56,0,0,0,4,3.56V28.44A1.56,1.56,0,0,0,5.57,30h.52V4.07H27Z"
-                      class="clr-i-solid clr-i-solid-path-1"
-                    ></path>
-                    <rect
-                      x="8"
-                      y="6"
-                      width="23"
-                      height="28"
-                      rx="1.5"
-                      ry="1.5"
-                      class="clr-i-solid clr-i-solid-path-2"
-                    ></rect>
-                    <rect
-                      x="0"
-                      y="0"
-                      width="36"
-                      height="36"
-                      fill-opacity="0"
-                    ></rect>
-                  </g>
-                </svg>
-              </div>
-            </slot>
+              </slot>
+            </div>
           </div>
+          <ScrollObserver v-if="enableInfiniteScroll" @scrolledToEnd="(...args) => handelLoadMoreData()" />
         </div>
       </div>
     </div>
     <div v-if="enablePagination" class="pagination">
-      <button
-        :disabled="currentPage === 1"
-        @click="handlePageChange(currentPage - 1)"
-        class="pagination-button"
-      >
+      <button :disabled="currentPage === 1" @click="handlePageChange(currentPage - 1)" class="pagination-button">
         Previous
       </button>
-      <span class="page-info">
-        Page {{ currentPage }} of {{ totalPages }}
-      </span>
+      <span class="page-info"> Page {{ currentPage }} of {{ totalPages }} </span>
       <button
         :disabled="currentPage === totalPages"
         @click="handlePageChange(currentPage + 1)"
@@ -519,8 +388,21 @@ const copyValue = (rowData, cell) => {
   padding: 0 0.25rem;
   border-radius: 0.25rem;
   background: white;
-  overflow-x: auto;
-  overflow-y: hidden;
+
+  *::-webkit-scrollbar {
+    width: 0.5rem;
+    height: 0.5rem;
+  }
+
+  *::-webkit-scrollbar-track {
+    box-shadow: inset 0 0 6px rgba(0, 0, 0, 0);
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: #969696;
+    border-radius: 0.375rem;
+  }
+
   .table-container {
     height: 100%;
     overflow: none;
@@ -531,17 +413,20 @@ const copyValue = (rowData, cell) => {
       display: grid;
       grid-template-rows: max-content 1fr;
       overflow-y: auto;
-      overflow-x: none;
       width: 100%;
       height: 100%;
       position: relative;
+      .table-body-wrapper {
+        width: 100%;
+        height: 100%;
+      }
 
       .table-body-row {
         display: grid;
         align-items: center;
         width: 100%;
         .table-body-cell {
-          border: 1px solid blue;
+          border: 1px solid grey;
           .cell-content {
             padding: 0;
             margin: 0;
@@ -598,8 +483,8 @@ const copyValue = (rowData, cell) => {
           left: 0;
           z-index: 1;
           .table-header-cell {
-            background: skyblue;
-            border: 1px solid red;
+            background: #eee;
+            border: 1px solid grey;
             &:first-child {
               border-top-left-radius: 0.5rem;
             }
@@ -626,7 +511,7 @@ const copyValue = (rowData, cell) => {
         &.alternate-row-colored {
           &:nth-child(odd) {
             .table-body-cell {
-              background: #e2fff4;
+              background: #f5f5f5;
             }
           }
         }
@@ -646,20 +531,6 @@ const copyValue = (rowData, cell) => {
               background: #e2fff4;
             }
           }
-        }
-      }
-
-      &:has(th) {
-        background-color: #b697ed;
-      }
-
-      &.alternate-row-colored {
-        &:has(td):nth-child(2n-1) {
-          background: white;
-        }
-
-        &:has(td):nth-child(2n) {
-          background: #d9d9d9;
         }
       }
     }
@@ -684,7 +555,7 @@ const copyValue = (rowData, cell) => {
   gap: 1rem;
   padding: 1rem;
   background: white;
-  border-top: 1px solid #d9d9d9;
+  // border-top: 1px solid #d9d9d9;
 
   .pagination-button {
     padding: 0.5rem 1rem;
