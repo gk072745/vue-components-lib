@@ -1,6 +1,7 @@
 import { h } from 'vue'
 import DefaultTheme from 'vitepress/theme'
 import './styles/main.scss'
+import { createPinia } from 'pinia'
 import OMenu from '../../../src/components/OMenu.vue'
 import OTable from '../../../src/components/OTable.vue'
 import OAccordion from '../../../src/components/OAccordion.vue'
@@ -33,6 +34,10 @@ import ODropdown from '../../../src/components/ODropdown.vue'
 import OSpotOverlay from '../../../src/components/OSpotOverlay.vue'
 import { useToast } from '../../../src/composables/useToast'
 import OTooltip from '../../../src/components/OTooltip.vue'
+import ChatViewWrapper from '../../../src/components/ChatAgentComponents/ChatComponents/ChatViewWrapper.vue'
+import DraggableChatBoxWrapper from '../../../src/components/ChatAgentComponents/ChatComponents/DraggableChatBoxWrapper.vue'
+
+const pinia = createPinia()
 
 export default {
   extends: DefaultTheme,
@@ -71,7 +76,10 @@ export default {
     app.component('OSnackbar', OSnackbar)
     app.component('OPagination', OPagination)
     app.component('ODropdown', ODropdown)
-    app.component('OTooltip', OTooltip
-    app.component('OSpotOverlay', OSpotOverlay
+    app.component('OTooltip', OTooltip)
+    app.component('OSpotOverlay', OSpotOverlay)
+    app.component('ChatViewWrapper', ChatViewWrapper)
+    app.component('DraggableChatBoxWrapper', DraggableChatBoxWrapper)
+    app.use(pinia)
   }
 }
