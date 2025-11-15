@@ -28,8 +28,8 @@ Use the Range component when you need to:
 - **Dual-Thumb Selection**: Select both minimum and maximum values
 - **Custom Ranges**: Set minimum and maximum values for the range
 - **Step Control**: Define precise step increments for value selection
+- **Variants**: Apply library-provided variants (such as `default` and `success`) via the `variant` prop
 - **Visual Customization**:
-  - Custom colors for track, thumb, and filled area
   - Customizable thumb label appearance
   - Flexible label positioning and styling
 - **Interactive States**:
