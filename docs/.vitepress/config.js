@@ -376,6 +376,21 @@ export default {
             },
           ]
         },
+        {
+          text: 'Chat Agent Components',
+          items: [
+            {
+              text: 'Chat Shell',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/chatAgentComponents/' },
+                { text: 'API Reference', link: '/components/chatAgentComponents/api' },
+                { text: 'Code', link: '/components/chatAgentComponents/code' },
+                { text: 'Demo', link: '/components/chatAgentComponents/demo' }
+              ]
+            }
+          ]
+        },
       ],
 
     }
