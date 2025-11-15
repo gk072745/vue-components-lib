@@ -1,6 +1,6 @@
 // composables/useToast.js
 import { ref, computed } from 'vue';
-import { v4 as uuidv4 } from 'uuid';
+
 
 // Global state for toast notifications
 const notifications = ref([]);
@@ -15,7 +15,7 @@ let notificationId = 0;
 
 export function useToast() {
   // Generate unique ID for each notification
-  const generateId = () => uuidv4();
+  const generateId = () => window.crypto.randomUUID();
 
   // Default icons for different types
   const defaultIcons = {
