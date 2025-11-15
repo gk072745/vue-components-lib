@@ -4,7 +4,12 @@
     <h1>Color Finder</h1>
 
     <form class="color-form" @submit.prevent="handleSearch">
-      <input id="color-value" v-model="colorInput" placeholder="#ffffff or 255,255,255" autocomplete="off" />
+      <input
+        id="color-value"
+        v-model="colorInput"
+        placeholder="#ffffff or 255,255,255"
+        autocomplete="off"
+      />
 
       <button type="submit">Find</button>
     </form>
@@ -18,23 +23,30 @@
 
       <div class="result-info">
         <p class="result-name">{{ result.modifiedName }}</p>
-        <p class="result-value">{{ result.displayHex }}</p>
-        <p v-if="result.opacity < 0.999" class="result-opacity">opacity {{ result.opacityLabel }}</p>
+        <p class="result-value">{{ result.displayValue }}</p>
+        <p v-if="result.opacity < 0.999" class="result-opacity">
+          opacity {{ result.opacityLabel }}
+        </p>
       </div>
 
-      <button type="button" class="copy-btn" @click="copyResult" :disabled="copyStatus === 'copied'">
-        {{ copyStatus === 'copied' ? 'Copied!' : 'Copy' }}
+      <button
+        type="button"
+        class="copy-btn"
+        @click="copyResult"
+        :disabled="copyStatus === 'copied'"
+      >
+        {{ copyStatus === "copied" ? "Copied!" : "Copy" }}
       </button>
     </section>
   </div>
 </template>
 
 <script setup>
-import { ref } from 'vue';
-import chroma from 'chroma-js';
-import namer from 'color-namer';
+import { ref } from "vue";
+import chroma from "chroma-js";
+import namer from "color-namer";
 
-const PRIMARY_LIST = 'basic';
+const PRIMARY_LIST = "basic";
 const paletteEntries = namer.lists[PRIMARY_LIST].map((entry) => ({
   ...entry,
   hex: entry.hex.toUpperCase(),
@@ -44,32 +56,47 @@ const paletteLookup = paletteEntries.reduce((acc, entry) => {
   return acc;
 }, new Map());
 
-const colorInput = ref('#ffffff');
+const colorInput = ref("#ffffff");
 const result = ref(null);
-const errorMessage = ref('');
-const copyStatus = ref('');
+const errorMessage = ref("");
+const copyStatus = ref("");
 
-const slugifyName = (name) => name.trim().replace(/\s+/g, '').toLowerCase();
+const slugifyName = (name) => name.trim().replace(/\s+/g, "").toLowerCase();
 const formatOpacityLabel = (value) => {
   const clamped = Math.min(Math.max(value, 0), 1);
-  const formatted = clamped.toFixed(2).replace(/\.?0+$/, '');
-  return formatted || '0';
+  const formatted = clamped.toFixed(2).replace(/\.?0+$/, "");
+  return formatted || "0";
 };
 const formatOpacityToken = (value) => {
-  const percentage = Math.round(Math.min(Math.max(value, 0), 1) * 100);
-  return `opacity-${percentage.toString().padStart(2, '0')}`;
+  const clamped = Math.min(Math.max(value, 0), 1);
+  if (clamped >= 0.999) {
+    return "100";
+  }
+
+  const percentValue = clamped * 100;
+  const roundedPercent = Math.round(percentValue);
+  if (Math.abs(percentValue - roundedPercent) < 0.0001) {
+    return roundedPercent.toString().padStart(2, "0");
+  }
+
+  const precise = Math.round(clamped * 1000) / 1000;
+  let label = precise.toString();
+  if (label.startsWith("0.")) {
+    label = label.replace(/^0\./, ".");
+  }
+  return label;
 };
 
 const normalizeHexNotation = (value) => {
-  const body = value.startsWith('#') ? value.slice(1) : value;
+  const body = value.startsWith("#") ? value.slice(1) : value;
   if (![3, 4, 6, 8].includes(body.length) || !/^[0-9a-f]+$/i.test(body)) {
     return null;
   }
   if (body.length === 3 || body.length === 4) {
     return `#${body
-      .split('')
+      .split("")
       .map((char) => char + char)
-      .join('')}`.toUpperCase();
+      .join("")}`.toUpperCase();
   }
   return `#${body}`.toUpperCase();
 };
@@ -77,7 +104,7 @@ const normalizeHexNotation = (value) => {
 const buildCandidateValues = (rawValue) => {
   const trimmed = rawValue.trim();
   if (!trimmed) {
-    throw new Error('Color value is required');
+    throw new Error("Color value is required");
   }
 
   const candidates = new Set();
@@ -91,21 +118,21 @@ const buildCandidateValues = (rawValue) => {
     candidates.add(trimmed);
   }
 
-  const numericOnly = trimmed.replace(/\s+/g, '');
+  const numericOnly = trimmed.replace(/\s+/g, "");
   if (/^\d+,\d+,\d+(,\d+)?$/.test(numericOnly)) {
-    const fn = numericOnly.split(',').length === 4 ? 'rgba' : 'rgb';
+    const fn = numericOnly.split(",").length === 4 ? "rgba" : "rgb";
     candidates.add(`${fn}(${numericOnly})`);
   }
 
-  const spacedToCsv = trimmed.trim().replace(/\s+/g, ',');
+  const spacedToCsv = trimmed.trim().replace(/\s+/g, ",");
   if (/^\d+(,\d+){2,3}$/.test(spacedToCsv)) {
-    const fn = spacedToCsv.split(',').length === 4 ? 'rgba' : 'rgb';
+    const fn = spacedToCsv.split(",").length === 4 ? "rgba" : "rgb";
     candidates.add(`${fn}(${spacedToCsv})`);
   }
 
   // fallback: attempt as-is and with #
   candidates.add(trimmed);
-  if (!trimmed.startsWith('#')) {
+  if (!trimmed.startsWith("#")) {
     candidates.add(`#${trimmed}`);
   }
 
@@ -115,15 +142,15 @@ const buildCandidateValues = (rawValue) => {
 const toSixDigitHex = (chromaColor) => {
   const [r, g, b] = chromaColor.rgb().map((channel) => Math.round(channel));
   return `#${[r, g, b]
-    .map((channel) => channel.toString(16).padStart(2, '0'))
-    .join('')
+    .map((channel) => channel.toString(16).padStart(2, "0"))
+    .join("")
     .toUpperCase()}`;
 };
 
 const toAlphaHex = (opacity) =>
   Math.round(opacity * 255)
     .toString(16)
-    .padStart(2, '0')
+    .padStart(2, "0")
     .toUpperCase();
 
 const normalizeToHex = (value) => {
@@ -134,7 +161,8 @@ const normalizeToHex = (value) => {
       const hex = toSixDigitHex(chromaColor);
       if (/^#[0-9A-F]{6}$/.test(hex)) {
         const opacity = chromaColor.alpha();
-        const displayHex = opacity < 0.999 ? `${hex}${toAlphaHex(opacity)}` : hex;
+        const displayHex =
+          opacity < 0.999 ? `${hex}${toAlphaHex(opacity)}` : hex;
         return {
           hex,
           opacity,
@@ -145,7 +173,7 @@ const normalizeToHex = (value) => {
       // try next
     }
   }
-  throw new Error('Unable to normalize color to HEX');
+  throw new Error("Unable to normalize color to HEX");
 };
 const findBaseMatch = (targetHex) => {
   const targetValue = parseInt(targetHex.slice(1), 16);
@@ -155,7 +183,9 @@ const findBaseMatch = (targetHex) => {
   if (!match) {
     let cursor = targetValue - 1;
     while (cursor >= 0) {
-      const candidateHex = `#${cursor.toString(16).padStart(6, '0')}`.toUpperCase();
+      const candidateHex = `#${cursor
+        .toString(16)
+        .padStart(6, "0")}`.toUpperCase();
       if (paletteLookup.has(candidateHex)) {
         match = paletteLookup.get(candidateHex);
         matchHex = candidateHex;
@@ -166,8 +196,8 @@ const findBaseMatch = (targetHex) => {
   }
 
   if (!match) {
-    match = { name: 'unknown', hex: '#000000' };
-    matchHex = '#000000';
+    match = { name: "unknown", hex: "#000000" };
+    matchHex = "#000000";
   }
 
   const offset = targetValue - parseInt(matchHex.slice(1), 16);
@@ -182,38 +212,47 @@ const findBaseMatch = (targetHex) => {
 };
 
 const handleSearch = () => {
-  errorMessage.value = '';
-  copyStatus.value = '';
+  errorMessage.value = "";
+  copyStatus.value = "";
 
   try {
-    const { hex: normalizedHex, opacity, displayHex } = normalizeToHex(colorInput.value);
+    const submittedValue = colorInput.value.trim();
+    const {
+      hex: normalizedHex,
+      opacity,
+      displayHex,
+    } = normalizeToHex(submittedValue);
     const opacityLabel = formatOpacityLabel(opacity);
     const baseMatch = findBaseMatch(normalizedHex);
-    const opacitySuffix = opacity < 0.999 ? `-${formatOpacityToken(opacity)}` : '';
+    const opacitySuffix = formatOpacityToken(opacity);
     result.value = {
       ...baseMatch,
       normalizedHex,
       displayHex,
+      displayValue: submittedValue,
       opacity,
       opacityLabel,
-      modifiedName: `${baseMatch.modifiedName}${opacitySuffix}`,
+      modifiedName: `${baseMatch.modifiedName}-${opacitySuffix}`,
     };
   } catch (error) {
     result.value = null;
-    errorMessage.value = error?.message ?? 'Something went wrong while parsing the color';
+    errorMessage.value =
+      error?.message ?? "Something went wrong while parsing the color";
   }
 };
 
 const copyResult = async () => {
   if (!result.value) return;
   try {
-    await navigator.clipboard.writeText(`${result.value.modifiedName} : ${result.value.displayHex}`);
-    copyStatus.value = 'copied';
+    await navigator.clipboard.writeText(
+      `${result.value.modifiedName} : ${result.value.displayValue}`
+    );
+    copyStatus.value = "copied";
     setTimeout(() => {
-      copyStatus.value = '';
+      copyStatus.value = "";
     }, 1500);
   } catch {
-    copyStatus.value = 'failed';
+    copyStatus.value = "failed";
   }
 };
 </script>
@@ -308,7 +347,7 @@ const copyResult = async () => {
   }
 
   .result-value {
-    font-family: 'Courier New', Courier, monospace;
+    font-family: "Courier New", Courier, monospace;
   }
 
   .result-opacity {
