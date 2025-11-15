@@ -1,32 +1,32 @@
 # Radio Component
 
-A customizable radio button component with support for single and multiple selection modes.
+A flexible radio button that supports traditional single-select flows, optional multi-select mode, and toggleable behavior while staying visually consistent with the design system.
 
 ## Overview
 
 The Radio component provides:
-- Traditional radio button functionality
-- Support for both single and multiple selection modes
-- Customizable size and appearance
-- Toggle functionality for deselection
-- Accessible design with proper ARIA attributes
+- Clickable, keyboard-friendly controls for single selection
+- Optional multi-select mode that behaves like checkboxes
+- Toggle support so users can deselect an option by clicking it again
+- Variant-based styling that matches other components
+- Slots for custom icons/labels when you need advanced visuals
 
 ## When to Use
 
 Use the Radio component when you need to:
-- Allow users to select a single option from a list
-- Create custom radio button designs
-- Implement radio button groups
-- Provide a consistent selection experience
+- Collect a single answer from a short list of mutually exclusive options
+- Offer a compact multi-select alternative to checkboxes
+- Present tiered pricing, plan, or status pickers with clear affordances
+- Reuse the same trigger visuals across dropdowns/menus by leveraging the slots
 
 ## Key Features
 
-- **Multiple Sizes**: Choose from xs, sm, md, lg, and xl sizes
-- **Multiple Selection Mode**: Optionally allow multiple selections (checkbox-like behavior)
-- **Toggle Support**: Allow deselection of selected options
-- **Customizable Colors**: Set custom colors for the radio button and label
-- **Disabled & Readonly States**: Support for disabled and readonly modes
-- **Custom Icons**: Use slots to completely customize the radio button appearance
+- **Multiple Sizes** – `xs` through `xl` to match different density requirements.
+- **Variants** – Built-in classes such as `default` and `success` for consistent colors.
+- **Toggle Mode** – Enable `toggle` to let users deselect an already selected value.
+- **Multi-Select** – Set `multiple` on any radio to treat selections as an array while keeping the same UI.
+- **Custom Icons & Labels** – Override via `icon` and `label` slots for advanced visuals (ratings, avatars, etc.).
+- **Disabled & Readonly** – Lock down interaction while preserving layout and state cues.
 
 [API Reference →](./api)
 
