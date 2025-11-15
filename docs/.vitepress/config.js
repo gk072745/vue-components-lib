@@ -111,6 +111,7 @@ export default {
                 { text: "Overview", link: "/components/tooltip/" },
               ],
             },
+            // 💡 Add your component here in sorted order
           ],
         },
         {
@@ -236,6 +237,7 @@ export default {
                 { text: "Overview", link: "/components/timepicker/" },
               ],
             },
+            // 💡 Add your component here in sorted order
           ],
         },
         {
@@ -301,6 +303,7 @@ export default {
                 { text: "Overview", link: "/components/tabs/" },
               ],
             },
+            // 💡 Add your component here in sorted order
           ],
         },
         {
@@ -342,6 +345,7 @@ export default {
                 { text: "Overview", link: "/components/loader/" },
               ],
             },
+            // 💡 Add your component here in sorted order
           ],
         },
         {
@@ -373,6 +377,7 @@ export default {
                 { text: "Overview", link: "/components/verticalAppBar/" },
               ],
             },
+            // 💡 Add your component here in sorted order
           ],
         },
         {
@@ -391,6 +396,7 @@ export default {
                 { text: "Overview", link: "/components/spotlightOverlay/" },
               ],
             },
+            // 💡 Add your component here in sorted order
           ],
         },
         {
@@ -405,7 +411,8 @@ export default {
                 { text: 'Code', link: '/components/chatAgentComponents/code' },
                 { text: 'Demo', link: '/components/chatAgentComponents/demo' }
               ]
-            }
+            },
+            // 💡 Add your component here in sorted order
           ]
         },
         {
@@ -431,6 +438,7 @@ export default {
               text: "Toast Composable",
               link: "/components/composable/toast",
             },
+            // 💡 Add your component here in sorted order
           ],
         },
       ],
