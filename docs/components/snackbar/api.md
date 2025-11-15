@@ -16,7 +16,7 @@ The Snackbar component is controlled through the `useSnackbar` composable which 
 | `removeNotification`| -                                             | Remove the currently displayed notification                                                    |
 | `clearAll`          | -                                             | Alias for removeNotification                                                                  |
 | `success`           | `primaryMessage` (String), `options` (Object) | Show a success notification with convenience method                                            |
-| `error`             | `primaryMessage` (String), `options` (Object) | Show an error notification (persistent by default)                                            |
+| `error`             | `primaryMessage` (String), `options` (Object) | Show an error notification (isPersistent: true by default)                                   |
 | `warning`           | `primaryMessage` (String), `options` (Object) | Show a warning notification with convenience method                                            |
 | `info`              | `primaryMessage` (String), `options` (Object) | Show an info notification with convenience method                                              |
 
@@ -41,6 +41,7 @@ The options object passed to `showSnackbar` has the following structure:
 | `isPersistent`       | Boolean                 | `false`                    | Whether the notification should persist until manually closed                                 |
 | `showCloseButton`    | Boolean                 | `true`                     | Whether to show the close button                                                              |
 | `icon`               | String                  | `null`                     | Custom HTML string for icon (uses default icons if not provided)                             |
+| `position`           | String                  | `config.value.position`    | Override position for this notification (uses global config if not provided)                 |
 
 ### Default Configuration
 
@@ -48,9 +49,9 @@ The composable provides a `config` object for global settings:
 
 | Property              | Type                    | Default                    | Description                                                                                   |
 | ------------------- | ----------------------- | -------------------------- | --------------------------------------------------------------------------------------------- |
-| `position`           | String                  | `'bottom'`                 | Default position for notifications                                                            |
-| `offset`             | Object                  | `{ x: 1, y: 1 }`           | Default offset from position                                                                 |
-| `defaultTimeout`     | Number                  | `4000`                     | Default auto-dismiss timeout                                                                 |
+| `position`           | String                  | `'bottom'`                 | Default position for notifications (can be overridden per-notification)                      |
+| `offset`             | Object                  | `{ x: 1, y: 1 }`           | Default offset from position in rem units                                                    |
+| `defaultTimeout`     | Number                  | `4000`                     | Default auto-dismiss timeout in milliseconds                                                  |
 
 ### Valid Positions
 
@@ -86,9 +87,10 @@ The notification object returned by the composable has the following structure:
 | `showCloseButton`    | Boolean                 | Whether close button is shown                                                                 |
 | `timeout`            | Number                  | Auto-dismiss timeout                                                                          |
 | `isPersistent`       | Boolean                 | Whether notification persists                                                                 |
-| `notificationClass`  | Array                   | CSS classes applied to notification                                                           |
+| `notificationClass`  | Array                   | CSS classes applied to notification (includes type class)                                     |
 | `createdAt`          | Number                  | Timestamp when notification was created                                                       |
 | `timeoutId`          | Number \| null          | Internal timeout ID for auto-dismiss                                                          |
+| `position`           | String                  | Position for this notification (overrides global config if provided)                          |
 
 ## Slots
 
@@ -130,5 +132,5 @@ The component automatically applies position classes:
 
 The Snackbar component depends on:
 - `useSnackbar` composable for state management
-- `uuid` package for generating unique IDs
-- `convertRemToPixels` inject for responsive positioning (optional)
+- Browser's `crypto.randomUUID()` or fallback ID generation
+- `convertRemToPixels` inject for responsive positioning (optional, falls back to computed rem conversion)
