@@ -2,16 +2,15 @@
 
 ## Props
 
-| Prop            | Type    | Default     | Description                                         |
-| --------------- | ------- | ----------- | --------------------------------------------------- |
-| `modelValue`    | Number  | `0`         | v-model binding value for progress                  |
-| `max`           | Number  | `100`       | Maximum value for progress calculation              |
-| `height`        | Number  | `4`         | Height of the progress bar in pixels                |
-| `bgColor`       | String  | `'#e0e0e0'` | Background color of the progress bar                |
-| `color`         | String  | `'#000'`    | Color of the progress indicator                     |
-| `indeterminate` | Boolean | `false`     | Whether to show indeterminate loading animation     |
-| `absolute`      | Boolean | `false`     | Whether to position the progress bar absolutely     |
-| `rounded`       | Boolean | `false`     | Whether to use rounded corners for the progress bar |
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `absolute` | Boolean | `false` | Positions the bar absolutely at the top of its container. |
+| `variant` | String | `'default'` | Applies a themed style (e.g. `default`, `success`). |
+| `height` | Number | `4` | Height of the track in pixels. |
+| `indeterminate` | Boolean | `false` | Shows the looping loading animation instead of a percentage width. |
+| `modelValue` | Number | `0` | Current value used to calculate the filled width (use with `v-model`). |
+| `max` | Number | `100` | Maximum value used to derive the percentage width. |
+| `rounded` | Boolean | `false` | Rounds both the track and the indicator for pill-shaped bars. |
 
 ## Events
 
@@ -46,7 +45,7 @@ const progress = ref(75);
 
 ```vue
 <template>
-  <OLinearProgress indeterminate color="#4a90e2" />
+  <OLinearProgress indeterminate variant="success" />
 </template>
 
 <script setup>
@@ -54,14 +53,12 @@ import { OLinearProgress } from "your-component-library";
 </script>
 ```
 
-#### With Custom Colors and Height
+#### Custom Height & Rounded Track
 
 ```vue
 <template>
   <OLinearProgress
     v-model="progress"
-    color="#4a90e2"
-    bg-color="#e0e0e0"
     :height="8"
     rounded
   />
@@ -75,30 +72,11 @@ const progress = ref(60);
 </script>
 ```
 
-#### Different Heights
-
-```vue
-<template>
-  <div class="progress-group">
-    <OLinearProgress v-model="progress" :height="2" />
-    <OLinearProgress v-model="progress" :height="4" />
-    <OLinearProgress v-model="progress" :height="8" />
-  </div>
-</template>
-
-<script setup>
-import { ref } from "vue";
-import { OLinearProgress } from "your-component-library";
-
-const progress = ref(75);
-</script>
-```
-
 #### With Custom Max Value
 
 ```vue
 <template>
-  <OLinearProgress v-model="progress" :max="200" color="#4a90e2" show-value />
+  <OLinearProgress v-model="progress" :max="200" variant="success" />
 </template>
 
 <script setup>
@@ -114,7 +92,7 @@ const progress = ref(150);
 ```vue
 <template>
   <div class="container">
-    <OLinearProgress v-model="progress" absolute color="#4a90e2" />
+    <OLinearProgress v-model="progress" absolute />
     <!-- Other content -->
   </div>
 </template>

@@ -1,6 +1,6 @@
 <script setup>
 // Import necessary Vue features
-import { ref, useAttrs } from 'vue';
+import { ref, useAttrs, watch } from 'vue';
 
 // Define emitted events for the component
 const emit = defineEmits([
@@ -79,6 +79,14 @@ const internalType = ref(props.type);
 const focused = ref(false);
 const error = ref(false);
 const errorMessage = ref('');
+
+// Watch for changes to modelValue or value, and set initial internal value
+watch(
+  () => props.modelValue ?? props.value ?? '',
+  (newVal) => {
+    internalValue.value = newVal;
+  }
+);
 
 // Validation function to check input value against rules
 const validate = () => {
@@ -232,7 +240,10 @@ const handleStringRule = (rule, value, condition) => {
 
     case 'number':
       const numValue = Number(value); // Convert string to number
-      return !isNaN(numValue) && value.trim().length > 0; // Check if valid number
+      return (
+        !isNaN(numValue) &&
+        (typeof value === 'string' ? value.trim().length > 0 : value !== null && value !== undefined && value !== '')
+      ); // Check if valid number
 
     case 'minValue':
       const minValue = condition; // Example min value
@@ -249,7 +260,8 @@ const handleStringRule = (rule, value, condition) => {
       return phonePattern.test(value); // Validate phone format
 
     case 'url':
-      const urlPattern = /^(https?:\/\/)?([a-z0-9-]+\.)+[a-z0-9]{2,}(\/[^\s]*)?$/; // URL regex
+      // Strict URL validation that only allows http/https protocols
+      const urlPattern = /^(https?:\/\/)([a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,}(\/[-a-zA-Z0-9()@:%_\+.~#?&//=]*)?$/;
       return urlPattern.test(value); // Validate URL format
 
     default:
@@ -348,7 +360,7 @@ defineExpose({
       @dragover.prevent="triggerEvent('parent:dragover', $event)"
       @dragleave.prevent="triggerEvent('parent:dragleave', $event)"
       @drop.prevent="triggerEvent('parent:drop', $event)"
-      @paste.prevent="triggerEvent('parent:paste', $event)"
+      @paste="triggerEvent('parent:paste', $event)"
     >
       <div v-if="prependInner" class="prepend-inner-wrapper">
         <slot name="prepend-inner" :props="{ click: handlePrependInnerClick }">
@@ -645,7 +657,6 @@ defineExpose({
       pointer-events: none; /* Disable pointer events for child elements */
     }
 
-    
     .input-wrapper {
       .input-field-wrapper {
         .label.floating {
@@ -870,8 +881,8 @@ defineExpose({
 
     /* Append inner button styles */
     .append-inner-wrapper {
-      width: 1.5rem; /* Fixed width */
-      height: 1.5rem; /* Fixed height */
+      min-width: 1.5rem; /* Fixed width */
+      min-height: 1.5rem; /* Fixed height */
       margin-inline-start: 0.375rem; /* Margin to the left */
       overflow: hidden; /* Hide overflow */
       grid-area: append-inner; /* Assign to grid area */

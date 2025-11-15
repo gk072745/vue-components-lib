@@ -35,17 +35,9 @@ const props = defineProps({
     type: Number,
     default: 0.1,
   },
-  color: {
+  variant: {
     type: String,
-    default: 'black',
-  },
-  thumbColor: {
-    type: String,
-    default: 'black',
-  },
-  trackColor: {
-    type: String,
-    default: 'grey',
+    default: 'default',
   },
   label: {
     type: String,
@@ -182,8 +174,7 @@ onBeforeUnmount(() => stopDrag());
       @mousedown="startDrag"
       @touchstart.prevent="startDrag"
       @keydown="onKeydown"
-      :class="{ disabled, readonly }"
-      :style="{ '--track-color': trackColor }"
+      :class="[variant, { disabled, readonly }]"
       role="slider"
       :aria-valuemin="min"
       :aria-valuemax="max"
@@ -193,10 +184,10 @@ onBeforeUnmount(() => stopDrag());
       @focus="isFocused = true"
       @blur="isFocused = false"
     >
-      <div class="slider-filled" :style="{ width: fillPercent + '%', backgroundColor: color }" />
+      <div class="slider-filled" :style="{ width: fillPercent + '%' }" />
       <div
         class="slider-thumb"
-        :style="{ left: fillPercent + '%', backgroundColor: thumbColor }"
+        :style="{ left: fillPercent + '%' }"
         @mousedown.stop.prevent="startDrag"
         @touchstart.stop.prevent="startDrag"
       />
@@ -225,7 +216,6 @@ onBeforeUnmount(() => stopDrag());
   .slider-track {
     position: relative;
     height: 0.375rem;
-    background-color: var(--track-color, grey);
     border-radius: 0.25rem;
     cursor: pointer;
     user-select: none;
@@ -283,6 +273,27 @@ onBeforeUnmount(() => stopDrag());
         background: #333;
         transform: rotate(45deg) translate(-50%, -50%);
       }
+    }
+  }
+
+  // Variants
+  .slider-track.default {
+    background-color: #e0e0e0;
+    .slider-filled {
+      background-color: #000;
+    }
+    .slider-thumb {
+      background-color: #000;
+    }
+  }
+
+  .slider-track.success {
+    background-color: #e0e0e0;
+    .slider-filled {
+      background-color: #22c55e;
+    }
+    .slider-thumb {
+      background-color: #22c55e;
     }
   }
 }

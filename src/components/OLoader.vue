@@ -8,17 +8,9 @@ const props = defineProps({
     type: Number,
     default: 4,
   },
-  bgColor: {
+  variant: {
     type: String,
-    default: "rgba(255, 255, 255, 0.75)",
-  },
-  fillColor: {
-    type: String,
-    default: "#000",
-  },
-  emptyColor: {
-    type: String,
-    default: "#e0e0e0",
+    default: 'default',
   },
   isLocalLoader: {
     type: Boolean,
@@ -26,21 +18,13 @@ const props = defineProps({
   },
   src: {
     type: String,
-    default: "",
+    default: '',
   },
 });
 </script>
 
 <template>
-  <div
-    class="loader-wrapper"
-    :class="{ 'local-loader': isLocalLoader }"
-    :style="{
-      backgroundColor: bgColor,
-      '--loader-fill-color': fillColor,
-      '--loader-empty-color': emptyColor,
-    }"
-  >
+  <div class="loader-wrapper" :class="[variant, { 'local-loader': isLocalLoader }]">
     <slot>
       <img
         v-if="src"
@@ -52,30 +36,9 @@ const props = defineProps({
           height: size + 'px',
         }"
       />
-      <svg
-        v-else
-        class="indeterminate-loader"
-        :width="size"
-        :height="size"
-        viewBox="25 25 50 50"
-      >
-        <circle
-          class="track"
-          cx="50"
-          cy="50"
-          r="20"
-          fill="none"
-          :stroke-width="width"
-        />
-        <circle
-          class="arc"
-          cx="50"
-          cy="50"
-          r="20"
-          fill="none"
-          :stroke-width="width"
-          stroke-linecap="round"
-        />
+      <svg v-else class="indeterminate-loader" :width="size" :height="size" viewBox="25 25 50 50">
+        <circle class="track" cx="50" cy="50" r="20" fill="none" :stroke-width="width" />
+        <circle class="arc" cx="50" cy="50" r="20" fill="none" :stroke-width="width" stroke-linecap="round" />
       </svg>
     </slot>
   </div>
@@ -98,8 +61,6 @@ const props = defineProps({
   pointer-events: all;
   user-select: none;
   cursor: default;
-  --loader-fill-color: #000;
-  --loader-empty-color: #e0e0e0;
 
   &.local-loader {
     position: relative;
@@ -124,6 +85,19 @@ const props = defineProps({
 
   .custom-loader-img {
     display: block;
+  }
+
+  // Variants
+  &.default {
+    background-color: rgba(255, 255, 255, 0.75);
+    --loader-fill-color: #000;
+    --loader-empty-color: #e0e0e0;
+  }
+
+  &.success {
+    background-color: rgba(255, 255, 255, 0.75);
+    --loader-fill-color: #22c55e;
+    --loader-empty-color: #e0e0e0;
   }
 }
 

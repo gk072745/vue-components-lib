@@ -29,14 +29,15 @@ Use the Snackbar component when you need to:
 ## Key Features
 
 - **Multiple Types**: Support for success, error, warning, and info notifications
-- **Flexible Positioning**: 6 different positions (top, bottom, left, right, top-left, top-right, bottom-left, bottom-right)
+- **Flexible Positioning**: 6 different positions (top-left, top, top-right, bottom-left, bottom, bottom-right)
 - **Custom Content**: Primary and secondary messages with optional icons
-- **Auto-dismiss**: Configurable timeout for automatic removal
-- **Manual Control**: Close button and programmatic control
+- **Auto-dismiss**: Configurable timeout for automatic removal (errors are persistent by default)
+- **Manual Control**: Close button and programmatic control via composable methods
 - **Responsive Design**: Adapts to different screen sizes
 - **Accessibility**: ARIA labels and keyboard navigation
 - **Customizable Styling**: Type-specific colors and themes
-- **Composable Integration**: Works with useSnackbar composable
+- **Composable Integration**: Works with `useSnackbar` composable for state management
+- **Per-Notification Position**: Override global position settings per notification
 
 [API Reference →](./api)
 

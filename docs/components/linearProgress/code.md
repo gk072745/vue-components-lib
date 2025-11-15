@@ -10,20 +10,16 @@ This component requires:
 
 ```vue
 <script setup>
-import { computed } from "vue";
+import { computed } from 'vue';
 
 const props = defineProps({
   absolute: {
     type: Boolean,
     default: false,
   },
-  bgColor: {
+  variant: {
     type: String,
-    default: "#e0e0e0",
-  },
-  color: {
-    type: String,
-    default: "#000",
+    default: 'default',
   },
   height: {
     type: Number,
@@ -47,9 +43,7 @@ const props = defineProps({
   },
 });
 
-const percentage = computed(() =>
-  Math.min(100, Math.max(0, (props.modelValue / props.max) * 100))
-);
+const percentage = computed(() => Math.min(100, Math.max(0, (props.modelValue / props.max) * 100)));
 </script>
 
 <template>
@@ -59,10 +53,10 @@ const percentage = computed(() =>
       absolute,
       rounded,
       indeterminate,
+      [variant]: true,
     }"
     :style="{
       height: `${height}px`,
-      backgroundColor: bgColor,
     }"
   >
     <div
@@ -70,7 +64,6 @@ const percentage = computed(() =>
       :class="{ 'indeterminate-bar': indeterminate }"
       :style="{
         width: indeterminate ? '40%' : percentage + '%',
-        backgroundColor: color,
       }"
     />
   </div>
@@ -110,6 +103,21 @@ const percentage = computed(() =>
 
   &.indeterminate .linear-progress-bar {
     transition: none;
+  }
+
+  // Variants
+  &.default {
+    background-color: #e0e0e0;
+    .linear-progress-bar {
+      background-color: #000000;
+    }
+  }
+
+  &.success {
+    background-color: #e0e0e0;
+    .linear-progress-bar {
+      background-color: #22c55e;
+    }
   }
 }
 

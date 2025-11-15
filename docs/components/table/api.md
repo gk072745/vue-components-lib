@@ -14,6 +14,8 @@
 | `totalItems`       | Number  | `0`                               | Total number of items for pagination                                                        |
 | `async`            | Boolean | `false`                           | If true, all user actions (sort, pagination) will be emitted instead of handled internally |
 | `isAlternateRowColored` | Boolean | `false`                      | Enables alternating row background colors                                                  |
+| `isAlternateColumnColored` | Boolean | `false`                      | Enables alternating column background colors                                              |
+| `defaultCellWidth` | String  | `'1fr'`                          | Default width for table cells (used when header doesn't specify width)                     |
 
 ## Header Object Structure
 
@@ -23,9 +25,11 @@ Each header object in the `headers` array should have the following structure:
 | --------------- | -------- | -------- | --------------------------------------------------------------------------------------------- |
 | `text`          | String   | Yes      | Display text for the header                                                                   |
 | `key`           | String   | Yes      | Key that matches the data object properties                                                  |
-| `classes`       | String   | No       | CSS classes to apply to cells in this column                                                |
-| `headerClasses` | String   | No       | CSS classes to apply to the header cell                                                     |
+| `classes`       | String   | No       | CSS classes to apply to cells in this column (e.g., 'center', 'right-align', 'left-align') |
+| `headerClasses` | String   | No       | CSS classes to apply to the header cell (e.g., 'center', 'right-align', 'left-align')       |
 | `sortable`      | Boolean  | No       | Whether this column can be sorted                                                            |
+| `width`         | String   | No       | Custom width for the column (e.g., '200px', '2fr'). Uses `defaultCellWidth` if not provided |
+| `enableCopy`    | Boolean  | No       | Enables copy to clipboard functionality for cells in this column                             |
 | `domFunc`       | Function | No       | Function to transform the cell value before display                                         |
 
 ## Events
@@ -74,12 +78,15 @@ The component uses the following CSS classes that can be customized:
 | -------------------- | ---------------------------------------------- |
 | `.table-wrapper`     | Main container for the table                   |
 | `.hover-enabled`     | Applied to rows when hover is enabled          |
-| `.alternate-row-colored` | Applied to rows when alternate coloring is enabled |
+| `.alternate-row-colored` | Applied to rows when alternate row coloring is enabled |
+| `.alternate-column-colored` | Applied to rows when alternate column coloring is enabled |
 | `.sortable`          | Applied to sortable header cells               |
 | `.sorted-asc`        | Applied to ascending sorted column             |
 | `.sorted-desc`       | Applied to descending sorted column            |
-| `.center`            | Centers text alignment                         |
-| `.right`             | Right-aligns text                              |
+| `.left-align`        | Left-aligns text                               |
+| `.center-align`      | Centers text alignment                         |
+| `.right-align`       | Right-aligns text                              |
+| `.copy-enabled`      | Applied to cells when copy functionality is enabled |
 | `.pagination`        | Pagination container                           |
 | `.pagination-button` | Pagination navigation buttons                  |
 | `.page-info`         | Page information display                       |
@@ -118,54 +125,6 @@ Pagination works in two modes:
 The Table component depends on:
 - `OScrollObserver` component for infinite scroll functionality
 - Vue 3 with Composition API
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `headers` | Array | `[]` | Array of header objects that define the table columns |
-| `tableData` | Array | `[]` | Array of data objects to be displayed in the table |
-| `enableHover` | Boolean | `true` | Enables or disables the hover effect on table rows |
-| `enableInfiniteScroll` | Boolean | `true` | Enables or disables the infinite scroll functionality |
-| `enablePagination` | Boolean | `false` | Enables or disables pagination |
-| `itemsPerPage` | Number | `10` | Number of items per page when pagination is enabled |
-| `currentPage` | Number | `1` | Current page number when pagination is enabled |
-| `totalItems` | Number | `0` | Total number of items for pagination |
-| `async` | Boolean | `false` | If true, all user actions (sort, pagination) will be emitted |
-| `isAlternateRowColored` | Boolean | `false` | Enables alternate row coloring |
-| `isAlternateColumnColored` | Boolean | `false` | Enables alternate column coloring |
-| `defaultCellWidth` | String | `"1fr"` | Default width for table cells |
-
-### Header Object Properties
-
-Each header object in the `headers` array can have the following properties:
-
-| Property | Type | Description |
-|----------|------|-------------|
-| `text` | String | The display text for the header |
-| `key` | String | The key to match with data objects |
-| `classes` | String | CSS classes to apply to cells in this column |
-| `headerClasses` | String | CSS classes to apply to the header cell |
-| `sortable` | Boolean | Whether the column can be sorted |
-| `width` | String | Custom width for the column (e.g., "200px", "2fr") |
-| `enableCopy` | Boolean | Enables copy to clipboard functionality for cells in this column |
-| `domFunc` | Function | Optional function to transform cell data before display |
-| `sortable` | Boolean | Whether the column can be sorted |
-
-## Events
-
-| Event | Payload | Description |
-|-------|---------|-------------|
-| `cellClicked` | `(rowData, cell)` | Emitted when a cell is clicked |
-| `scrolledToEndInTable` | - | Emitted when the user scrolls to the bottom of the table |
-| `onTableCellKeyDown` | `(event, rowData, cell)` | Emitted when a key is pressed while a cell has focus |
-| `onTableCellBlur` | `(rowData, cell)` | Emitted when a cell loses focus |
-| `onSort` | `{ key, direction }` | Emitted when a sortable header is clicked (only when `async: true`) |
-| `onPageChange` | `page` | Emitted when pagination page changes (only when `async: true`) |
-
-## Slots
-
-| Slot | Props | Description |
-|------|-------|-------------|
-| `cell-[key]` | `{ rowData, cell, tableCellClicked }` | Custom content for cells in the column with the specified key |
-| `header-[key]` | `{ cell }` | Custom content for the header with the specified key |
 
 ### Example Usage
 

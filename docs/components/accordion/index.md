@@ -5,6 +5,7 @@ A simple and customizable accordion component for collapsible content sections.
 ## Overview
 
 The Accordion component provides:
+
 - Collapsible content sections with toggle functionality
 - Customizable header text
 - Animated dropdown icon indicating open/closed state
@@ -13,6 +14,7 @@ The Accordion component provides:
 ## When to Use
 
 Use the Accordion component when you need to:
+
 - Organize content into collapsible sections
 - Save vertical space in your UI
 - Group related information that doesn't need to be visible all at once

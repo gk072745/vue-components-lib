@@ -25,12 +25,20 @@ The PopOver component includes:
 ## Full Component Code
 
 ```vue
+<script setup>
+import { usePopup } from '@/composables/usePopupComposable.js';
+
+const { popup, closePopup, handleOverlayClick, handleFooterClick } = usePopup();
+
+// Handle component updates (for dynamic components)
+const handleComponentUpdate = (data) => {
+  // You can emit this data or handle it as needed
+  console.log('Component updated:', data);
+};
+</script>
+
 <template>
-  <div 
-    v-if="popup" 
-    class="default-pop-over-styles" 
-    @click.stop="handleOverlayClick($event, 'overlayClick')"
-  >
+  <div v-if="popup" class="default-pop-over-styles" @click.stop="handleOverlayClick($event, 'overlayClick')">
     <div class="popup-body" :class="popup.customClass" @click.stop>
       <slot name="header">
         <div class="popup-header">
@@ -38,13 +46,7 @@ The PopOver component includes:
             {{ popup.title }}
           </div>
           <div v-if="popup.showCloseIcon" class="icon-wrapper close-icon" @click="closePopup">
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 20 20"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path
                 d="M5 15L15 5M5 5L15 15"
                 stroke="#6B7280"
@@ -56,38 +58,28 @@ The PopOver component includes:
           </div>
         </div>
       </slot>
-      
+
       <div class="popup-content-container">
         <slot name="main">
           <!-- Content slot -->
           <div v-if="popup.content" class="popup-content">
             {{ popup.content }}
           </div>
-          
+
           <!-- Dynamic component slot -->
-          <component 
-            v-if="popup.component" 
-            :is="popup.component" 
+          <component
+            v-if="popup.component"
+            :is="popup.component"
             v-bind="popup.componentProps"
             @update="handleComponentUpdate"
           />
         </slot>
-        
+
         <slot name="footer">
-          <div
-            class="popup-actions"
-            v-if="popup.buttonConfig && popup.buttonConfig.length"
-            @click="handleFooterClick"
-          >
+          <div class="popup-actions" v-if="popup.buttonConfig && popup.buttonConfig.length" @click="handleFooterClick">
             <div v-if="popup.showMandatoryFieldsError" class="error-foot">
               <div class="error-icon-svg">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="14"
-                  height="14"
-                  viewBox="0 0 14 14"
-                  fill="none"
-                >
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none">
                   <path
                     fill-rule="evenodd"
                     clip-rule="evenodd"
@@ -106,7 +98,7 @@ The PopOver component includes:
               @click="button.action(button)"
             >
               <div v-if="button.icon" class="icon-wrapper">
-                <img :src="button.icon"/>
+                <img :src="button.icon" />
               </div>
               <div v-if="button.buttonText" class="">
                 {{ button.buttonText }}
@@ -120,18 +112,6 @@ The PopOver component includes:
   </div>
 </template>
 
-<script setup>
-import { usePopup } from '../../composables/usePopupComposable';
-
-const { popup, closePopup, handleOverlayClick, handleFooterClick } = usePopup();
-
-// Handle component updates (for dynamic components)
-const handleComponentUpdate = (data) => {
-  // You can emit this data or handle it as needed
-  console.log('Component updated:', data);
-};
-</script>
-
 <style lang="scss" scoped>
 .close-icon {
   cursor: pointer;
@@ -143,7 +123,7 @@ const handleComponentUpdate = (data) => {
   position: fixed;
   top: 0;
   left: 0;
-  background: rgba(52, 52, 52, 0.40);
+  background: rgba(52, 52, 52, 0.4);
   backdrop-filter: blur(10px);
   height: 100%;
   width: 100%;
@@ -160,7 +140,7 @@ const handleComponentUpdate = (data) => {
     flex-direction: column;
     align-items: flex-start;
     border-radius: 10px;
-    background: #FFF;
+    background: #fff;
     box-shadow: 0px 1px 30px 0px rgba(0, 0, 0, 0.05);
     max-width: 90vw;
     max-height: 90vh;
@@ -168,12 +148,12 @@ const handleComponentUpdate = (data) => {
 
     .popup-header {
       display: flex;
-      padding: .5rem 1.5rem;
+      padding: 0.5rem 1.5rem;
       justify-content: space-between;
       align-items: center;
       align-self: stretch;
       border-radius: 10px 10px 0px 0px;
-      
+
       .title {
         color: #000;
         font-size: 1.25rem;
@@ -182,20 +162,20 @@ const handleComponentUpdate = (data) => {
         line-height: normal;
       }
     }
-    
+
     .popup-content-container {
       width: 100%;
       display: flex;
       padding: 0px 1.5rem;
       flex-direction: column;
       gap: 1rem;
-      
+
       .popup-content {
         color: #374151;
         font-size: 0.875rem;
         line-height: 1.5;
       }
-      
+
       .popup-actions {
         display: flex;
         justify-content: flex-end;
@@ -206,16 +186,16 @@ const handleComponentUpdate = (data) => {
 
         .popup-button {
           display: flex;
-          padding: .65rem 1rem;
+          padding: 0.65rem 1rem;
           justify-content: center;
           align-items: center;
           border-radius: 10px;
-          border: 1px solid #6B7280;
-          background: #FFF;
+          border: 1px solid #6b7280;
+          background: #fff;
           box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.05);
           color: #000;
           text-align: center;
-          font-size: .875rem;
+          font-size: 0.875rem;
           font-weight: 700;
           cursor: pointer;
           transition: all 0.2s ease;
@@ -228,40 +208,40 @@ const handleComponentUpdate = (data) => {
         }
 
         .primary-button {
-          background: #FFC500;
-          border-color: #FFC500;
-          
+          background: #ffc500;
+          border-color: #ffc500;
+
           &:hover:not(.disabled) {
-            background: #FFE41B;
+            background: #ffe41b;
           }
         }
 
         .primary-button-v2 {
-          background: #FFC500;
+          background: #ffc500;
           border: none;
-          
+
           &:hover:not(.disabled) {
-            background: #FFE41B;
+            background: #ffe41b;
           }
         }
 
         .secondary-button-v2 {
-          border: 1px solid #E5E7EB;
-          
+          border: 1px solid #e5e7eb;
+
           &:hover:not(.disabled) {
-            color: #4B5563;
-            background: #F9FAFB;
+            color: #4b5563;
+            background: #f9fafb;
           }
         }
 
         .secondary-button-v3 {
-          color: #6B7280;
+          color: #6b7280;
           border: none;
           padding-left: 0;
           padding-right: 0;
           box-shadow: none;
           background: transparent;
-          
+
           &:hover:not(.disabled) {
             color: #374151;
           }
@@ -286,7 +266,7 @@ const handleComponentUpdate = (data) => {
   font-weight: 500;
   height: 2.25rem;
   gap: 0.25rem;
-  
+
   .error-icon-svg {
     width: 0.875rem;
     height: 0.875rem;
@@ -310,218 +290,20 @@ const handleComponentUpdate = (data) => {
 }
 
 .spinning-loader {
-  width: .625rem;
+  width: 0.625rem;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: 
-    radial-gradient(farthest-side,#3246D2 94%,#0000) top/3px 3px no-repeat,
-    conic-gradient(#0000 30%,#3246D2);
-  -webkit-mask: radial-gradient(farthest-side,#0000 calc(100% - 3px),#000 0);
+  background:
+    radial-gradient(farthest-side, #3246d2 94%, #0000) top/3px 3px no-repeat,
+    conic-gradient(#0000 30%, #3246d2);
+  -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 3px), #000 0);
   animation: l13 1s infinite linear;
 }
 
-@keyframes l13{ 
-  100%{transform: rotate(1turn)}
+@keyframes l13 {
+  100% {
+    transform: rotate(1turn);
+  }
 }
 </style>
-```
-
-
-## usePopup Composable
-```js
-import { ref, computed } from 'vue'
-import { v4 as uuidv4 } from 'uuid'
-
-// Global state for popup
-const popup = ref(null)
-const config = ref({
-  closeOnOverlayClick: true,
-  showCloseIcon: true,
-  enableAnimation: true
-})
-
-export function usePopup() {
-  // Generate unique ID for each popup
-  const generateId = () => uuidv4()
-
-  // Show popup
-  const showPopup = (options) => {
-    const {
-      title = '',
-      content = '',
-      component = null,
-      componentProps = {},
-      buttonConfig = [],
-      showCloseIcon = config.value.showCloseIcon,
-      closeOnOverlayClick = config.value.closeOnOverlayClick,
-      showMandatoryFieldsError = false,
-      showMandatoryFieldsErrorMsg = 'Please fill mandatory fields',
-      customClass = '',
-      onClose = null,
-      onFooterClick = null
-    } = options
-
-    // Create popup object
-    const newPopup = {
-      id: generateId(),
-      title,
-      content,
-      component,
-      componentProps,
-      buttonConfig,
-      showCloseIcon,
-      closeOnOverlayClick,
-      showMandatoryFieldsError,
-      showMandatoryFieldsErrorMsg,
-      customClass,
-      onClose,
-      onFooterClick,
-      createdAt: Date.now()
-    }
-
-    // Set the popup (replaces any existing popup)
-    popup.value = newPopup
-
-    return newPopup
-  }
-
-  // Close popup
-  const closePopup = (reason = 'manual') => {
-    if (popup.value?.onClose) {
-      popup.value.onClose(reason)
-    }
-    popup.value = null
-  }
-
-  // Convenience methods for common popup types
-  const confirm = (title, content, options = {}) => {
-    const defaultButtons = [
-      {
-        buttonText: 'Cancel',
-        classNames: ['secondary-button-v2'],
-        action: () => {
-          closePopup('cancel')
-          options.onCancel?.()
-        }
-      },
-      {
-        buttonText: 'Confirm',
-        classNames: ['primary-button'],
-        action: () => {
-          closePopup('confirm')
-          options.onConfirm?.()
-        }
-      }
-    ]
-
-    return showPopup({
-      title,
-      content,
-      buttonConfig: options.buttonConfig || defaultButtons,
-      showCloseIcon: options.showCloseIcon ?? true,
-      ...options
-    })
-  }
-
-  const alert = (title, content, options = {}) => {
-    const defaultButtons = [
-      {
-        buttonText: 'OK',
-        classNames: ['primary-button'],
-        action: () => {
-          closePopup('ok')
-          options.onOk?.()
-        }
-      }
-    ]
-
-    return showPopup({
-      title,
-      content,
-      buttonConfig: options.buttonConfig || defaultButtons,
-      showCloseIcon: options.showCloseIcon ?? true,
-      ...options
-    })
-  }
-
-  const prompt = (title, content, options = {}) => {
-    return showPopup({
-      title,
-      content,
-      component: 'PromptInput', // You can create this component
-      componentProps: options.componentProps || {},
-      buttonConfig: options.buttonConfig || [],
-      showCloseIcon: options.showCloseIcon ?? true,
-      ...options
-    })
-  }
-
-  const custom = (component, props = {}, options = {}) => {
-    return showPopup({
-      title: options.title || '',
-      component,
-      componentProps: props,
-      buttonConfig: options.buttonConfig || [],
-      showCloseIcon: options.showCloseIcon ?? false,
-      ...options
-    })
-  }
-
-  // Configuration methods
-  const setCloseOnOverlayClick = (value) => {
-    config.value.closeOnOverlayClick = value
-  }
-
-  const setShowCloseIcon = (value) => {
-    config.value.showCloseIcon = value
-  }
-
-  const setEnableAnimation = (value) => {
-    config.value.enableAnimation = value
-  }
-
-  // Handle overlay click
-  const handleOverlayClick = (event, reason = 'overlayClick') => {
-    if (popup.value?.closeOnOverlayClick) {
-      closePopup(reason)
-    }
-  }
-
-  // Handle footer click
-  const handleFooterClick = (event) => {
-    if (popup.value?.onFooterClick) {
-      popup.value.onFooterClick(event)
-    }
-  }
-
-  // Computed properties
-  const isPopupOpen = computed(() => popup.value !== null)
-  const currentPopup = computed(() => popup.value)
-
-  return {
-    // State
-    popup: currentPopup,
-    config: computed(() => config.value),
-
-    // Computed
-    isPopupOpen,
-
-    // Methods
-    showPopup,
-    closePopup,
-    handleOverlayClick,
-    handleFooterClick,
-
-    // Convenience methods
-    confirm,
-    alert,
-    prompt,
-    custom,
-
-    // Configuration
-    setCloseOnOverlayClick,
-    setShowCloseIcon,
-    setEnableAnimation
-  }
-}
 ``` 

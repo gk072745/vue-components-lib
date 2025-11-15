@@ -35,17 +35,9 @@ const props = defineProps({
     type: Number,
     default: 0.1,
   },
-  color: {
+  variant: {
     type: String,
-    default: 'black',
-  },
-  thumbColor: {
-    type: String,
-    default: 'black',
-  },
-  trackColor: {
-    type: String,
-    default: 'grey',
+    default: 'default',
   },
   label: {
     type: String,
@@ -240,8 +232,7 @@ onBeforeUnmount(() => stopDrag());
       @mousedown="handleTrackClick"
       @touchstart.prevent="handleTrackClick"
       @keydown="onKeydown"
-      :class="{ disabled, readonly }"
-      :style="{ '--track-color': trackColor }"
+      :class="[variant, { disabled, readonly }]"
       role="slider"
       :aria-valuemin="min"
       :aria-valuemax="max"
@@ -256,18 +247,17 @@ onBeforeUnmount(() => stopDrag());
         :style="{
           left: fillPercent.min + '%',
           width: fillPercent.max - fillPercent.min + '%',
-          backgroundColor: color,
         }"
       />
       <div
         class="slider-thumb min-thumb"
-        :style="{ left: fillPercent.min + '%', backgroundColor: thumbColor }"
+        :style="{ left: fillPercent.min + '%' }"
         @mousedown.stop.prevent="startDrag($event, 'min')"
         @touchstart.stop.prevent="startDrag($event, 'min')"
       />
       <div
         class="slider-thumb max-thumb"
-        :style="{ left: fillPercent.max + '%', backgroundColor: thumbColor }"
+        :style="{ left: fillPercent.max + '%' }"
         @mousedown.stop.prevent="startDrag($event, 'max')"
         @touchstart.stop.prevent="startDrag($event, 'max')"
       />
@@ -299,7 +289,6 @@ onBeforeUnmount(() => stopDrag());
   .slider-track {
     position: relative;
     height: 0.375rem;
-    background-color: var(--track-color, grey);
     border-radius: 0.25rem;
     cursor: pointer;
     user-select: none;
@@ -357,6 +346,27 @@ onBeforeUnmount(() => stopDrag());
         background: #333;
         transform: rotate(45deg) translate(-50%, -50%);
       }
+    }
+  }
+
+  // Variants
+  .slider-track.default {
+    background-color: #e0e0e0;
+    .slider-filled {
+      background-color: #000;
+    }
+    .slider-thumb {
+      background-color: #000;
+    }
+  }
+
+  .slider-track.success {
+    background-color: #e0e0e0;
+    .slider-filled {
+      background-color: #22c55e;
+    }
+    .slider-thumb {
+      background-color: #22c55e;
     }
   }
 }

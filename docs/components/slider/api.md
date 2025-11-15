@@ -9,13 +9,11 @@
 | `disabled`          | Boolean        | `false`   | Disables the slider                                                   |
 | `readonly`          | Boolean        | `false`   | Makes the slider read-only                                            |
 | `step`              | Number         | `0.1`     | Step increment/decrement value                                        |
-| `color`             | String         | `'black'` | Color of the filled track                                             |
-| `thumbColor`        | String         | `'black'` | Color of the slider thumb                                             |
-| `trackColor`        | String         | `'grey'`  | Color of the unfilled track                                           |
-| `label`             | String         | `'asdf'`  | Label text for the slider                                             |
+| `variant`           | String         | `'default'` | Visual variant class (e.g. `'default'`, `'success'`)                 |
+| `label`             | String         | `''`      | Label text for the slider                                             |
 | `min`               | Number         | `0`       | Minimum value of the slider                                           |
 | `max`               | Number         | `100`     | Maximum value of the slider                                           |
-| `thumbLabel`        | String/Boolean | `false`    | Controls thumb label visibility. Options: `'always'`, `true`, `false` |
+| `thumbLabel`        | String/Boolean | `false`   | Controls thumb label visibility. Options: `'always'`, `true` (show on drag/focus), `false` |
 | `thumbLabelClasses` | Array          | `[]`      | Additional CSS classes for the thumb label                            |
 | `labelClasses`      | Array          | `[]`      | Additional CSS classes for the main label                             |
 
@@ -62,8 +60,7 @@ The slider supports the following keyboard interactions:
     :min="0"
     :max="100"
     :step="1"
-    color="#4a90e2"
-    thumbColor="#4a90e2"
+    variant="default"
   />
 </template>
 
@@ -125,18 +122,17 @@ const value = ref(50);
 </script>
 ```
 
-### Custom Colors and Thumb Label
+### Variant and Thumb Label
 
 ```vue
 <template>
   <OSlider
     v-model="value"
-    label="Custom Colors"
-    color="#e24a4a"
-    thumbColor="#e24a4a"
-    trackColor="#f5f5f5"
+    label="Success Variant"
+    variant="success"
     thumbLabel="always"
-    :thumbLabelClasses="['custom-thumb-label']"
+    :min="0"
+    :max="100"
   />
 </template>
 
@@ -146,10 +142,4 @@ import { OSlider } from "your-component-library";
 
 const value = ref(50);
 </script>
-
-<style>
-.custom-thumb-label {
-  background: #e24a4a !important;
-}
-</style>
 ```

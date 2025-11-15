@@ -9,13 +9,11 @@
 | `disabled`          | Boolean        | `false`   | Disables the range input                                                                    |
 | `readonly`          | Boolean        | `false`   | Makes the range input read-only                                                             |
 | `step`              | Number         | `0.1`     | Step increment for the range values                                                         |
-| `color`             | String         | `'black'` | Color of the filled track area                                                              |
-| `thumbColor`        | String         | `'black'` | Color of the thumb handles                                                                  |
-| `trackColor`        | String         | `'grey'`  | Color of the track background                                                               |
+| `variant`           | String         | `'default'` | Visual variant class (e.g. `'default'`, `'success'`)                                       |
 | `label`             | String         | `''`      | Label text for the range input                                                              |
 | `min`               | Number         | `0`       | Minimum value of the range                                                                  |
 | `max`               | Number         | `100`     | Maximum value of the range                                                                  |
-| `thumbLabel`        | String/Boolean | `false`   | Controls thumb label visibility. Options: `'always'`, `true` (show on hover/focus), `false` |
+| `thumbLabel`        | String/Boolean | `false`   | Controls thumb label visibility. Options: `'always'`, `true` (show on drag/focus), `false` |
 | `thumbLabelClasses` | Array          | `[]`      | Additional classes for thumb labels                                                         |
 | `labelClasses`      | Array          | `[]`      | Additional classes for the main label                                                       |
 
@@ -53,9 +51,7 @@ The component implements the following accessibility features:
     :max="100"
     :step="1"
     label="Price Range"
-    color="#4a90e2"
-    thumbColor="#4a90e2"
-    trackColor="#e0e0e0"
+    variant="default"
   />
 </template>
 

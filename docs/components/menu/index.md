@@ -1,35 +1,32 @@
 # Menu Component
 
-A versatile base component for creating dropdowns, tooltips, popovers, and other overlay UI elements with advanced positioning and interaction capabilities.
+A flexible floating menu foundation for dropdowns, tooltips, popovers, and any contextual overlay that needs smart positioning and trigger management.
 
 ## Overview
 
 The Menu component provides:
-- Flexible trigger mechanisms (click or hover)
+- Click or hover trigger handling with optional propagation control
 - Smart positioning with collision detection and automatic flipping
-- Responsive positioning that updates on window resize and scroll
-- Teleport functionality for better z-index management
-- Keyboard navigation support
-- Focus management
-- Customizable offset, placement, and width options
+- Responsive updates on window resize and scroll events
+- Teleport-to-body rendering for predictable stacking order
+- Configurable offsets, placements, widths, and custom classes
+- Programmatic methods so parents can control the open state
 
 ## When to Use
 
-This is a **base component** - don't use it directly. Instead, use components built with it:
+This is a **base component** primarily used to build higher-level primitives. Reach for it when you need bespoke overlays or advanced behavior beyond the bundled components:                                                                    
 - [Dropdown](/components/dropdown/)
 - [Tooltip](/components/tooltip/)
 - [Popover](/components/popover/)
 
 ## Key Features
 
-- **Trigger Types**: Click or hover activation with configurable delay
-- **Smart Positioning**: Automatically detects viewport boundaries and flips placement when needed
-- **Collision Detection**: Prevents menu overflow by adjusting position or flipping to opposite side
-- **Responsive**: Updates position automatically on window resize and scroll events
-- **Teleport**: Content is moved to document body for better positioning and z-index handling
-- **Customizable Width**: Set custom width or match trigger element width
-- **Accessibility**: Full keyboard navigation and focus management
-- **REM-aware**: Uses the global REM conversion utilities for accurate positioning
+- **Trigger Types**: Click or hover activation with optional propagation control.
+- **Smart Positioning**: Automatically flips or nudges when the menu would overflow the viewport.
+- **Responsive**: Updates position automatically on resize, scroll, or when trigger/offset props change.
+- **Teleport + Styling**: Content teleports to `body` and accepts extra classes via `menuContentClass`.
+- **Sizing Options**: Explicit `width`, trigger-width matching, REM-aware offsets, and fixed coordinates via `fixedX/fixedY`.
+- **Programmatic Control**: Exposes `openMenu`, `closeMenu`, `toggleMenu`, and `isOpen` for parent components.
 
 ## Advanced Features
 

@@ -10,660 +10,628 @@ This component requires:
 
 ```vue
 <script setup>
-import { computed, ref } from "vue";
-
-const emit = defineEmits([
-  "logoClick",
-  "closeClick",
-  "titleClick",
-  "update:modelValue",
-  "update:activeItem",
-]);
+import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue';
 
 const props = defineProps({
-  width: {
+  content: {
     type: String,
-    default: "20rem",
-  },
-  height: {
-    type: String,
-    default: "100%",
-  },
-  elevation: {
-    type: Boolean,
-    default: true,
-  },
-  floating: {
-    type: Boolean,
-    default: true,
-  },
-  sticky: {
-    type: Boolean,
-    default: true,
-  },
-  logo: {
-    type: String,
-    default: "",
-  },
-  roundedLogo: {
-    type: Boolean,
-    default: false,
-  },
-  title: {
-    type: String,
-    default: "",
-  },
-  showCloseButton: {
-    type: Boolean,
-    default: true,
-  },
-  prependHeight: {
-    type: String,
-    default: "4rem",
-  },
-  navigationLogoSize: {
-    type: String,
-    default: "2.5rem",
-  },
-  logoSize: {
-    type: String,
-    default: "2.5rem",
-  },
-  titleColor: {
-    type: String,
-    default: "#111",
-  },
-  backgroundColor: {
-    type: String,
-    default: "#f2f2f2",
-  },
-  modelValue: {
-    type: Boolean,
-    default: true,
-  },
-  persistIconsOnHide: {
-    type: Boolean,
-    default: true,
-  },
-  expandOnHover: {
-    type: Boolean,
-    default: false,
-  },
-  expandOnClick: {
-    type: Boolean,
-    default: true,
-  },
-  overlay: {
-    type: Boolean,
-    default: true,
+    default: '',
   },
   position: {
     type: String,
-    default: "left",
-    validator: (value) => ["left", "right"].includes(value),
+    default: 'top',
+    validator: (value) =>
+      ['top', 'bottom', 'left', 'right', 'top-left', 'top-right', 'bottom-left', 'bottom-right'].includes(value),
   },
-  transitionDuration: {
+  trigger: {
     type: String,
-    default: "0.3s",
+    default: 'hover',
+    validator: (value) => ['hover', 'click', 'focus'].includes(value),
   },
-  items: {
-    type: Array,
-    default: () => [],
-  },
-  activeItem: {
-    type: String,
-    default: "",
-  },
-  showChevron: {
+  showArrow: {
     type: Boolean,
     default: true,
   },
-  multiExpand: {
+  offset: {
+    type: Number,
+    default: 8,
+  },
+  delay: {
+    type: Number,
+    default: 300,
+  },
+  hideDelay: {
+    type: Number,
+    default: 100,
+  },
+  customClass: {
+    type: String,
+    default: '',
+  },
+  disabled: {
     type: Boolean,
-    default: true,
+    default: false,
   },
 });
 
-const expandedItems = ref([]);
+const emit = defineEmits(['show', 'hide', 'toggle']);
 
-const handleLogoClick = () => emit("logoClick");
-const handleCloseClick = () => {
-  emit("update:modelValue", false);
-  emit("closeClick");
-};
-const handleTitleClick = () => emit("titleClick");
-const handleExpandClick = () => {
-  if (props.expandOnClick && !props.modelValue) emit("update:modelValue", true);
-};
+// Refs
+const triggerRef = ref(null);
+const tooltipRef = ref(null);
+const triggerEl = ref(null);
 
-const positionStyles = computed(() => ({
-  "--logo-size": props.logoSize,
-  "--width": props.width,
-  "--transition-duration": props.transitionDuration,
-  "--navigation-logo-size": props.navigationLogoSize,
-}));
+// Local state
+const isVisible = ref(false);
+const showTimeout = ref(null);
+const hideTimeout = ref(null);
+const tooltipPosition = ref({ top: '0px', left: '0px' });
+const actualPosition = ref(props.position);
+const arrowPosition = ref({});
 
-const iterateItems = computed(() => {
-  const items = [];
-
-  const iterateFunction = (item, level, parentExpanded) => {
-    // Show root items or children of expanded items only
-    const isRoot = level === 0;
-    const isVisible = isRoot || parentExpanded;
-
-    if (isVisible) {
-      items.push({ ...item, level });
-
-      const isExpanded = checkExpandIncluded(item);
-      if (item.children?.length > 0) {
-        item.children.forEach((child) => {
-          iterateFunction(child, level + 1, isExpanded);
-        });
-      }
-    }
+// Collision detection helpers
+const getViewportBounds = () => {
+  return {
+    width: window.innerWidth,
+    height: window.innerHeight,
+    scrollTop: window.pageYOffset || document.documentElement.scrollTop,
+    scrollLeft: window.pageXOffset || document.documentElement.scrollLeft,
   };
+};
 
-  props.items.forEach((item) => {
-    iterateFunction(item, 0, true);
-  });
+const detectCollisions = (position, tooltipRect) => {
+  const viewport = getViewportBounds();
+  const buffer = 16; // 1rem buffer
 
-  return items;
+  return {
+    top: position.top < viewport.scrollTop + buffer,
+    bottom: position.top + tooltipRect.height > viewport.scrollTop + viewport.height - buffer,
+    left: position.left < viewport.scrollLeft + buffer,
+    right: position.left + tooltipRect.width > viewport.scrollLeft + viewport.width - buffer,
+  };
+};
+
+const getFlippedPosition = (position, collisions) => {
+  // Flip vertically
+  if ((position === 'top' || position.includes('top')) && collisions.top && !collisions.bottom) {
+    return position.replace('top', 'bottom');
+  }
+  if ((position === 'bottom' || position.includes('bottom')) && collisions.bottom && !collisions.top) {
+    return position.replace('bottom', 'top');
+  }
+
+  // Flip horizontally
+  if (position === 'left' && collisions.left && !collisions.right) {
+    return 'right';
+  }
+  if (position === 'right' && collisions.right && !collisions.left) {
+    return 'left';
+  }
+
+  return position;
+};
+
+const calculatePosition = () => {
+  if (!triggerEl.value || !tooltipRef.value) {
+    return { top: '0px', left: '0px' };
+  }
+
+  const triggerRect = triggerEl.value.getBoundingClientRect();
+  const tooltipRect = tooltipRef.value.getBoundingClientRect();
+  const viewport = getViewportBounds();
+
+  // Calculate initial position
+  let position = calculateInitialPosition(triggerRect, tooltipRect, props.position, viewport);
+
+  // Detect collisions
+  const collisions = detectCollisions(position, tooltipRect);
+
+  // Get flipped position if needed
+  const flippedPosition = getFlippedPosition(props.position, collisions);
+  actualPosition.value = flippedPosition;
+
+  // Recalculate with flipped position if it changed
+  if (flippedPosition !== props.position) {
+    position = calculateInitialPosition(triggerRect, tooltipRect, flippedPosition, viewport);
+  }
+
+  // Final adjustments to keep within viewport
+  position = adjustForViewportBounds(position, tooltipRect, viewport);
+
+  return {
+    top: `${position.top}px`,
+    left: `${position.left}px`,
+  };
+};
+
+const calculateInitialPosition = (triggerRect, tooltipRect, position, viewport) => {
+  let top, left;
+  const offset = props.offset;
+
+  switch (position) {
+    case 'top':
+      top = triggerRect.top + viewport.scrollTop - tooltipRect.height - offset;
+      left = triggerRect.left + viewport.scrollLeft + (triggerRect.width - tooltipRect.width) / 2;
+      break;
+    case 'bottom':
+      top = triggerRect.bottom + viewport.scrollTop + offset;
+      left = triggerRect.left + viewport.scrollLeft + (triggerRect.width - tooltipRect.width) / 2;
+      break;
+    case 'left':
+      top = triggerRect.top + viewport.scrollTop + (triggerRect.height - tooltipRect.height) / 2;
+      left = triggerRect.left + viewport.scrollLeft - tooltipRect.width - offset;
+      break;
+    case 'right':
+      top = triggerRect.top + viewport.scrollTop + (triggerRect.height - tooltipRect.height) / 2;
+      left = triggerRect.right + viewport.scrollLeft + offset;
+      break;
+    case 'top-left':
+      top = triggerRect.top + viewport.scrollTop - tooltipRect.height - offset;
+      left = triggerRect.left + viewport.scrollLeft;
+      break;
+    case 'top-right':
+      top = triggerRect.top + viewport.scrollTop - tooltipRect.height - offset;
+      left = triggerRect.right + viewport.scrollLeft - tooltipRect.width;
+      break;
+    case 'bottom-left':
+      top = triggerRect.bottom + viewport.scrollTop + offset;
+      left = triggerRect.left + viewport.scrollLeft;
+      break;
+    case 'bottom-right':
+      top = triggerRect.bottom + viewport.scrollTop + offset;
+      left = triggerRect.right + viewport.scrollLeft - tooltipRect.width;
+      break;
+  }
+
+  return { top, left };
+};
+
+const adjustForViewportBounds = (position, tooltipRect, viewport) => {
+  let { top, left } = position;
+  const buffer = 16; // 1rem buffer
+
+  // Adjust horizontal position
+  if (left < viewport.scrollLeft + buffer) {
+    left = viewport.scrollLeft + buffer;
+  } else if (left + tooltipRect.width > viewport.scrollLeft + viewport.width - buffer) {
+    left = viewport.scrollLeft + viewport.width - tooltipRect.width - buffer;
+  }
+
+  // Adjust vertical position
+  if (top < viewport.scrollTop + buffer) {
+    top = viewport.scrollTop + buffer;
+  } else if (top + tooltipRect.height > viewport.scrollTop + viewport.height - buffer) {
+    top = viewport.scrollTop + viewport.height - tooltipRect.height - buffer;
+  }
+
+  return { top, left };
+};
+
+const calculateArrowPosition = (triggerRect, tooltipRect, actualPos, viewport) => {
+  const arrowOffset = 12; // Distance from tooltip edge
+  let arrowStyle = {};
+
+  // Calculate where the arrow should point relative to trigger center
+  const triggerCenterX = triggerRect.left + triggerRect.width / 2;
+  const triggerCenterY = triggerRect.top + triggerRect.height / 2;
+  const tooltipLeft = parseFloat(tooltipPosition.value.left.replace('px', ''));
+  const tooltipTop = parseFloat(tooltipPosition.value.top.replace('px', ''));
+
+  if (actualPos.includes('top') || actualPos.includes('bottom')) {
+    // For top/bottom positions, arrow should point to trigger center horizontally
+    const arrowLeft = triggerCenterX - tooltipLeft;
+    const maxArrowLeft = tooltipRect.width - arrowOffset;
+    const minArrowLeft = arrowOffset;
+
+    arrowStyle.left = `${Math.max(minArrowLeft, Math.min(maxArrowLeft, arrowLeft))}px`;
+    arrowStyle.transform = 'translateX(-50%)';
+  } else if (actualPos.includes('left') || actualPos.includes('right')) {
+    // For left/right positions, arrow should point to trigger center vertically
+    const arrowTop = triggerCenterY - tooltipTop;
+    const maxArrowTop = tooltipRect.height - arrowOffset;
+    const minArrowTop = arrowOffset;
+
+    arrowStyle.top = `${Math.max(minArrowTop, Math.min(maxArrowTop, arrowTop))}px`;
+    arrowStyle.transform = 'translateY(-50%)';
+  }
+
+  return arrowStyle;
+};
+
+const updatePosition = () => {
+  if (tooltipRef.value && isVisible.value && triggerEl.value) {
+    const newPosition = calculatePosition();
+    tooltipPosition.value = newPosition;
+
+    // Update arrow position after tooltip position is set
+    nextTick(() => {
+      if (tooltipRef.value && triggerEl.value) {
+        const triggerRect = triggerEl.value.getBoundingClientRect();
+        const tooltipRect = tooltipRef.value.getBoundingClientRect();
+        const viewport = getViewportBounds();
+        arrowPosition.value = calculateArrowPosition(triggerRect, tooltipRect, actualPosition.value, viewport);
+      }
+    });
+  }
+};
+
+// Methods
+const show = () => {
+  if (props.disabled) return;
+
+  clearTimeout(hideTimeout.value);
+
+  if (props.delay > 0) {
+    showTimeout.value = setTimeout(() => {
+      isVisible.value = true;
+      emit('show');
+      nextTick(() => {
+        updatePosition();
+      });
+    }, props.delay);
+  } else {
+    isVisible.value = true;
+    emit('show');
+    nextTick(() => {
+      updatePosition();
+    });
+  }
+};
+
+const hide = () => {
+  clearTimeout(showTimeout.value);
+
+  if (props.hideDelay > 0) {
+    hideTimeout.value = setTimeout(() => {
+      isVisible.value = false;
+      emit('hide');
+    }, props.hideDelay);
+  } else {
+    isVisible.value = false;
+    emit('hide');
+  }
+};
+
+const toggle = () => {
+  if (isVisible.value) {
+    hide();
+  } else {
+    show();
+  }
+  emit('toggle', isVisible.value);
+};
+
+// Event handlers
+const handleMouseEnter = () => {
+  if (props.trigger === 'hover') {
+    show();
+  }
+};
+
+const handleMouseLeave = () => {
+  if (props.trigger === 'hover') {
+    hide();
+  }
+};
+
+const handleTriggerClick = (event) => {
+  event.preventDefault();
+  event.stopPropagation();
+
+  if (props.trigger === 'click') {
+    toggle();
+  }
+};
+
+const handleFocus = (event) => {
+  if (props.trigger === 'focus') {
+    // Check if the focused element is an input, textarea, select, or has tabindex
+    const focusableElements = ['input', 'textarea', 'select', 'button'];
+    const target = event.target;
+
+    if (
+      focusableElements.includes(target.tagName.toLowerCase()) ||
+      target.hasAttribute('tabindex') ||
+      target.contentEditable === 'true'
+    ) {
+      show();
+    }
+  }
+};
+
+const handleBlur = (event) => {
+  if (props.trigger === 'focus') {
+    hide();
+  }
+};
+
+// Computed tooltip positioning
+const tooltipStyle = computed(() => {
+  return {
+    position: 'absolute',
+    top: tooltipPosition.value.top,
+    left: tooltipPosition.value.left,
+    zIndex: 1000,
+    visibility: isVisible.value ? 'visible' : 'hidden',
+  };
 });
 
-const checkItemActive = (item) => {
-  if (item.value === props.activeItem) return true;
-  if (item.children?.length > 0) {
-    return item.children.some((child) => checkItemActive(child));
+// Event handlers for resize and scroll
+const handleResize = () => {
+  if (isVisible.value) {
+    updatePosition();
   }
-  return false;
 };
 
-const findParent = (items, targetValue) => {
-  for (const item of items) {
-    if (item.children?.some((child) => child.value === targetValue)) {
-      return item;
+const handleScroll = () => {
+  if (isVisible.value) {
+    updatePosition();
+  }
+};
+
+// Cleanup on unmount
+onUnmounted(() => {
+  clearTimeout(showTimeout.value);
+  clearTimeout(hideTimeout.value);
+});
+
+// Handle click outside for click trigger
+const handleClickOutside = (event) => {
+  if (props.trigger === 'click' && isVisible.value) {
+    if (
+      triggerRef.value &&
+      !triggerRef.value.contains(event.target) &&
+      tooltipRef.value &&
+      !tooltipRef.value.contains(event.target)
+    ) {
+      hide();
     }
-    if (item.children?.length > 0) {
-      const found = findParent(item.children, targetValue);
-      if (found) return found;
-    }
-  }
-  return null;
-};
-
-const handleItemClick = (item) => {
-  if (item.children?.length > 0) {
-    const index = expandedItems.value.indexOf(item.value);
-    const isExpanded = index !== -1;
-
-    if (props.multiExpand) {
-      if (isExpanded) {
-        expandedItems.value.splice(index, 1); // collapse
-      } else {
-        expandedItems.value.push(item.value); // expand
-      }
-    } else {
-      if (item?.level > 1) {
-        const parentItem = findParent(props.items, item.value);
-
-        if (parentItem) {
-          expandedItems.value = isExpanded ? [] : [parentItem.value];
-        }
-      } else {
-        expandedItems.value = isExpanded ? [] : [item.value];
-      }
-    }
-  } else {
-    emit("update:activeItem", item.value);
   }
 };
 
-const checkExpandIncluded = (item) => {
-  if (expandedItems.value.includes(item.value)) return true;
-  if (item.children?.length > 0) {
-    return item.children.some((child) => checkExpandIncluded(child));
+onMounted(() => {
+  if (props.trigger === 'click') {
+    document.addEventListener('click', handleClickOutside);
   }
+  window.addEventListener('resize', handleResize);
+  window.addEventListener('scroll', handleScroll, true);
+});
 
-  return false;
-};
+onUnmounted(() => {
+  if (props.trigger === 'click') {
+    document.removeEventListener('click', handleClickOutside);
+  }
+  window.removeEventListener('resize', handleResize);
+  window.removeEventListener('scroll', handleScroll, true);
+  clearTimeout(showTimeout.value);
+  clearTimeout(hideTimeout.value);
+});
+
+// Expose methods for programmatic control
+defineExpose({
+  show,
+  hide,
+  toggle,
+  isVisible: computed(() => isVisible.value),
+});
 </script>
 
 <template>
-  <!-- Overlay element -->
-  <div
-    v-if="overlay && modelValue"
-    class="overlay-backdrop"
-    @click="handleCloseClick"
-  ></div>
+  <div class="tooltip-wrapper" ref="triggerRef">
+    <div
+      ref="triggerEl"
+      @click="handleTriggerClick"
+      @mouseenter="props.trigger === 'hover' ? handleMouseEnter() : null"
+      @mouseleave="props.trigger === 'hover' ? handleMouseLeave() : null"
+      @focusin="props.trigger === 'focus' ? handleFocus($event) : null"
+      @focusout="props.trigger === 'focus' ? handleBlur($event) : null"
+    >
+      <slot></slot>
+    </div>
 
-  <div
-    class="app-bar-wrapper"
-    :style="{
-      height: height,
-      backgroundColor: backgroundColor,
-      ...positionStyles,
-    }"
-    :class="{
-      elevation: elevation,
-      floating: floating,
-      hidePanel: !modelValue,
-      persistIconsOnHide: persistIconsOnHide,
-      expandOnHover: expandOnHover,
-      'position-left': position === 'left',
-      'position-right': position === 'right',
-      sticky: sticky,
-    }"
-    @click="handleExpandClick()"
-  >
-    <slot>
-      <slot name="prepend">
-        <div class="prepend" :style="{ height: prependHeight }">
-          <slot name="logo" :handleLogoClick="handleLogoClick">
-            <div
-              v-if="logo"
-              class="logo-wrapper"
-              @click="handleLogoClick"
-              :class="{ rounded: roundedLogo }"
-              :style="{ width: logoSize, height: logoSize }"
-            >
-              <template v-if="logo.trim().startsWith('<svg')">
-                <div class="logo-svg" v-html="logo"></div>
-              </template>
-              <template v-else>
-                <img :src="logo" alt="logo" class="logo-image" />
-              </template>
-            </div>
-          </slot>
-          <slot name="title" :handleTitleClick="handleTitleClick">
-            <div
-              class="title"
-              :style="{ color: titleColor }"
-              @click="handleTitleClick"
-            >
-              {{ title }}
-            </div>
-          </slot>
-          <slot name="closeBtn" :handleCloseClick="handleCloseClick">
-            <div
-              v-if="showCloseButton"
-              class="close-btn"
-              @click.stop="handleCloseClick"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                class="close-icon"
-              >
-                <path
-                  fill="currentColor"
-                  d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12z"
-                />
-              </svg>
-            </div>
-          </slot>
-        </div>
-      </slot>
-
-      <slot name="content">
-        <div class="content">
-          <div
-            class="item"
-            v-for="item in iterateItems"
-            :key="item.label"
-            :class="{
-              active: checkItemActive(item),
-              expanded: checkExpandIncluded(item),
-              [`item-${item.level}`]: true,
-            }"
-            :style="{ marginLeft: item.level * 1.5 + 'rem' }"
-            @click.stop="handleItemClick(item)"
-          >
-            <div v-if="item.icon" class="item-icon-wrapper">
-              <template v-if="item.icon.trim().startsWith('<svg')">
-                <div class="item-icon" v-html="item.icon"></div>
-              </template>
-              <template v-else>
-                <img :src="item.icon" alt="icon" class="item-icon" />
-              </template>
-            </div>
-            <div class="item-label">{{ item.label }}</div>
-            <svg
-              v-if="showChevron && item.children?.length > 0"
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              class="chevron-icon"
-            >
-              <path
-                fill="currentColor"
-                d="M12 15.41L16.59 10L18 11.41L12 17.41L6 11.41L7.41 10z"
-              />
-            </svg>
+    <!-- Tooltip using Teleport for better positioning -->
+    <Teleport to="body">
+      <Transition name="tooltip-fade">
+        <div
+          v-if="isVisible"
+          ref="tooltipRef"
+          :class="['tooltip', `tooltip-${actualPosition}`, { 'tooltip-no-arrow': !showArrow }, customClass]"
+          :style="tooltipStyle"
+        >
+          <div class="tooltip-content">
+            <slot name="tooltip">
+              {{ content }}
+            </slot>
           </div>
-        </div>
-      </slot>
 
-      <slot name="append"> </slot>
-    </slot>
+          <!-- Arrow -->
+          <div v-if="showArrow" class="tooltip-arrow" :style="arrowPosition"></div>
+        </div>
+      </Transition>
+    </Teleport>
   </div>
 </template>
 
-<style lang="scss" scoped>
-*,
-:after,
-:before {
-  box-sizing: border-box;
-}
-
-.overlay-backdrop {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 999;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.5);
-}
-
-.app-bar-wrapper {
-  height: 100%;
-  width: 100%;
-  background-color: #f2f2f2;
-  display: grid;
-  grid-template-rows: max-content 1fr max-content;
-  transition: all var(--transition-duration) ease;
-  opacity: 1;
+<style scoped lang="scss">
+.tooltip-wrapper {
   position: relative;
-  z-index: 1000;
-  width: var(--width);
+  display: inline-block;
+}
 
-  &.elevation {
-    box-shadow: 0 0 0.625rem 0 rgba(0, 0, 0, 0.1);
+.tooltip {
+  background: #1f2937;
+  color: white;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 14px;
+  line-height: 1.4;
+  white-space: nowrap;
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  pointer-events: none;
+
+  .tooltip-content {
+    position: relative;
+    z-index: 1;
   }
 
-  &.floating {
+  .tooltip-arrow {
     position: absolute;
-    top: 0;
-    bottom: 0;
+    width: 0;
+    height: 0;
+    border-style: solid;
   }
+}
 
-  &.position-left {
-    left: 0;
-    right: auto;
+// Position-specific arrow styles with dynamic positioning
+.tooltip-top .tooltip-arrow {
+  top: 100%;
+  border-width: 6px 6px 0 6px;
+  border-color: #1f2937 transparent transparent transparent;
+}
+
+.tooltip-bottom .tooltip-arrow {
+  bottom: 100%;
+  border-width: 0 6px 6px 6px;
+  border-color: transparent transparent #1f2937 transparent;
+}
+
+.tooltip-left .tooltip-arrow {
+  left: 100%;
+  border-width: 6px 0 6px 6px;
+  border-color: transparent transparent transparent #1f2937;
+}
+
+.tooltip-right .tooltip-arrow {
+  right: 100%;
+  border-width: 6px 6px 6px 0;
+  border-color: transparent #1f2937 transparent transparent;
+}
+
+.tooltip-top-left .tooltip-arrow,
+.tooltip-top-right .tooltip-arrow {
+  top: 100%;
+  border-width: 6px 6px 0 6px;
+  border-color: #1f2937 transparent transparent transparent;
+}
+
+.tooltip-bottom-left .tooltip-arrow,
+.tooltip-bottom-right .tooltip-arrow {
+  bottom: 100%;
+  border-width: 0 6px 6px 6px;
+  border-color: transparent transparent #1f2937 transparent;
+}
+
+// No arrow variant
+.tooltip-no-arrow .tooltip-arrow {
+  display: none;
+}
+
+// Smooth transition animations
+.tooltip-fade-enter-active {
+  transition:
+    opacity 0.2s ease-out,
+    transform 0.2s ease-out;
+}
+
+.tooltip-fade-leave-active {
+  transition:
+    opacity 0.15s ease-in,
+    transform 0.15s ease-in;
+}
+
+.tooltip-fade-enter-from {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+.tooltip-fade-leave-to {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+// Theme variants with proper arrow colors
+.tooltip.tooltip-light {
+  background: white;
+  color: #1f2937;
+  border: 1px solid #e5e7eb;
+
+  &.tooltip-top .tooltip-arrow {
+    border-top-color: white;
   }
-
-  &.position-right {
-    left: auto;
-    right: 0;
+  &.tooltip-bottom .tooltip-arrow {
+    border-bottom-color: white;
   }
-
-  &.hidePanel {
-    &:not(.persistIconsOnHide) {
-      opacity: 0;
-      width: 0 !important;
-      overflow: hidden;
-      visibility: hidden;
-    }
-    &.persistIconsOnHide {
-      width: calc(
-        max(var(--logo-size), var(--navigation-logo-size)) + 2rem
-      ) !important;
-      overflow: hidden;
-      place-content: center;
-
-      .prepend {
-        grid-template-columns: 1fr;
-        gap: 0;
-
-        .logo-wrapper {
-          margin: auto;
-        }
-
-        .title {
-          display: none;
-        }
-
-        .close-btn {
-          display: none;
-        }
-      }
-      .item {
-        gap: 0;
-        grid-template-columns: 1fr;
-        width: max-content;
-
-        &:not(.item-0) {
-          display: none;
-        }
-        .item-label {
-          display: none;
-        }
-
-        .chevron-icon {
-          display: none;
-        }
-      }
-    }
+  &.tooltip-left .tooltip-arrow {
+    border-left-color: white;
   }
-
-  &.expandOnHover {
-    &:hover {
-      width: var(--width) !important;
-      place-content: initial;
-
-      .prepend {
-        grid-template-columns: 1fr max-content;
-        gap: 0.625rem;
-
-        &:has(.logo-wrapper) {
-          grid-template-columns: max-content 1fr max-content;
-        }
-
-        .logo-wrapper {
-          margin: initial;
-        }
-
-        .title {
-          display: initial;
-        }
-
-        .close-btn {
-          display: initial;
-        }
-      }
-      .item {
-        grid-template-columns: max-content 1fr max-content;
-        gap: 0.5rem;
-        width: initial;
-
-        &:not(.item-0) {
-          display: initial;
-        }
-        .item-label {
-          display: initial;
-        }
-
-        .chevron-icon {
-          display: initial;
-        }
-      }
-    }
+  &.tooltip-right .tooltip-arrow {
+    border-right-color: white;
   }
+}
 
-  &.sticky {
-    position: fixed;
-    top: 0;
+// Success, error, warning variants with proper arrow colors
+.tooltip.tooltip-success {
+  background: #10b981;
+
+  &.tooltip-top .tooltip-arrow,
+  &.tooltip-top-left .tooltip-arrow,
+  &.tooltip-top-right .tooltip-arrow {
+    border-top-color: #10b981;
   }
-
-  .prepend {
-    display: grid;
-    grid-template-columns: 1fr max-content;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.625rem;
-    padding: 0.5rem;
-    border-bottom: 0.0625rem solid rgba(0, 0, 0, 0.1);
-    background-color: inherit;
-
-    &:has(.logo-wrapper) {
-      grid-template-columns: max-content 1fr max-content;
-    }
-
-    .logo-wrapper {
-      cursor: pointer;
-      overflow: hidden;
-      transition: transform 0.2s ease;
-      border-radius: 0.25rem;
-
-      &:hover {
-        transform: scale(1.05);
-      }
-
-      &.rounded {
-        border-radius: 50%;
-      }
-
-      .logo-image {
-        height: 100%;
-        width: 100%;
-        object-fit: cover;
-        transition: transform 0.3s ease;
-      }
-
-      .logo-svg {
-        height: 100%;
-        width: 100%;
-        transition: transform 0.3s ease;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-
-        &:hover {
-          transform: scale(1.05);
-        }
-
-        svg {
-          height: 100%;
-          width: 100%;
-        }
-      }
-    }
-
-    .title {
-      font-size: 1.25rem;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      cursor: pointer;
-      transition: opacity 0.2s ease;
-      padding: 0 0.5rem;
-
-      &:hover {
-        opacity: 0.8;
-      }
-    }
-
-    .close-btn {
-      cursor: pointer;
-      padding: 0.5rem;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background-color 0.2s ease;
-
-      &:hover {
-        background-color: rgba(0, 0, 0, 0.05);
-      }
-
-      .close-icon {
-        transition: transform 0.2s ease;
-      }
-
-      &:hover .close-icon {
-        transform: rotate(90deg);
-      }
-    }
+  &.tooltip-bottom .tooltip-arrow,
+  &.tooltip-bottom-left .tooltip-arrow,
+  &.tooltip-bottom-right .tooltip-arrow {
+    border-bottom-color: #10b981;
   }
+  &.tooltip-left .tooltip-arrow {
+    border-left-color: #10b981;
+  }
+  &.tooltip-right .tooltip-arrow {
+    border-right-color: #10b981;
+  }
+}
 
-  .content {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    padding: 0.5rem;
+.tooltip.tooltip-error {
+  background: #ef4444;
 
-    .item {
-      display: grid;
-      grid-template-columns: max-content 1fr max-content;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.5rem;
-      border-radius: 0.25rem;
-      background-color: #f2f2f2;
-      cursor: pointer;
-      transition: all 0.2s ease;
+  &.tooltip-top .tooltip-arrow,
+  &.tooltip-top-left .tooltip-arrow,
+  &.tooltip-top-right .tooltip-arrow {
+    border-top-color: #ef4444;
+  }
+  &.tooltip-bottom .tooltip-arrow,
+  &.tooltip-bottom-left .tooltip-arrow,
+  &.tooltip-bottom-right .tooltip-arrow {
+    border-bottom-color: #ef4444;
+  }
+  &.tooltip-left .tooltip-arrow {
+    border-left-color: #ef4444;
+  }
+  &.tooltip-right .tooltip-arrow {
+    border-right-color: #ef4444;
+  }
+}
 
-      &:hover {
-        background-color: #e0e0e0c5;
-      }
+.tooltip.tooltip-warning {
+  background: #f59e0b;
 
-      &:active {
-        background-color: #d0d0d0;
-        transform: scale(0.98);
-      }
-
-      &.active {
-        background-color: #00000010;
-      }
-
-      .item-icon-wrapper {
-        height: var(--navigation-logo-size);
-        width: var(--navigation-logo-size);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-
-        svg {
-          height: 100%;
-          width: 100%;
-          flex-shrink: 0;
-        }
-
-        img {
-          height: 100%;
-          width: 100%;
-          object-fit: cover;
-          flex-shrink: 0;
-        }
-      }
-
-      .item-label {
-        font-size: 1rem;
-        font-weight: 500;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-
-      .chevron-icon {
-        height: 1.5rem;
-        width: 1.5rem;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition: transform 0.2s ease;
-      }
-
-      &.expanded {
-        .chevron-icon {
-          transform: rotate(180deg);
-        }
-      }
-    }
+  &.tooltip-top .tooltip-arrow,
+  &.tooltip-top-left .tooltip-arrow,
+  &.tooltip-top-right .tooltip-arrow {
+    border-top-color: #f59e0b;
+  }
+  &.tooltip-bottom .tooltip-arrow,
+  &.tooltip-bottom-left .tooltip-arrow,
+  &.tooltip-bottom-right .tooltip-arrow {
+    border-bottom-color: #f59e0b;
+  }
+  &.tooltip-left .tooltip-arrow {
+    border-left-color: #f59e0b;
+  }
+  &.tooltip-right .tooltip-arrow {
+    border-right-color: #f59e0b;
   }
 }
 </style>

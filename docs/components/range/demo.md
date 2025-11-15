@@ -1,6 +1,25 @@
-# Range Component Demo
+# Range Component Demos
 
-This page demonstrates the Range component with various configurations and examples.
+<script setup>
+import { ref } from 'vue';
+
+const basicRange = ref([20, 80]);
+const step1 = ref([30, 70]);
+const step2 = ref([20, 80]);
+const step3 = ref([10, 90]);
+const variantDefault = ref([30, 70]);
+const variantSuccess = ref([20, 80]);
+const thumbAlways = ref([30, 70]);
+const thumbOnDrag = ref([20, 80]);
+const thumbNever = ref([10, 90]);
+const customLabelValue = ref([50, 50]);
+const normalRange = ref([30, 70]);
+const disabledRange = ref([20, 80]);
+const readonlyRange = ref([10, 90]);
+const range1 = ref([0, 100]);
+const range2 = ref([-25, 25]);
+const range3 = ref([0, 1000]);
+</script>
 
 ## Basic Range
 
@@ -8,19 +27,19 @@ A simple range with default configuration.
 
 ```vue
 <template>
-  <ORange v-model="value" label="Basic Range" :min="0" :max="100" />
+  <ORange v-model="rangeValues" label="Basic Range" :min="0" :max="100" />
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { ref } from 'vue';
 
-const value = ref([20, 80]);
+const rangeValues = ref([20, 80]);
 </script>
 ```
 
 <ORange
+  v-model="basicRange"
   label="Basic Range"
-  :modelValue="[20, 80]"
   :min="0"
   :max="100"
 />
@@ -39,15 +58,13 @@ Ranges with different step values.
       :min="0"
       :max="100"
     />
-
     <ORange v-model="value2" label="Step: 1" :step="1" :min="0" :max="100" />
-
     <ORange v-model="value3" label="Step: 5" :step="5" :min="0" :max="100" />
   </div>
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { ref } from 'vue';
 
 const value1 = ref([30, 70]);
 const value2 = ref([20, 80]);
@@ -57,71 +74,34 @@ const value3 = ref([10, 90]);
 
 <div class="step-demo">
   <ORange
+    v-model="step1"
     label="Step: 0.1"
-    :modelValue="[30, 70]"
     :step="0.1"
     :min="0"
     :max="100"
   />
-  
-  <ORange
-    label="Step: 1"
-    :modelValue="[20, 80]"
-    :step="1"
-    :min="0"
-    :max="100"
-  />
-  
-  <ORange
-    label="Step: 5"
-    :modelValue="[10, 90]"
-    :step="5"
-    :min="0"
-    :max="100"
-  />
+  <ORange v-model="step2" label="Step: 1" :step="1" :min="0" :max="100" />
+  <ORange v-model="step3" label="Step: 5" :step="5" :min="0" :max="100" />
 </div>
 
-<style>
-.step-demo {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-</style>
+## Variant Styles
 
-## Custom Colors
-
-Ranges with custom colors for track, thumb, and filled area.
+Ranges with different variant styles.
 
 ```vue
 <template>
-  <div class="color-demo">
+  <div class="variant-demo">
     <ORange
       v-model="value1"
-      label="Blue Theme"
-      color="#4a90e2"
-      thumbColor="#4a90e2"
-      trackColor="#e8f0fe"
+      label="Default Variant"
+      variant="default"
       :min="0"
       :max="100"
     />
-
     <ORange
       v-model="value2"
-      label="Red Theme"
-      color="#e24a4a"
-      thumbColor="#e24a4a"
-      trackColor="#fde8e8"
-      :min="0"
-      :max="100"
-    />
-
-    <ORange
-      v-model="value3"
-      label="Green Theme"
-      color="#4ae24a"
-      thumbColor="#4ae24a"
-      trackColor="#e8fde8"
+      label="Success Variant"
+      variant="success"
       :min="0"
       :max="100"
     />
@@ -129,53 +109,29 @@ Ranges with custom colors for track, thumb, and filled area.
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { ref } from 'vue';
 
 const value1 = ref([30, 70]);
 const value2 = ref([20, 80]);
-const value3 = ref([10, 90]);
 </script>
 ```
 
-<div class="color-demo">
+<div class="variant-demo">
   <ORange
-    label="Blue Theme"
-    :modelValue="[30, 70]"
-    color="#4a90e2"
-    thumbColor="#4a90e2"
-    trackColor="#e8f0fe"
+    v-model="variantDefault"
+    label="Default Variant"
+    variant="default"
     :min="0"
     :max="100"
   />
-  
   <ORange
-    label="Red Theme"
-    :modelValue="[20, 80]"
-    color="#e24a4a"
-    thumbColor="#e24a4a"
-    trackColor="#fde8e8"
-    :min="0"
-    :max="100"
-  />
-  
-  <ORange
-    label="Green Theme"
-    :modelValue="[10, 90]"
-    color="#4ae24a"
-    thumbColor="#4ae24a"
-    trackColor="#e8fde8"
+    v-model="variantSuccess"
+    label="Success Variant"
+    variant="success"
     :min="0"
     :max="100"
   />
 </div>
-
-<style>
-.color-demo {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-</style>
 
 ## Thumb Label Variations
 
@@ -191,21 +147,19 @@ Ranges with different thumb label configurations.
       :min="0"
       :max="100"
     />
-
     <ORange
       v-model="value2"
-      label="Show on Hover/Focus"
+      label="Show on Drag/Focus"
       :thumbLabel="true"
       :min="0"
       :max="100"
     />
-
     <ORange v-model="value3" label="No Label" :min="0" :max="100" />
   </div>
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { ref } from 'vue';
 
 const value1 = ref([30, 70]);
 const value2 = ref([20, 80]);
@@ -215,36 +169,21 @@ const value3 = ref([10, 90]);
 
 <div class="thumb-label-demo">
   <ORange
+    v-model="thumbAlways"
     label="Always Show Label"
-    :modelValue="[30, 70]"
     thumbLabel="always"
     :min="0"
     :max="100"
   />
-  
   <ORange
-    label="Show on Hover/Focus"
-    :modelValue="[20, 80]"
+    v-model="thumbOnDrag"
+    label="Show on Drag/Focus"
     :thumbLabel="true"
     :min="0"
     :max="100"
   />
-  
-  <ORange
-    label="No Label"
-    :modelValue="[10, 90]"
-    :min="0"
-    :max="100"
-  />
+  <ORange v-model="thumbNever" label="No Label" :min="0" :max="100" />
 </div>
-
-<style>
-.thumb-label-demo {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-</style>
 
 ## Custom Label
 
@@ -256,65 +195,27 @@ Range with a custom label using the label slot.
     <template #label>
       <div class="custom-label">
         <span>Custom Label</span>
-        <span class="value">{{ value }}%</span>
+        <span class="value">{{ value[0] }}-{{ value[1] }}</span>
       </div>
     </template>
   </ORange>
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { ref } from 'vue';
 
-const value = ref([50, 50]  );
+const value = ref([50, 50]);
 </script>
-
-<style>
-.custom-label {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-}
-
-.value {
-  color: #666;
-  font-size: 0.875rem;
-}
-</style>
 ```
 
-<div class="custom-label-demo">
-  <ORange
-    :modelValue="[50, 50]"
-    :min="0"
-    :max="100"
-  >
-    <template #label>
-      <div class="custom-label">
-        <span>Custom Label</span>
-        <span class="value">50%</span>
-      </div>
-    </template>
-  </ORange>
-</div>
-
-<style>
-.custom-label-demo {
-  margin: 24px 0;
-}
-
-.custom-label {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-}
-
-.value {
-  color: #666;
-  font-size: 0.875rem;
-}
-</style>
+<ORange v-model="customLabelValue" :min="0" :max="100">
+  <template #label>
+    <div class="custom-label">
+      <span>Custom Label</span>
+      <span class="value">{{ customLabelValue[0] }}-{{ customLabelValue[1] }}</span>
+    </div>
+  </template>
+</ORange>
 
 ## Disabled and Readonly States
 
@@ -324,7 +225,6 @@ Range in disabled and readonly states.
 <template>
   <div class="state-demo">
     <ORange v-model="value1" label="Normal Range" :min="0" :max="100" />
-
     <ORange
       v-model="value2"
       label="Disabled Range"
@@ -332,7 +232,6 @@ Range in disabled and readonly states.
       :min="0"
       :max="100"
     />
-
     <ORange
       v-model="value3"
       label="Readonly Range"
@@ -344,7 +243,7 @@ Range in disabled and readonly states.
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { ref } from 'vue';
 
 const value1 = ref([30, 70]);
 const value2 = ref([20, 80]);
@@ -353,37 +252,22 @@ const value3 = ref([10, 90]);
 ```
 
 <div class="state-demo">
+  <ORange v-model="normalRange" label="Normal Range" :min="0" :max="100" />
   <ORange
-    label="Normal Range"
-    :modelValue="[30, 70]"
-    :min="0"
-    :max="100"
-  />
-  
-  <ORange
+    v-model="disabledRange"
     label="Disabled Range"
-    :modelValue="[20, 80]"
     :disabled="true"
     :min="0"
     :max="100"
   />
-  
   <ORange
+    v-model="readonlyRange"
     label="Readonly Range"
-    :modelValue="[10, 90]"
     :readonly="true"
     :min="0"
     :max="100"
   />
 </div>
-
-<style>
-.state-demo {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-</style>
 
 ## Custom Range
 
@@ -393,9 +277,7 @@ Range with different min/max ranges.
 <template>
   <div class="range-demo">
     <ORange v-model="value1" label="0 to 100" :min="0" :max="100" />
-
     <ORange v-model="value2" label="-50 to 50" :min="-50" :max="50" />
-
     <ORange
       v-model="value3"
       label="0 to 1000"
@@ -407,42 +289,47 @@ Range with different min/max ranges.
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { ref } from 'vue';
 
 const value1 = ref([0, 100]);
-const value2 = ref([-50, 50]);
+const value2 = ref([-25, 25]);
 const value3 = ref([0, 1000]);
 </script>
 ```
 
 <div class="range-demo">
+  <ORange v-model="range1" label="0 to 100" :min="0" :max="100" />
+  <ORange v-model="range2" label="-50 to 50" :min="-50" :max="50" />
   <ORange
-    label="0 to 100"
-    :modelValue="[0, 100]"
-    :min="0"
-    :max="100"
-  />
-  
-  <ORange
-    label="-50 to 50"
-    :modelValue="[-50, 50]"
-    :min="-50"
-    :max="50"
-  />
-  
-  <ORange
+    v-model="range3"
     label="0 to 1000"
-    :modelValue="[0, 1000]"
     :min="0"
     :max="1000"
     :step="10"
   />
 </div>
 
-<style>
+<style scoped>
+.step-demo,
+.variant-demo,
+.thumb-label-demo,
+.state-demo,
 .range-demo {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.custom-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.value {
+  color: #666;
+  font-size: 0.875rem;
 }
 </style>

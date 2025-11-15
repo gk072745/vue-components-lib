@@ -1,21 +1,21 @@
 // composables/useToast.js
-import { ref, computed } from 'vue'
-import { v4 as uuidv4 } from 'uuid'
+import { ref, computed } from 'vue';
+
 
 // Global state for toast notifications
-const notifications = ref([])
+const notifications = ref([]);
 const config = ref({
   position: 'bottom-right',
   offset: { x: 1, y: 1 }, // in rem
   defaultTimeout: 5000,
-  maxNotifications: null
-})
+  maxNotifications: null,
+});
 
-let notificationId = 0
+let notificationId = 0;
 
 export function useToast() {
   // Generate unique ID for each notification
-  const generateId = () => uuidv4()
+  const generateId = () => window.crypto.randomUUID();
 
   // Default icons for different types
   const defaultIcons = {
@@ -30,8 +30,8 @@ export function useToast() {
     </svg>`,
     info: `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M8 1.33334C4.32 1.33334 1.33333 4.32001 1.33333 8.00001C1.33333 11.68 4.32 14.6667 8 14.6667C11.68 14.6667 14.6667 11.68 14.6667 8.00001C14.6667 4.32001 11.68 1.33334 8 1.33334ZM8.66667 11.3333H7.33333V7.33334H8.66667V11.3333ZM8.66667 6.00001H7.33333V4.66668H8.66667V6.00001Z" fill="#3b82f6"/>
-    </svg>`
-  }
+    </svg>`,
+  };
 
   // Add a new toast notification
   const showToast = (options) => {
@@ -42,13 +42,15 @@ export function useToast() {
       timeout = config.value.defaultTimeout,
       isPersistent = false,
       showCloseButton = true,
-      icon = null
-    } = options
+      icon = null,
+      position = config.value.position, // Allow per-toast position
+      offset = config.value.offset, // Allow per-toast offset
+    } = options;
 
     // Validate required fields
     if (!primaryMessage) {
-      console.warn('Toast notification requires a primaryMessage')
-      return null
+      console.warn('Toast notification requires a primaryMessage');
+      return null;
     }
 
     // Create notification object
@@ -62,106 +64,113 @@ export function useToast() {
       timeout,
       isPersistent,
       notificationClass: [type],
-      createdAt: Date.now()
-    }
+      position: position, // Store position per notification
+      offset: { ...offset }, // Store offset per notification
+      createdAt: Date.now(),
+    };
 
     // Add to notifications array
-    notifications.value.push(notification)
+    notifications.value.push(notification);
 
-    // Limit max notifications
-    if (config.value.maxNotifications && (notifications.value.length > config.value.maxNotifications)) {
-      notifications.value.shift()
+    // Apply max notifications limit per position (default to 5 if not set)
+    const maxNotifications = config.value.maxNotifications || 5;
+    const positionNotifications = notifications.value.filter((n) => n.position === position);
+
+    if (positionNotifications.length > maxNotifications) {
+      // Sort by creation time and remove oldest
+      const sortedByTime = positionNotifications.sort((a, b) => a.createdAt - b.createdAt);
+      const toRemove = sortedByTime.slice(0, positionNotifications.length - maxNotifications);
+
+      notifications.value = notifications.value.filter((n) => !toRemove.some((remove) => remove.id === n.id));
     }
 
     // Auto-remove after timeout (unless persistent)
     if (!isPersistent && timeout > 0) {
       setTimeout(() => {
-        removeNotification(notification)
-      }, timeout)
+        // Mark notification for removal - the component will handle animation
+        const index = notifications.value.findIndex((n) => n.id === notification.id);
+        if (index > -1) {
+          notifications.value[index] = { ...notifications.value[index], shouldRemove: true };
+        }
+      }, timeout);
     }
 
-    return notification
-  }
+    return notification;
+  };
 
   // Remove a specific notification
   const removeNotification = (notificationToRemove) => {
-    const index = notifications.value.findIndex(
-      n => n.id === notificationToRemove.id
-    )
+    const index = notifications.value.findIndex((n) => n.id === notificationToRemove.id);
     if (index > -1) {
-      notifications.value.splice(index, 1)
+      notifications.value.splice(index, 1);
     }
-  }
+  };
 
   // Clear all notifications
   const clearAll = () => {
-    notifications.value.length = 0
-  }
+    notifications.value.length = 0;
+  };
 
   // Convenience methods for different types
   const success = (primaryMessage, options = {}) => {
-    console.log(primaryMessage, "test")
     return showToast({
       type: 'success',
       primaryMessage,
-      ...options
-    })
-  }
+      ...options,
+    });
+  };
 
   const error = (primaryMessage, options = {}) => {
     return showToast({
       type: 'error',
       primaryMessage,
       isPersistent: true, // Errors should be persistent by default
-      ...options
-    })
-  }
+      ...options,
+    });
+  };
 
   const warning = (primaryMessage, options = {}) => {
     return showToast({
       type: 'warning',
       primaryMessage,
-      ...options
-    })
-  }
+      ...options,
+    });
+  };
 
   const info = (primaryMessage, options = {}) => {
     return showToast({
       type: 'info',
       primaryMessage,
-      ...options
-    })
-  }
+      ...options,
+    });
+  };
 
   // Configuration methods
   const setPosition = (position) => {
-    const validPositions = [
-      'top-left', 'top', 'top-right',
-      'bottom-left', 'bottom', 'bottom-right'
-    ]
+    const validPositions = ['top-left', 'top', 'top-right', 'bottom-left', 'bottom', 'bottom-right'];
 
     if (validPositions.includes(position)) {
-      config.value.position = position
+      config.value.position = position;
     } else {
-      console.warn('Invalid toast position:', position)
+      console.warn('Invalid toast position:', position);
     }
-  }
+  };
 
   const setOffset = (x, y) => {
-    config.value.offset = { x, y }
-  }
+    config.value.offset = { x, y };
+  };
 
   const setDefaultTimeout = (timeout) => {
-    config.value.defaultTimeout = timeout
-  }
+    config.value.defaultTimeout = timeout;
+  };
 
   const setMaxNotifications = (max) => {
-    config.value.maxNotifications = max
-  }
+    config.value.maxNotifications = max;
+  };
 
   // Computed properties
-  const hasNotifications = computed(() => notifications.value.length > 0)
-  const notificationCount = computed(() => notifications.value.length)
+  const hasNotifications = computed(() => notifications.value.length > 0);
+  const notificationCount = computed(() => notifications.value.length);
 
   return {
     // State
@@ -187,6 +196,6 @@ export function useToast() {
     setPosition,
     setOffset,
     setDefaultTimeout,
-    setMaxNotifications
-  }
+    setMaxNotifications,
+  };
 }

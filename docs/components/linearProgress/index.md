@@ -1,16 +1,16 @@
 # Linear Progress Component
 
-A customizable linear progress indicator component with support for determinate and indeterminate states, various sizes, and colors.
+A customizable linear progress indicator for determinate or indeterminate states with sizing, variant, and positioning controls.
 
 ## Overview
 
 The Linear Progress component provides:
 
 - Linear progress visualization with smooth animations
-- Support for both determinate and indeterminate states
-- Customizable height, colors, and appearance
-- Optional absolute positioning
-- Smooth animations and transitions
+- Determinate and indeterminate modes
+- Adjustable height and rounded styling
+- Variant-based color schemes
+- Optional absolute positioning for app bars or layouts
 
 ## When to Use
 
@@ -24,15 +24,13 @@ Use the Linear Progress component when you need to:
 
 ## Key Features
 
-- **Determinate Mode**: Show precise progress with percentage value
-- **Indeterminate Mode**: Display continuous loading animation
-- **Customizable Height**: Adjust the component height through the height prop
-- **Color Customization**: Set custom colors for both background and progress
-- **Absolute Positioning**: Option to position the progress bar absolutely
-- **Rounded Corners**: Option to use rounded corners for a softer look
-- **Custom Max Value**: Set a custom maximum value for progress calculation
-- **Smooth Animations**: Fluid transitions for progress updates
-- **Responsive Design**: Adapts to different screen sizes and contexts
+- **Determinate Mode**: Show precise progress using `v-model` and `max`.
+- **Indeterminate Mode**: Looping animation for unknown durations.
+- **Height Control**: Fine-tune track height to match dense or spacious layouts.
+- **Variants**: Built-in themes (e.g. `default`, `success`) that align with other components.
+- **Rounded Corners**: Enable pill-shaped tracks with the `rounded` prop.
+- **Absolute Positioning**: Stick progress bars to layout edges via `absolute`.
+- **Responsive**: Smooth width transitions that adapt to container size.
 
 [API Reference →](./api)
 

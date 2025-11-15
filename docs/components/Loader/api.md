@@ -6,9 +6,7 @@
 | --------------- | ------- | ----------------------------- | --------------------------------------------------------------------------------------------- |
 | `size`          | Number  | `40`                          | Size of the loader in pixels                                                                  |
 | `width`         | Number  | `4`                           | Width of the loader stroke in pixels                                                          |
-| `bgColor`       | String  | `'rgba(255, 255, 255, 0.75)'` | Background color of the loader wrapper                                                        |
-| `fillColor`     | String  | `'#000'`                      | Color of the loader's filled part                                                             |
-| `emptyColor`    | String  | `'#e0e0e0'`                   | Color of the loader's empty/track part                                                        |
+| `variant`       | String  | `'default'`                   | Applies themed colors for the overlay/backdrop and spinner                                    |
 | `isLocalLoader` | Boolean | `true`                        | If true, loader is positioned relative to its container; if false, it's fixed to the viewport |
 | `src`           | String  | `''`                          | URL of a custom loader image to use instead of the default spinner                            |
 
@@ -41,17 +39,11 @@ import { OLoader } from "your-component-library";
 </script>
 ```
 
-### Custom Size and Colors
+### Custom Size
 
 ```vue
 <template>
-  <OLoader
-    :size="60"
-    :width="6"
-    fillColor="#4a90e2"
-    emptyColor="#e8f0fe"
-    bgColor="rgba(255, 255, 255, 0.9)"
-  />
+  <OLoader :size="60" :width="6" />
 </template>
 
 <script setup>

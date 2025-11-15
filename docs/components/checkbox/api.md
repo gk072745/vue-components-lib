@@ -2,35 +2,33 @@
 
 ## Props
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `size` | String | `'md'` | Size of the checkbox button. Options: `'xs'`, `'sm'`, `'md'`, `'lg'`, `'xl'` |
-| `disabled` | Boolean | `false` | Disables the checkbox button |
-| `readonly` | Boolean | `false` | Makes the checkbox button read-only |
-| `label` | String | `''` | Label text for the checkbox button |
-| `value` | String/Number/Boolean | Required | Value associated with this checkbox button |
-| `modelValue` | Array | `[]` | v-model binding value |
-| `selected` | Array | `[]` | Alternative to modelValue |
-| `valueComparator` | Function | Default comparator | Custom function to compare values |
-| `innerTickColor` | String | `'#fff'` | Color of the checkbox button |
-| `backgroundColor` | String | `'#000'` | Color of the checkbox button |
-| `labelColor` | String | `'#000'` | Color of the label text |
-| `allItems` | Array | `[]` | items list for select All items at once |
-| `valueKey` | Array | `[]` | value key if items are in a object |
+| Prop              | Type                  | Default                                                           | Description                                                                |
+| ----------------- | --------------------- | ----------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `size`            | String                | `'md'`                                                            | Visual size. Options: `'xs'`, `'sm'`, `'md'`, `'lg'`, `'xl'`.              |
+| `disabled`        | Boolean               | `false`                                                           | Disables user interaction and lowers opacity.                              |
+| `readonly`        | Boolean               | `false`                                                           | Prevents changes while keeping the default appearance.                     |
+| `label`           | String                | `''`                                                              | Text displayed by the default `label` slot.                                |
+| `value`           | String/Number/Boolean | Required                                                          | Primitive value emitted when toggled.                                      |
+| `modelValue`      | Array                 | `[]`                                                              | Main two-way binding (use `v-model`) containing the selected values array. |
+| `selected`        | Array                 | `[]`                                                              | Optional controlled array; used when `modelValue` is not provided.         |
+| `valueComparator` | Function              | `(array, value) => Array.isArray(array) && array.includes(value)` | Custom comparator for complex data structures.                             |
+| `variant`         | String                | `'default'`                                                       | Visual variant class (e.g. `'default'`, `'success'`).                      |
+| `allItems`        | Array                 | `[]`                                                              | Full dataset leveraged when a checkbox acts as a “Select All” control.     |
+| `valueKey`        | String                | `''`                                                              | Property name to read from `allItems` objects to derive primitive values.  |
 
 ## Events
 
-| Event | Payload | Description |
-|-------|---------|-------------|
-| `update:modelValue` | Value | Emitted when selection changes |
-| `change` | Value, InputValue, Event | Emitted when selection changes with additional context |
+| Event               | Payload                          | Description                                                                                   |
+| ------------------- | -------------------------------- | --------------------------------------------------------------------------------------------- |
+| `update:modelValue` | `newValues`                      | Emitted with the updated array whenever the selection changes.                                |
+| `change`            | `newValues, toggledValue, event` | Fires alongside `update:modelValue` and passes the toggled value plus the original DOM event. |
 
 ## Slots
 
-| Slot | Props | Description |
-|------|-------|-------------|
-| `icon` | `{ isChecked }` | Custom checkbox button icon |
-| `label` | `{ isChecked }` | Custom label content |
+| Slot    | Props           | Description                         |
+| ------- | --------------- | ----------------------------------- |
+| `icon`  | `{ isChecked }` | Replaces the default checkbox icon. |
+| `label` | `{ isChecked }` | Custom label content.               |
 
 ## Methods
 
@@ -42,21 +40,14 @@ The component doesn't expose any methods via template refs.
 
 ```vue
 <template>
-  <OCheckbox
-    v-model="selectedOption"
-    label="Option 1"
-    value="option1"
-    innerTickColor="teal"
-    backgroundColor="red"
-    labelColor="green" 
-  />
+  <OCheckbox v-model="selected" label="Subscribe to updates" value="updates" />
 </template>
 
 <script setup>
-import { ref } from 'vue'
-import { OCheckbox } from 'your-component-library'
+import { ref } from "vue";
+import { OCheckbox } from "your-component-library";
 
-const selectedOption = ref([])
+const selected = ref([]);
 </script>
 ```
 
@@ -68,60 +59,65 @@ const selectedOption = ref([])
     <OCheckbox
       v-for="option in options"
       :key="option.value"
-      v-model="selectedOption"
+      v-model="selectedOptions"
       :label="option.label"
       :value="option.value"
       size="md"
     />
   </div>
-  
-  <div>Selected: {{ selectedOption.join(', ') }}</div>
+
+  <div>Selected: {{ selectedOptions.join(", ") }}</div>
 </template>
 
 <script setup>
-import { ref } from 'vue'
-import { OCheckbox } from 'your-component-library'
+import { ref } from "vue";
+import { OCheckbox } from "your-component-library";
 
 const options = [
-  { label: 'Option 1', value: 'option1' },
-  { label: 'Option 2', value: 'option2' },
-  { label: 'Option 3', value: 'option3' }
-]
+  { label: "Email", value: "email" },
+  { label: "SMS", value: "sms" },
+  { label: "Push", value: "push" },
+];
 
-const selectedOption = ref([])
+const selectedOptions = ref([]);
 </script>
 ```
 
-#### Multiple Selection Mode
+#### Select All Toggle
 
 ```vue
 <template>
-  <div class="checkbox-group">
+  <div class="select-all-demo">
     <OCheckbox
-      v-for="option in options"
-      :key="option.value"
-      v-model="selectedOptions"
-      :label="option.label"
-      :value="option.value"
-      :allItems="options"
-      valueKey="value"
+      v-model="selectedIds"
+      label="Select All"
+      value="selectAll"
+      :allItems="items"
+      valueKey="id"
     />
+
+    <OCheckbox
+      v-for="item in items"
+      :key="item.id"
+      v-model="selectedIds"
+      :label="item.name"
+      :value="item.id"
+    />
+
+    <div>Selected IDs: {{ selectedIds.join(", ") }}</div>
   </div>
-  
-  <div>Selected: {{ selectedOptions.join(', ') }}</div>
 </template>
 
 <script setup>
-import { ref } from 'vue'
-import { OCheckbox } from 'your-component-library'
+import { ref } from "vue";
+import { OCheckbox } from "your-component-library";
 
-const options = [
-  { label: 'Select All', value: 'selectAll' },
-  { label: 'Option 1', value: 'option1' },
-  { label: 'Option 2', value: 'option2' },
-  { label: 'Option 3', value: 'option3' }
-]
+const items = [
+  { id: 1, name: "Item 1" },
+  { id: 2, name: "Item 2" },
+  { id: 3, name: "Item 3" },
+];
 
-const selectedOptions = ref([])
+const selectedIds = ref([]);
 </script>
 ```

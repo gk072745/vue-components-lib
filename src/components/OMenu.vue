@@ -1,39 +1,6 @@
-<template>
-  <div class="custom-menu-container" ref="menuContainer">
-    <!-- Trigger element using a slot -->
-    <div
-      ref="triggerEl"
-      @click="handleTriggerClick"
-      @mouseenter="triggerType === 'hover' ? handleMouseEnter() : null"
-      @mouseleave="triggerType === 'hover' ? handleMouseLeave() : null"
-    >
-      <slot name="trigger"></slot>
-    </div>
-
-    <!-- Menu content using teleport to move it to body for better positioning -->
-    <Teleport to="body">
-      <Transition name="menu-fade">
-        <div
-          v-if="isOpen"
-          ref="menuEl"
-          class="menu-content"
-          :style="menuStyle"
-          @mouseenter="triggerType === 'hover' ? clearHoverTimeout() : null"
-          @mouseleave="triggerType === 'hover' ? handleMenuMouseLeave() : null"
-          @click.stop
-        >
-          <slot name="content"></slot>
-        </div>
-      </Transition>
-    </Teleport>
-  </div>
-</template>
-
 <script setup>
-import { ref, computed, onMounted, onUnmounted, watch, nextTick, inject } from 'vue';
-
-const convertRemToPixels = inject('convertRemToPixels', null);
-
+import { ref, computed, onMounted, onUnmounted, watch, nextTick } from 'vue';
+import { remToPixels } from '../composables/useRemToPixel.js';
 
 // Props
 const props = defineProps({
@@ -50,7 +17,20 @@ const props = defineProps({
     type: String,
     default: 'bottom',
     validator: (value) =>
-      ['top', 'bottom', 'left', 'right', 'top-start', 'top-end', 'bottom-start', 'bottom-end'].includes(value),
+      [
+        'top',
+        'bottom',
+        'left',
+        'right',
+        'top-start',
+        'top-end',
+        'bottom-start',
+        'bottom-end',
+        'left-top',
+        'left-bottom',
+        'right-top',
+        'right-bottom',
+      ].includes(value),
   },
   closeOnOutsideClick: {
     type: Boolean,
@@ -68,6 +48,32 @@ const props = defineProps({
     type: Boolean,
     default: true,
   },
+  menuContentClass: {
+    type: Array,
+    default: [],
+  },
+  disabled: {
+    type: Boolean,
+    default: false,
+  },
+  fixedX: {
+    type: String,
+    required: false,
+    default: '',
+  },
+  fixedY: {
+    type: String,
+    required: false,
+    default: '',
+  },
+  menuId: {
+    type: String,
+    default: '',
+  },
+  stopPropagation: {
+    type: Boolean,
+    default: true,
+  },
 });
 
 // Emits
@@ -79,15 +85,16 @@ const triggerEl = ref(null);
 const menuEl = ref(null);
 const isOpen = ref(false);
 const hoverTimeoutId = ref(null);
-const menuPosition = ref({ top: '0px', left: '0px' });
+const menuPosition = ref({ top: '0px', left: '0px', width: props.width });
 const actualPlacement = ref(props.placement);
+const maxRetries = ref(0);
 
 // Computed
 const menuStyle = computed(() => {
   return {
     position: 'absolute',
-    top: menuPosition.value.top,
-    left: menuPosition.value.left,
+    top: props.fixedY ? props.fixedY : menuPosition.value.top,
+    left: props.fixedX ? props.fixedX : menuPosition.value.left,
     width: menuPosition.value.width,
     zIndex: 1000,
     visibility: isOpen.value ? 'visible' : 'hidden',
@@ -97,7 +104,9 @@ const menuStyle = computed(() => {
 // Methods
 const handleTriggerClick = (event) => {
   event.preventDefault();
-  event.stopPropagation();
+  if (props.stopPropagation) {
+    event.stopPropagation();
+  }
 
   if (props.triggerType === 'click') {
     toggleMenu();
@@ -113,17 +122,17 @@ const toggleMenu = () => {
 };
 
 const openMenu = () => {
+  if (props.disabled) return;
   if (isOpen.value) return;
 
   isOpen.value = true;
   emit('open');
 
-  nextTick(() => {
-    updatePosition();
-  });
+  updatePosition();
 };
 
 const closeMenu = () => {
+  if (props.disabled) return;
   if (!isOpen.value) return;
 
   isOpen.value = false;
@@ -179,7 +188,7 @@ const detectCollisions = (position, menuRect) => {
     left: position.left < viewport.scrollLeft,
     right: position.left + menuRect.width > viewport.scrollLeft + viewport.width,
   };
-  
+
   return collisions;
 };
 
@@ -197,7 +206,7 @@ const getFlippedPlacement = (placement, collisions) => {
   if (placement.includes('left') && collisions.left && !collisions.right) {
     return placement.replace('left', 'right');
   }
-  
+
   return placement;
 };
 
@@ -211,8 +220,8 @@ const calculatePosition = () => {
   const menuRect = menuEl.value.getBoundingClientRect();
   const viewport = getViewportBounds();
 
-  const offsetX = convertRemToPixels(props.offset[0]);
-  const offsetY = convertRemToPixels(props.offset[1]);
+  const offsetX = remToPixels(props.offset[0]);
+  const offsetY = remToPixels(props.offset[1]);
 
   // Calculate width first
   let width = 'auto';
@@ -224,26 +233,28 @@ const calculatePosition = () => {
 
   // Calculate initial position based on placement
   let position = calculateInitialPosition(triggerRect, menuRect, props.placement, offsetX, offsetY, viewport);
-  
+
   // Detect collisions
   const collisions = detectCollisions(position, menuRect);
-  
+
   // Get flipped placement if needed
   const flippedPlacement = getFlippedPlacement(props.placement, collisions);
   actualPlacement.value = flippedPlacement;
-  
+
   // Recalculate with flipped placement if it changed
   if (flippedPlacement !== props.placement) {
     position = calculateInitialPosition(triggerRect, menuRect, flippedPlacement, offsetX, offsetY, viewport);
   }
-  
+
   // Final adjustments to keep within viewport bounds
   position = adjustForViewportBounds(position, menuRect, viewport);
 
   return {
     top: `${position.top}px`,
     left: `${position.left}px`,
-    width
+    width,
+    menuRect: menuRect,
+    triggerRect: triggerRect,
   };
 };
 
@@ -266,6 +277,22 @@ const calculateInitialPosition = (triggerRect, menuRect, placement, offsetX, off
     case 'top-end':
       top = triggerRect.top + viewport.scrollTop - menuRect.height - offsetY;
       left = triggerRect.right + viewport.scrollLeft - menuRect.width - offsetX;
+      break;
+    case 'left-top':
+      top = triggerRect.top + viewport.scrollTop + offsetY;
+      left = triggerRect.left + viewport.scrollLeft - menuRect.width - offsetX;
+      break;
+    case 'left-bottom':
+      top = triggerRect.bottom + viewport.scrollTop - menuRect.height + offsetY;
+      left = triggerRect.left + viewport.scrollLeft - menuRect.width - offsetX;
+      break;
+    case 'right-top':
+      top = triggerRect.top + viewport.scrollTop + offsetY;
+      left = triggerRect.right + viewport.scrollLeft + offsetX;
+      break;
+    case 'right-bottom':
+      top = triggerRect.bottom + viewport.scrollTop - menuRect.height + offsetY;
+      left = triggerRect.right + viewport.scrollLeft + offsetX;
       break;
     case 'top':
       top = triggerRect.top + viewport.scrollTop - menuRect.height - offsetY;
@@ -291,31 +318,43 @@ const calculateInitialPosition = (triggerRect, menuRect, placement, offsetX, off
 
 const adjustForViewportBounds = (position, menuRect, viewport) => {
   let { top, left } = position;
-  
+
   // Adjust horizontal position
   if (left < viewport.scrollLeft) {
     left = viewport.scrollLeft + 8; // 8px padding from edge
   } else if (left + menuRect.width > viewport.scrollLeft + viewport.width) {
     left = viewport.scrollLeft + viewport.width - menuRect.width - 8;
   }
-  
+
   // Adjust vertical position
   if (top < viewport.scrollTop) {
     top = viewport.scrollTop + 8;
   } else if (top + menuRect.height > viewport.scrollTop + viewport.height) {
     top = viewport.scrollTop + viewport.height - menuRect.height - 8;
   }
-  
+
   return { top, left };
 };
 
 const updatePosition = () => {
   if (menuEl.value && isOpen.value && triggerEl.value) {
-    const newPosition = calculatePosition();
-    menuPosition.value = newPosition;
+    nextTick(() => {
+      const { menuRect, triggerRect, ...newPosition } = calculatePosition();
+      menuPosition.value = newPosition;
+      reCalculatePosition(menuRect, triggerRect);
+    });
   }
 };
 
+const reCalculatePosition = (menuRect) => {
+  const isInvalid = menuRect.x <= 0 || menuRect.y <= 0 || menuRect.width <= 0 || menuRect.height <= 0;
+  if (isInvalid && maxRetries.value < 3) {
+    maxRetries.value++;
+    updatePosition();
+  } else {
+    maxRetries.value = 0;
+  }
+};
 // Event handlers
 const handleOutsideClick = (event) => {
   if (!props.closeOnOutsideClick || !isOpen.value) return;
@@ -351,6 +390,31 @@ const handleScroll = () => {
   }
 };
 
+const handleMouseToggleEvents = (type) => {
+  if (props.triggerType === 'hover') {
+    switch (type) {
+      case 'enter':
+        handleMouseEnter();
+        break;
+      case 'leave':
+        handleMouseLeave();
+        break;
+    }
+  }
+};
+
+const getMenuTriggerId = () => {
+  if (props.menuId) {
+    return props.menuId + 'Trigger';
+  }
+};
+
+const getMenuContentId = () => {
+  if (props.menuId) {
+    return props.menuId + 'Content';
+  }
+};
+
 // Lifecycle
 onMounted(() => {
   document.addEventListener('click', handleOutsideClick, true);
@@ -372,8 +436,15 @@ watch(
   () => props.placement,
   () => {
     if (isOpen.value) {
-      nextTick(() => updatePosition());
+      updatePosition();
     }
+  }
+);
+
+watch(
+  () => props.width,
+  () => {
+    menuPosition.value.width = props.width;
   }
 );
 
@@ -387,22 +458,57 @@ defineExpose({
 });
 </script>
 
-<style scoped>
+<template>
+  <div class="custom-menu-container" ref="menuContainer">
+    <!-- Trigger element using a slot -->
+    <div
+      ref="triggerEl"
+      class="menu-trigger-element"
+      :id="getMenuTriggerId()"
+      @click="handleTriggerClick"
+      @mouseenter="handleMouseToggleEvents('enter')"
+      @mouseleave="handleMouseToggleEvents('leave')"
+    >
+      <slot name="trigger" :isOpen="isOpen"></slot>
+    </div>
+
+    <!-- Menu content using teleport to move it to body for better positioning -->
+    <Teleport to="body">
+      <Transition name="menu-fade">
+        <div
+          v-show="isOpen"
+          ref="menuEl"
+          class="menu-content"
+          :id="getMenuContentId()"
+          :style="menuStyle"
+          :class="menuContentClass"
+          @mouseenter="triggerType === 'hover' ? clearHoverTimeout() : null"
+          @mouseleave="triggerType === 'hover' ? handleMenuMouseLeave() : null"
+          @click.stop
+        >
+          <slot name="content"></slot>
+        </div>
+      </Transition>
+    </Teleport>
+  </div>
+</template>
+
+<style lang="scss" scoped>
 .custom-menu-container {
   position: relative;
   display: inline-block;
-}
 
-.menu-content {
-  background: white;
-  border-radius: 0.5rem;
-  border: 1px solid #e5e7eb;
-  box-shadow:
-    0 10px 15px -3px rgba(0, 0, 0, 0.1),
-    0 4px 6px -2px rgba(0, 0, 0, 0.05);
-  min-width: 7.5rem;
-  max-height: 18.75rem;
-  overflow-y: auto;
+  .menu-content {
+    background: white;
+    border-radius: 0.5rem;
+    border: 1px solid #e5e7eb;
+    box-shadow:
+      0 10px 15px -3px rgba(0, 0, 0, 0.1),
+      0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    min-width: 7.5rem;
+    max-height: 18.75rem;
+    overflow-y: auto;
+  }
 }
 
 .menu-fade-enter-active {
@@ -419,11 +525,11 @@ defineExpose({
 
 .menu-fade-enter-from {
   opacity: 0;
-  transform: translateY(-4px);
+  transform: translateY(-0.25rem);
 }
 
 .menu-fade-leave-to {
   opacity: 0;
-  transform: translateY(-4px);
+  transform: translateY(-0.25rem);
 }
 </style>

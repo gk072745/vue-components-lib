@@ -87,6 +87,8 @@ A simple vertical app bar with default configuration.
   <OVerticalAppBar
     title="My Application"
     :items="navigationItems"
+    v-model="isVisible"
+    v-model:activeItem="activeItem"
     @logo-click="handleLogoClick"
     @close-click="handleCloseClick"
   />
@@ -94,6 +96,9 @@ A simple vertical app bar with default configuration.
 
 <script setup>
 import { ref } from "vue";
+
+const isVisible = ref(true);
+const activeItem = ref("dashboard");
 
 const navigationItems = ref([
   {
@@ -125,7 +130,7 @@ const handleLogoClick = () => {
 };
 
 const handleCloseClick = () => {
-  console.log("Close clicked");
+  isVisible.value = false;
 };
 </script>
 ```
@@ -143,13 +148,10 @@ const handleCloseClick = () => {
       v-if="isAppBarVisible"
       title="My Application"
       :items="navigationItems"
+      v-model:activeItem="activeItem"
       @logo-click="handleLogoClick"
       @close-click="handleCloseClick"
-    >
-      <template #right-content>
-        <button class="hide-btn" @click="hideDemo">Hide</button>
-      </template>
-    </OVerticalAppBar>
+    />
   </div>
 </div>
 
@@ -162,19 +164,26 @@ App bar with custom colors and styling.
 ```vue
 <template>
   <OVerticalAppBar
-    v-model="showDemo"
+    v-model="isVisible"
     title="Custom Styled App Bar"
     :items="navigationItems"
-    :backgroundColor="'#2c3e50'"
-    :titleColor="'#ffffff'"
-    :width="'25rem'"
     :elevation="true"
-  >
-    <template #closeBtn>
-      <button class="hide-btn" @click="hideDemo">Hide</button>
-    </template>
-  </OVerticalAppBar>
+  />
 </template>
+
+<script setup>
+import { ref } from "vue";
+
+const isVisible = ref(true);
+
+const navigationItems = ref([
+  {
+    label: "Dashboard",
+    value: "dashboard",
+    icon: "dashboard-icon.svg",
+  }
+]);
+</script>
 ```
 
 ### Demo
@@ -186,15 +195,8 @@ App bar with custom colors and styling.
     v-model="showDemo"
     title="Custom Styled App Bar"
     :items="navigationItems"
-    :backgroundColor="'#2c3e50'"
-    :titleColor="'#ffffff'"
-    :width="'25rem'"
     :elevation="true"
-  >
-    <template #closeBtn>
-      <button class="hide-btn" @click="hideDemo">Hide</button>
-    </template>
-  </OVerticalAppBar>
+  />
 </div>
 
 ## With Custom Logo
@@ -206,19 +208,17 @@ App bar with a custom logo and title.
 ```vue
 <template>
   <OVerticalAppBar
-    v-model="showDemo"
-    :logo="'https://cdn-icons-png.flaticon.com/512/1785/1785213.png'"
+    v-model="isVisible"
+    :logo="customLogo"
     title="Custom Logo App Bar"
     :roundedLogo="true"
-    :logoSize="'3rem'"
-  >
-    <template #closeBtn>
-      <button class="hide-btn" @click="hideDemo">Hide</button>
-    </template>
-  </OVerticalAppBar>
+  />
 </template>
 
 <script setup>
+import { ref } from "vue";
+
+const isVisible = ref(true);
 const customLogo = "https://cdn-icons-png.flaticon.com/512/1785/1785213.png";
 </script>
 ```
@@ -233,12 +233,7 @@ const customLogo = "https://cdn-icons-png.flaticon.com/512/1785/1785213.png";
     :logo="'https://cdn-icons-png.flaticon.com/512/1785/1785213.png'"
     title="Custom Logo App Bar"
     :roundedLogo="true"
-    :logoSize="'3rem'"
-  >
-    <template #closeBtn>
-      <button class="hide-btn" @click="hideDemo">Hide</button>
-    </template>
-  </OVerticalAppBar>
+  />
 </div>
 
 ## Position Examples
@@ -256,22 +251,15 @@ App bar with different positioning options.
       title="Left Position"
       :items="navigationItems"
       position="left"
-    >
-      <template #right-content>
-        <button class="hide-btn" @click="hideDemo">Hide</button>
-      </template>
-    </OVerticalAppBar>
+    />
 
     <h3>Right Position</h3>
-  <OVerticalAppBar
-    v-model="showDemo"
-    title="Right Position"
-    :items="navigationItems"
-    position="right"
-  >
-    <template #right-content>
-      <button class="hide-btn" @click="hideDemo">Hide</button>
-    </template>
+    <OVerticalAppBar
+      v-model="showDemo"
+      title="Right Position"
+      :items="navigationItems"
+      position="right"
+    />
   </div>
 </template>
 ```
@@ -287,11 +275,7 @@ App bar with different positioning options.
     title="Left Position"
     :items="navigationItems"
     position="left"
-  >
-    <template #right-content>
-      <button class="hide-btn" @click="hideDemo">Hide</button>
-    </template>
-  </OVerticalAppBar>
+  />
 </div>
 
 <div v-if="showDemo && activeDemo === 'right'" class="demo-container">
@@ -300,11 +284,7 @@ App bar with different positioning options.
     title="Right Position"
     :items="navigationItems"
     position="right"
-  >
-    <template #right-content>
-      <button class="hide-btn" @click="hideDemo">Hide</button>
-    </template>
-  </OVerticalAppBar>
+  />
 </div>
 
 ## Expandable Behavior
@@ -323,11 +303,7 @@ App bar with different expandable behaviors.
       :items="navigationItems"
       :expandOnHover="true"
       :persistIconsOnHide="true"
-    >
-      <template #right-content>
-        <button class="hide-btn" @click="hideDemo">Hide</button>
-      </template>
-    </OVerticalAppBar>
+    />
 
     <h3>Expand on Click</h3>
     <OVerticalAppBar
@@ -336,11 +312,7 @@ App bar with different expandable behaviors.
       :items="navigationItems"
       :expandOnClick="true"
       :persistIconsOnHide="true"
-    >
-      <template #right-content>
-        <button class="hide-btn" @click="hideDemo">Hide</button>
-      </template>
-    </OVerticalAppBar>
+    />
   </div>
 </template>
 ```
@@ -357,11 +329,7 @@ App bar with different expandable behaviors.
     :items="navigationItems"
     :expandOnHover="true"
     :persistIconsOnHide="true"
-  >
-    <template #right-content>
-      <button class="hide-btn" @click="hideDemo">Hide</button>
-    </template>
-  </OVerticalAppBar>
+  />
 </div>
 
 <div v-if="activeDemo === 'click'" class="demo-container">
@@ -371,11 +339,7 @@ App bar with different expandable behaviors.
     :items="navigationItems"
     :expandOnClick="true"
     :persistIconsOnHide="true"
-  >
-    <template #right-content>
-      <button class="hide-btn" @click="hideDemo">Hide</button>
-    </template>
-  </OVerticalAppBar>
+  />
 </div>
 
 ## Custom Navigation Items
@@ -472,9 +436,6 @@ App bar with custom navigation items and styling.
           <span class="nav-label">{{ item.label }}</span>
         </div>
       </div>
-    </template>
-    <template #right-content>
-      <button class="hide-btn" @click="hideDemo">Hide</button>
     </template>
   </OVerticalAppBar>
 </div>

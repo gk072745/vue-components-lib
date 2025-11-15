@@ -2,15 +2,15 @@
 
 ## Props
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `accordionTextRef` | String | `''` | The text to display in the accordion header |
-| `isTextRefI18` | Boolean | `false` | Whether the header text is an i18n key |
+| Prop               | Type    | Default | Description                                 |
+| ------------------ | ------- | ------- | ------------------------------------------- |
+| `accordionTextRef` | String  | `''`    | The text to display in the accordion header |
+| `isTextRefI18`     | Boolean | `false` | Whether the header text is an i18n key      |
 
 ## Slots
 
-| Slot | Description |
-|------|-------------|
+| Slot               | Description                                            |
+| ------------------ | ------------------------------------------------------ |
 | `accordionContent` | Content to be displayed when the accordion is expanded |
 
 ## Methods
@@ -27,14 +27,16 @@ The component doesn't emit any events.
 <template>
   <OAccordion accordionTextRef="Section Title">
     <template #accordionContent>
-      <p>This is the content that will be shown when the accordion is expanded.</p>
+      <p>
+        This is the content that will be shown when the accordion is expanded.
+      </p>
       <p>You can include any HTML or components here.</p>
     </template>
   </OAccordion>
 </template>
 
 <script setup>
-import { OAccordion } from 'your-component-library'
+import { OAccordion } from "your-component-library";
 </script>
 ```
 

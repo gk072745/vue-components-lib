@@ -1,258 +1,170 @@
 # Loader Component Demo
 
-This page demonstrates the Loader component with various configurations and examples.
+This page showcases the Loader component in common scenarios using its current API.
 
 ## Basic Loader
 
-A simple loader with default settings.
+The default spinner overlay.
 
 ```vue
 <template>
   <OLoader />
 </template>
-
-<script setup>
-import { OLoader } from "your-component-library";
-</script>
 ```
 
 <OLoader />
 
-## Different Sizes
+## Sizes & Stroke Width
 
-Loaders in different sizes.
-
-```vue
-<template>
-  <div class="size-demo">
-    <OLoader :size="24" />
-    <OLoader :size="40" />
-    <OLoader :size="60" />
-    <OLoader :size="80" />
-  </div>
-</template>
-
-<script setup>
-import { OLoader } from "your-component-library";
-</script>
-
-<style>
-.size-demo {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-}
-</style>
-```
-
-<div class="size-demo">
-  <OLoader :size="24" />
-  <OLoader :size="40" />
-  <OLoader :size="60" />
-  <OLoader :size="80" />
-</div>
-
-## Custom Colors
-
-Loaders with custom colors for background, fill, and track.
+Control the overall spinner diameter with `size` and stroke thickness with `width`.
 
 ```vue
 <template>
-  <div class="color-demo">
-    <OLoader
-      fillColor="#4a90e2"
-      emptyColor="#e8f0fe"
-      bgColor="rgba(255, 255, 255, 0.9)"
-    />
-
-    <OLoader
-      fillColor="#e24a4a"
-      emptyColor="#fde8e8"
-      bgColor="rgba(255, 255, 255, 0.9)"
-    />
-
-    <OLoader
-      fillColor="#4ae24a"
-      emptyColor="#e8fde8"
-      bgColor="rgba(255, 255, 255, 0.9)"
-    />
+  <div class="loader-row">
+    <OLoader :size="24" :width="3" />
+    <OLoader :size="40" :width="4" />
+    <OLoader :size="64" :width="6" />
   </div>
 </template>
-
-<script setup>
-import { OLoader } from "your-component-library";
-</script>
-
-<style>
-.color-demo {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-}
-</style>
 ```
 
-<div class="color-demo">
-  <OLoader
-    fillColor="#4a90e2"
-    emptyColor="#e8f0fe"
-    bgColor="rgba(255, 255, 255, 0.9)"
-  />
-  
-  <OLoader
-    fillColor="#e24a4a"
-    emptyColor="#fde8e8"
-    bgColor="rgba(255, 255, 255, 0.9)"
-  />
-  
-  <OLoader
-    fillColor="#4ae24a"
-    emptyColor="#e8fde8"
-    bgColor="rgba(255, 255, 255, 0.9)"
-  />
+<div class="loader-row">
+  <OLoader :size="24" :width="3" />
+  <OLoader :size="40" :width="4" />
+  <OLoader :size="64" :width="6" />
 </div>
 
-## Custom Image Loader
+## Variants
 
-Loader with a custom image instead of the default spinner.
+Use the `variant` prop to switch overlay and spinner colors without custom CSS.
 
 ```vue
 <template>
-  <div class="image-demo">
-    <OLoader src="https://i.gifer.com/ZZ5H.gif" :size="48" />
+  <div class="loader-row">
+    <OLoader variant="default" />
+    <OLoader variant="success" />
   </div>
 </template>
-
-<script setup>
-import { OLoader } from "your-component-library";
-</script>
-
-<style>
-.image-demo {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-}
-</style>
 ```
 
-<div class="image-demo">
-  <OLoader src="https://i.gifer.com/ZZ5H.gif" :size="48" />
+<div class="loader-row">
+  <OLoader variant="default" />
+  <OLoader variant="success" />
 </div>
+
+## Custom Image
+
+Provide `src` to replace the spinner with a brand animation or GIF.
+
+```vue
+<template>
+  <OLoader src="https://i.gifer.com/ZZ5H.gif" :size="64" />
+</template>
+```
+
+<OLoader src="https://i.gifer.com/ZZ5H.gif" :size="64" />
 
 ## Local Loader
 
-Loader positioned relative to its container.
+Switch `isLocalLoader` to `true` to keep the overlay scoped to a container.
 
 ```vue
 <template>
-  <div class="local-demo">
-    <div class="content-wrapper">
-      <OLoader :isLocalLoader="true" :size="32" />
-      <div class="content">
-        <h3>Content Area</h3>
-        <p>This is where your content would appear.</p>
-      </div>
+  <div class="local-loader">
+    <OLoader :isLocalLoader="true" :size="40" />
+    <div class="local-loader__content">
+      Fetching dashboard data…
     </div>
   </div>
 </template>
-
-<script setup>
-import { OLoader } from "your-component-library";
-</script>
-
-<style>
-.local-demo {
-  margin: 24px 0;
-}
-
-.content-wrapper {
-  position: relative;
-  min-height: 200px;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
-  padding: 24px;
-}
-
-.content {
-  text-align: center;
-}
-</style>
 ```
 
-<div class="local-demo">
-  <div class="content-wrapper">
-    <OLoader :isLocalLoader="true" :size="32" />
-    <div class="content">
-      <h3>Content Area</h3>
-      <p>This is where your content would appear.</p>
-    </div>
+<div class="local-loader">
+  <OLoader :isLocalLoader="true" :size="40" />
+  <div class="local-loader__content">
+    Fetching dashboard data…
   </div>
 </div>
 
-## Custom Loader Content
+## Custom Slot Content
 
-Loader with custom content using the default slot.
+Use the default slot to replace the spinner entirely.
 
 ```vue
 <template>
-  <div class="custom-demo">
-    <OLoader>
-      <div class="custom-loader">
-        <span>Loading</span>
-        <div class="dots"><span>.</span><span>.</span><span>.</span></div>
-      </div>
-    </OLoader>
-  </div>
+  <OLoader>
+    <div class="text-loader">
+      Loading
+      <span class="text-loader__dots">
+        <span>.</span><span>.</span><span>.</span>
+      </span>
+    </div>
+  </OLoader>
 </template>
+```
 
-<script setup>
-import { OLoader } from "your-component-library";
-</script>
+<OLoader>
+  <div class="text-loader">
+    Loading
+    <span class="text-loader__dots">
+      <span>.</span><span>.</span><span>.</span>
+    </span>
+  </div>
+</OLoader>
 
-<style>
-.custom-demo {
+<style scoped>
+.loader-row {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 1.5rem;
+  flex-wrap: wrap;
 }
 
-.custom-loader {
-  display: flex;
+.local-loader {
+  position: relative;
+  min-height: 180px;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.local-loader__content {
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.text-loader {
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 1.2rem;
-  color: #333;
+  gap: 0.25rem;
+  font-size: 1.25rem;
+  font-weight: 600;
 }
 
-.dots span {
-  animation: dots 1.5s infinite;
-  animation-delay: calc(var(--i) * 0.2s);
+.text-loader__dots span {
+  animation: loader-dots 1.2s infinite;
+  display: inline-block;
+  margin-left: 0.1rem;
 }
 
-@keyframes dots {
+.text-loader__dots span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.text-loader__dots span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes loader-dots {
   0%,
   20% {
     opacity: 0;
   }
-  50% {
+  40% {
     opacity: 1;
   }
-  80%,
   100% {
     opacity: 0;
   }
 }
 </style>
-```
-
-<div class="custom-demo">
-  <OLoader>
-    <div class="custom-loader">
-      <span>Loading</span>
-      <div class="dots">
-        <span>.</span><span>.</span><span>.</span>
-      </div>
-    </div>
-  </OLoader>
-</div>

@@ -4,41 +4,77 @@
 
 | Prop               | Type    | Default   | Description                                 |
 | ------------------ | ------- | --------- | ------------------------------------------- |
-| width              | String  | '20rem'   | Width of the app bar                        |
-| height             | String  | '100%'    | Height of the app bar                       |
-| elevation          | Boolean | true      | Whether to show elevation/shadow            |
-| floating           | Boolean | true      | Whether the app bar should float            |
-| sticky             | Boolean | true      | Whether the app bar should be sticky        |
-| logo               | String  | ''        | URL or SVG string for the logo              |
-| roundedLogo        | Boolean | false     | Whether to show rounded logo                |
-| title              | String  | ''        | Title text                                  |
-| showCloseButton    | Boolean | true      | Whether to show close button                |
-| prependHeight      | String  | '4rem'    | Height of the prepend section               |
-| navigationLogoSize | String  | '2.5rem'  | Size of navigation icons                    |
-| logoSize           | String  | '2.5rem'  | Size of the logo                            |
-| titleColor         | String  | '#111'    | Color of the title text                     |
-| backgroundColor    | String  | '#f2f2f2' | Background color                            |
-| modelValue         | Boolean | true      | Controls visibility of the app bar          |
-| persistIconsOnHide | Boolean | true      | Whether to show icons when collapsed        |
-| expandOnHover      | Boolean | false     | Whether to expand on hover                  |
-| expandOnClick      | Boolean | true      | Whether to expand on click                  |
-| overlay            | Boolean | true      | Whether to show overlay backdrop            |
-| position           | String  | 'left'    | Position of the app bar ('left' or 'right') |
-| transitionDuration | String  | '0.3s'    | Duration of transitions                     |
-| items              | Array   | []        | Navigation items array                      |
-| activeItem         | String  | ''        | Currently active item                       |
-| showChevron        | Boolean | true      | Whether to show chevron icons               |
-| multiExpand        | Boolean | true      | Whether to allow multiple expanded sections |
+| elevation          | Boolean | `true`    | Whether to show elevation/shadow            |
+| floating           | Boolean | `true`    | Whether the app bar should float            |
+| sticky             | Boolean | `true`    | Whether the app bar should be sticky        |
+| logo               | String  | `''`      | URL or SVG string for the logo              |
+| roundedLogo        | Boolean | `false`   | Whether to show rounded logo                |
+| title              | String  | `''`      | Title text                                  |
+| showCloseButton    | Boolean | `true`    | Whether to show close button                |
+| modelValue         | Boolean | `true`    | Controls visibility of the app bar (v-model) |
+| persistIconsOnHide | Boolean | `true`    | Whether to show icons when collapsed        |
+| expandOnHover      | Boolean | `false`   | Whether to expand on hover                  |
+| expandOnClick      | Boolean | `true`    | Whether to expand on click                  |
+| overlay            | Boolean | `true`    | Whether to show overlay backdrop            |
+| position           | String  | `'left'`  | Position of the app bar (`'left'` or `'right'`) |
+| items              | Array   | `[]`      | Navigation items array                      |
+| activeItem         | String  | `''`      | Currently active item (v-model)             |
+| showChevron        | Boolean | `true`    | Whether to show chevron icons               |
+| multiExpand        | Boolean | `true`    | Whether to allow multiple expanded sections |
+
+### Navigation Items Structure
+
+Each item in the `items` array should have the following structure:
+
+| Property | Type   | Required | Description                                    |
+|----------|--------|----------|------------------------------------------------|
+| `label`  | String | Yes      | Display text for the navigation item          |
+| `value`  | String | Yes      | Unique identifier for the item                |
+| `icon`   | String | No       | URL or SVG string for the item icon           |
+| `children` | Array | No    | Array of child items (supports nested levels) |
+
+**Example:**
+```javascript
+const items = [
+  {
+    label: "Dashboard",
+    value: "dashboard",
+    icon: "dashboard-icon.svg",
+  },
+  {
+    label: "Settings",
+    value: "settings",
+    icon: "settings-icon.svg",
+    children: [
+      {
+        label: "Profile",
+        value: "profile",
+        icon: "profile-icon.svg",
+      },
+      {
+        label: "Security",
+        value: "security",
+        children: [
+          {
+            label: "Password",
+            value: "password",
+          }
+        ]
+      }
+    ]
+  }
+]
+```
 
 ## Events
 
-| Event             | Description                          |
-| ----------------- | ------------------------------------ |
-| logoClick         | Emitted when logo is clicked         |
-| closeClick        | Emitted when close button is clicked |
-| titleClick        | Emitted when title is clicked        |
-| update:modelValue | Emitted when visibility changes      |
-| update:activeItem | Emitted when active item changes     |
+| Event             | Payload | Description                          |
+| ----------------- | ------- | ------------------------------------ |
+| `logoClick`       | -       | Emitted when logo is clicked         |
+| `closeClick`      | -       | Emitted when close button is clicked |
+| `titleClick`      | -       | Emitted when title is clicked        |
+| `update:modelValue` | `Boolean` | Emitted when visibility changes (v-model) |
+| `update:activeItem` | `String` | Emitted when active item changes (v-model) |
 
 ## Slots
 
@@ -234,21 +270,57 @@ const handleItemClick = (item) => {
 </style>
 ```
 
-#### With Custom Styling
+#### With Nested Navigation Items
 
 ```vue
 <template>
   <OVerticalAppBar
-    title="Styled App Bar"
-    :width="'25rem'"
-    :height="'100vh'"
-    :elevation="true"
-    :floating="true"
-    :sticky="true"
-    :position="'left'"
-    :transition-duration="'0.4s'"
-    :backgroundColor="'#2c3e50'"
-    :titleColor="'#ffffff'"
+    title="My App"
+    :items="navigationItems"
+    v-model="isVisible"
+    v-model:activeItem="activeItem"
   />
 </template>
+
+<script setup>
+import { ref } from "vue";
+
+const isVisible = ref(true);
+const activeItem = ref("dashboard");
+
+const navigationItems = ref([
+  {
+    label: "Dashboard",
+    value: "dashboard",
+    icon: "dashboard-icon.svg",
+  },
+  {
+    label: "Settings",
+    value: "settings",
+    icon: "settings-icon.svg",
+    children: [
+      {
+        label: "Profile",
+        value: "profile",
+        icon: "profile-icon.svg",
+      },
+      {
+        label: "Security",
+        value: "security",
+        icon: "security-icon.svg",
+        children: [
+          {
+            label: "Password",
+            value: "password",
+          },
+          {
+            label: "Two-Factor",
+            value: "two-factor",
+          }
+        ]
+      }
+    ]
+  }
+]);
+</script>
 ```

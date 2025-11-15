@@ -17,25 +17,13 @@ const props = defineProps({
     type: Boolean,
     default: false,
   },
-  bgColor: {
+  variant: {
     type: String,
-    default: "grey",
-  },
-  activeBgColor: {
-    type: String,
-    default: "blue",
-  },
-  sliderColor: {
-    type: String,
-    default: (props) => props.inset ? "grey" : "white",
-  },
-  activeSliderColor: {
-    type: String,
-    default: (props) => (props.inset ? "grey" : "white"),
+    default: "default", // default, success
   },
   size: {
     type: String,
-    default: "md", //xs, sm, md, lg, xl
+    default: "xl", //xs, sm, md, lg, xl
   },
   label: {
     type: String,
@@ -56,13 +44,6 @@ const props = defineProps({
     //   true: 'On',
     //   false: 'Off',
     // }
-  },
-  dotLabelColors: {
-    type: Object,
-    default: () => ({
-      true: '#000',
-      false: '#000',
-    }),
   },
 });
 
@@ -96,6 +77,7 @@ const handleSwitchChange = () => {
       checked: internalValue,
       [size]: true,
       inset: inset,
+      [variant]: true,
     }"
     @click.prevent="handleSwitchChange"
   >
@@ -109,23 +91,9 @@ const handleSwitchChange = () => {
       :readonly="readonly"
       :disabled="disabled"
     />
-    <span
-      class="switch-slider"
-      :style="{
-        '--bg-color': bgColor,
-        '--active-bg-color': activeBgColor,
-        color: dotLabelColors?.[internalValue] || '#000',
-      }"
-    >
+    <span class="switch-slider">
       {{ dotLabels?.[internalValue] }}
-      <span
-        class="switch-slider-dot"
-        :style="{
-          '--slider-color': sliderColor,
-          '--active-slider-color': activeSliderColor,
-        }"
-      >
-      </span>
+      <span class="switch-slider-dot"> </span>
     </span>
     <slot name="right-label" v-if="label && labelPosition === 'right'">
       {{ label }}
@@ -151,11 +119,9 @@ const handleSwitchChange = () => {
     display: none;
 
     &:checked + .switch-slider {
-      background-color: var(--active-bg-color);
       justify-content: flex-start;
 
       .switch-slider-dot {
-        background-color: var(--active-slider-color);
         transform: translateX(-100%);
         margin: 0;
       }
@@ -166,7 +132,6 @@ const handleSwitchChange = () => {
     position: relative;
     min-width: 4rem;
     height: 2rem;
-    background-color: var(--bg-color);
     border-radius: 1rem;
     transition: all 0.3s ease;
     display: flex;
@@ -179,13 +144,75 @@ const handleSwitchChange = () => {
       left: 0;
       border-radius: 50%;
       transition: all 0.3s ease;
-      background-color: var(--slider-color);
       transform: translateX(0);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 0.5rem;
       overflow: hidden;
+    }
+  }
+
+  // Variant styles
+  &.default {
+    .switch-slider {
+      background-color: grey;
+      color: #000;
+    }
+
+    input:checked + .switch-slider {
+      background-color: grey;
+    }
+
+    &:not(.inset) {
+      .switch-slider-dot {
+        background-color: white;
+      }
+
+      input:checked + .switch-slider .switch-slider-dot {
+        background-color: white;
+      }
+    }
+
+    &.inset {
+      .switch-slider-dot {
+        background-color: white;
+      }
+
+      input:checked + .switch-slider .switch-slider-dot {
+        background-color: white;
+      }
+    }
+  }
+
+  &.success {
+    .switch-slider {
+      background-color: #ccffcc;
+      color: #000;
+    }
+
+    input:checked + .switch-slider {
+      background-color: #44ff44;
+    }
+
+    &:not(.inset) {
+      .switch-slider-dot {
+        background-color: white;
+      }
+
+      input:checked + .switch-slider .switch-slider-dot {
+        background-color: white;
+      }
+    }
+
+    &.inset {
+      .switch-slider-dot {
+        background-color: #ccffcc;
+      }
+
+      input:checked + .switch-slider .switch-slider-dot {
+        background-color: #44ff44;
+      }
     }
   }
 
@@ -233,8 +260,7 @@ const handleSwitchChange = () => {
           width: 1rem;
           height: 1rem;
           margin: 0 0.1875rem;
-          box-shadow:
-            0px 2px 1px -1px rgba(0, 0, 0, 0.2),
+          box-shadow: 0px 2px 1px -1px rgba(0, 0, 0, 0.2),
             0px 1px 1px 0px rgba(0, 0, 0, 0.14),
             0px 1px 3px 0px rgba(0, 0, 0, 0.12);
         }
@@ -248,7 +274,7 @@ const handleSwitchChange = () => {
       min-width: 3rem;
       height: 1.5rem;
       font-size: 0.4375rem;
-      padding-inline: .3125rem;
+      padding-inline: 0.3125rem;
 
       .switch-slider-dot {
         width: 1.25rem;
@@ -272,8 +298,7 @@ const handleSwitchChange = () => {
           width: 1.125rem;
           height: 1.125rem;
           margin: 0 0.1875rem;
-          box-shadow:
-            0px 2px 1px -1px rgba(0, 0, 0, 0.2),
+          box-shadow: 0px 2px 1px -1px rgba(0, 0, 0, 0.2),
             0px 1px 1px 0px rgba(0, 0, 0, 0.14),
             0px 1px 3px 0px rgba(0, 0, 0, 0.12);
         }
@@ -313,8 +338,7 @@ const handleSwitchChange = () => {
           width: 1.25rem;
           height: 1.25rem;
           margin: 0 0.25rem;
-          box-shadow:
-            0px 2px 1px -1px rgba(0, 0, 0, 0.2),
+          box-shadow: 0px 2px 1px -1px rgba(0, 0, 0, 0.2),
             0px 1px 1px 0px rgba(0, 0, 0, 0.14),
             0px 1px 3px 0px rgba(0, 0, 0, 0.12);
         }
@@ -355,8 +379,7 @@ const handleSwitchChange = () => {
           height: 1.5rem;
           margin: 0 0.375rem;
 
-          box-shadow:
-            0px 2px 1px -1px rgba(0, 0, 0, 0.2),
+          box-shadow: 0px 2px 1px -1px rgba(0, 0, 0, 0.2),
             0px 1px 1px 0px rgba(0, 0, 0, 0.14),
             0px 1px 3px 0px rgba(0, 0, 0, 0.12);
         }
@@ -370,7 +393,7 @@ const handleSwitchChange = () => {
       min-width: 6rem;
       height: 3rem;
       border-radius: 1.5rem;
-      font-size: .875rem;
+      font-size: 0.875rem;
       padding-inline: 0.5rem;
       .switch-slider-dot {
         width: 2.5rem;
@@ -395,8 +418,7 @@ const handleSwitchChange = () => {
           height: 1.75rem;
           margin: 0 0.375rem;
 
-          box-shadow:
-            0px 2px 1px -1px rgba(0, 0, 0, 0.2),
+          box-shadow: 0px 2px 1px -1px rgba(0, 0, 0, 0.2),
             0px 1px 1px 0px rgba(0, 0, 0, 0.14),
             0px 1px 3px 0px rgba(0, 0, 0, 0.12);
         }

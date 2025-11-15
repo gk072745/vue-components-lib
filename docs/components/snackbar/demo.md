@@ -63,6 +63,7 @@ const showTopLeftNotification = () => {
     type: 'info',
     primaryMessage: 'Top Left',
     secondaryMessage: 'Positioned at top-left corner.',
+    position: 'top-left',
     timeout: 3000,
     icon: '<span style="color: #3b82f6; font-size: 1.2rem;">📍</span>'
   });
@@ -73,6 +74,7 @@ const showTopRightNotification = () => {
     type: 'info',
     primaryMessage: 'Top Right',
     secondaryMessage: 'Positioned at top-right corner.',
+    position: 'top-right',
     timeout: 3000,
     icon: '<span style="color: #3b82f6; font-size: 1.2rem;">📍</span>'
   });
@@ -83,6 +85,7 @@ const showBottomLeftNotification = () => {
     type: 'info',
     primaryMessage: 'Bottom Left',
     secondaryMessage: 'Positioned at bottom-left corner.',
+    position: 'bottom-left',
     timeout: 3000,
     icon: '<span style="color: #3b82f6; font-size: 1.2rem;">📍</span>'
   });
@@ -93,6 +96,7 @@ const showBottomRightNotification = () => {
     type: 'info',
     primaryMessage: 'Bottom Right',
     secondaryMessage: 'Positioned at bottom-right corner.',
+    position: 'bottom-right',
     timeout: 3000,
     icon: '<span style="color: #3b82f6; font-size: 1.2rem;">📍</span>'
   });
@@ -103,6 +107,7 @@ const showTopCenterNotification = () => {
     type: 'info',
     primaryMessage: 'Top Center',
     secondaryMessage: 'Positioned at top center.',
+    position: 'top',
     timeout: 3000,
     icon: '<span style="color: #3b82f6; font-size: 1.2rem;">📍</span>'
   });
@@ -113,6 +118,7 @@ const showBottomCenterNotification = () => {
     type: 'info',
     primaryMessage: 'Bottom Center',
     secondaryMessage: 'Positioned at bottom center.',
+    position: 'bottom',
     timeout: 3000,
     icon: '<span style="color: #3b82f6; font-size: 1.2rem;">📍</span>'
   });
@@ -249,6 +255,7 @@ const showTopLeft = () => {
     type: 'info',
     primaryMessage: 'Top Left',
     secondaryMessage: 'Positioned at top-left corner.',
+    position: 'top-left',
     timeout: 3000,
     icon: '<span style="color: #3b82f6; font-size: 1.2rem;">📍</span>'
   });

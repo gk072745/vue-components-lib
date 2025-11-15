@@ -24,15 +24,14 @@ Use the Switch component when you need to:
 ## Key Features
 
 - **Multiple Sizes**: Choose from xs, sm, md, lg, and xl sizes
-- **Custom Colors**: Set custom colors for both active and inactive states
+- **Variants**: Apply library-provided variants (such as `default` and `success`) via the `variant` prop
 - **Label Positioning**: Place labels on either the left or right side
 - **Custom Slots**: Use slots to customize label content
 - **Disabled & Readonly States**: Support for disabled and readonly modes
 - **Smooth Animations**: Smooth transitions for state changes
 - **Responsive Design**: Adapts to different screen sizes and contexts
-- **Inset Style**: Support for inset style
-- **Dot Labels**: Support for dot labels
-- **Dot Label Colors**: Support for dot label colors
+- **Inset Style**: Support for inset style with different visual appearance
+- **Dot Labels**: Display custom text labels inside the switch dot (e.g., "On"/"Off")
 
 [API Reference →](./api)
 

@@ -1,48 +1,10 @@
-<template>
-  <div 
-    v-if="notification"
-    :class="[
-      'snackbar-container',
-      `position-${notificationPosition}`
-    ]"
-    :style="containerStyle"
-  >
-    <div
-      :class="[
-        'snackbar-notification',
-        ...notification.notificationClass
-      ]"
-    >
-      <div class="snackbar-content">
-        <div class="snackbar-icon" v-if="notification.iconRef" v-html="notification.iconRef"></div>
-        <div class="snackbar-messages">
-          <div class="snackbar-primary-message">{{ notification.primaryMessage }}</div>
-          <div v-if="notification.secondaryMessage" class="snackbar-secondary-message">
-            {{ notification.secondaryMessage }}
-          </div>
-        </div>
-        <button
-          v-if="notification.showCloseButton"
-          @click="closeNotification"
-          class="snackbar-close-button"
-          aria-label="Close notification"
-        >
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M10.5 3.5L3.5 10.5M3.5 3.5L10.5 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </button>
-      </div>
-    </div>
-  </div>
-</template>
-
 <script setup>
 import { computed, inject } from 'vue';
-import { useSnackbar } from '../composables/useSnackbarComposable.js';
+import { useSnackbar } from '../composables/useSnackbarComposable';
 
 const convertRemToPixels = inject('convertRemToPixels', null);
 
-const { notification, config, hasNotification, removeNotification, notificationPosition } = useSnackbar();
+const { notification, config, hasNotification, removeNotification } = useSnackbar();
 
 // Handle close notification
 const closeNotification = () => {
@@ -51,6 +13,11 @@ const closeNotification = () => {
   removeNotification();
 };
 
+// Use individual notification position or fall back to global config
+const notificationPosition = computed(() => {
+  return notification.value?.position || config.value.position;
+});
+
 const containerStyle = computed(() => {
   let { x, y } = config.value.offset;
 
@@ -58,7 +25,8 @@ const containerStyle = computed(() => {
   x = convertRemToPixels ? convertRemToPixels(x) : x * parseInt(getComputedStyle(document.documentElement).fontSize);
   y = convertRemToPixels ? convertRemToPixels(y) : y * parseInt(getComputedStyle(document.documentElement).fontSize);
 
-  const position = config.value.position;
+  // Use individual notification position or fall back to global config
+  const position = notification.value?.position || config.value.position;
   const styles = {};
 
   // Apply positioning based on notification position
@@ -95,6 +63,38 @@ const containerStyle = computed(() => {
 });
 </script>
 
+<template>
+  <div v-if="notification" :class="['snackbar-container', `position-${notificationPosition}`]" :style="containerStyle">
+    <div :class="['snackbar-notification', ...notification.notificationClass]">
+      <div class="snackbar-content">
+        <div class="snackbar-icon" v-if="notification.iconRef" v-html="notification.iconRef"></div>
+        <div class="snackbar-messages">
+          <div class="snackbar-primary-message">{{ notification.primaryMessage }}</div>
+          <div v-if="notification.secondaryMessage" class="snackbar-secondary-message">
+            {{ notification.secondaryMessage }}
+          </div>
+        </div>
+        <button
+          v-if="notification.showCloseButton"
+          @click="closeNotification"
+          class="snackbar-close-button"
+          aria-label="Close notification"
+        >
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M10.5 3.5L3.5 10.5M3.5 3.5L10.5 10.5"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</template>
+
 <style scoped lang="scss">
 .snackbar-container {
   position: fixed;
@@ -109,52 +109,52 @@ const containerStyle = computed(() => {
   border-radius: 8px;
   border: 1px solid #e5e7eb;
   overflow: hidden;
-  
+
   .snackbar-content {
     display: flex;
     align-items: center;
-    padding: .75rem 1rem;
-    gap: .75rem;
+    padding: 0.75rem 1rem;
+    gap: 0.75rem;
   }
-  
+
   .snackbar-icon {
     flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-top: .125rem;
+    margin-top: 0.125rem;
   }
-  
+
   .snackbar-messages {
     flex: 1;
     min-width: 0;
   }
-  
+
   .snackbar-primary-message {
-    font-size: .875rem;
+    font-size: 0.875rem;
     font-weight: 500;
     color: #111827;
     margin: 0;
     line-height: 1.4;
   }
-  
+
   .snackbar-secondary-message {
-    font-size: .8125rem;
+    font-size: 0.8125rem;
     color: #6b7280;
-    margin: .25rem 0 0 0;
+    margin: 0.25rem 0 0 0;
     line-height: 1.4;
   }
-  
+
   .snackbar-close-button {
     flex-shrink: 0;
     background: none;
     border: none;
     cursor: pointer;
-    padding: .25rem;
-    border-radius: .25rem;
+    padding: 0.25rem;
+    border-radius: 0.25rem;
     color: #9ca3af;
     transition: all 0.2s ease;
-  
+
     &:hover {
       color: #6b7280;
       background-color: #f3f4f6;

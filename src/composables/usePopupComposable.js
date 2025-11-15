@@ -1,5 +1,4 @@
 import { ref, computed } from 'vue'
-import { v4 as uuidv4 } from 'uuid'
 
 // Global state for popup
 const popup = ref(null)
@@ -11,7 +10,7 @@ const config = ref({
 
 export function usePopup() {
   // Generate unique ID for each popup
-  const generateId = () => uuidv4()
+  const generateId = () => window.crypto.randomUUID()
 
   // Show popup
   const showPopup = (options) => {

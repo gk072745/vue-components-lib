@@ -1,6 +1,5 @@
 // composables/useSnackbar.js
 import { ref, computed } from 'vue'
-import { v4 as uuidv4 } from 'uuid'
 
 // Global state for snackbar notification
 const notification = ref(null)
@@ -11,8 +10,15 @@ const config = ref({
 })
 
 export function useSnackbar() {
-  // Generate unique ID for each notification
-  const generateId = () => uuidv4()
+  // Generate unique ID for each notification using browser UUID
+  const generateId = () => {
+    // Use browser's built-in crypto.randomUUID() if available, fallback to Date.now() + Math.random()
+    if (typeof crypto !== 'undefined' && crypto.randomUUID) {
+      return crypto.randomUUID()
+    }
+    // Fallback for older browsers
+    return `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`
+  }
 
   // Default icons for different types (same as toast)
   const defaultIcons = {
@@ -39,7 +45,8 @@ export function useSnackbar() {
       timeout = config.value.defaultTimeout,
       isPersistent = false,
       showCloseButton = true,
-      icon = null
+      icon = null,
+      position = config.value.position // Allow overriding position
     } = options
 
     // Validate required fields
@@ -65,7 +72,8 @@ export function useSnackbar() {
       isPersistent,
       notificationClass: [type],
       createdAt: Date.now(),
-      timeoutId: null
+      timeoutId: null,
+      position // Store the position
     }
 
     // Replace current notification
@@ -94,7 +102,7 @@ export function useSnackbar() {
     removeNotification()
   }
 
-  // Convenience methods for different types
+  // Convenience methods for different types with position override support
   const success = (primaryMessage, options = {}) => {
     return showSnackbar({
       type: 'success',

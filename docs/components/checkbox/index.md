@@ -8,8 +8,8 @@ The Checkbox component provides:
 
 - Traditional checkbox functionality
 - Support for multiple selection
-- Select all functionality
-- Customizable size and appearance
+- Built-in select-all behavior powered by `allItems` and `valueKey`
+- Customizable size and variant-based appearance
 - Accessible design with proper ARIA attributes
 
 ## When to Use
@@ -24,13 +24,13 @@ Use the Checkbox component when you need to:
 
 ## Key Features
 
-- **Multiple Sizes**: Choose from xs, sm, md, lg, and xl sizes
-- **Multiple Selection**: Support for selecting multiple options
-- **Select All**: Built-in support for selecting/deselecting all options
-- **Customizable Colors**: Set custom colors for the checkbox background, tick mark, and label
-- **Disabled & Readonly States**: Support for disabled and readonly modes
-- **Custom Icons**: Use slots to completely customize the checkbox appearance
-- **Value Comparison**: Customizable value comparison function for complex data structures
+- **Multiple Sizes**: Choose from `xs`, `sm`, `md`, `lg`, and `xl`.
+- **Variants**: Apply library-provided variants (such as `default` and `success`) via the `variant` prop.
+- **Multiple Selection**: Built-in array-based `v-model` support for selecting multiple options.
+- **Select All**: Opt-in “Select All” checkbox that syncs with every item using `allItems`/`valueKey`.
+- **Disabled & Readonly States**: Prevent interaction or changes while keeping visuals intact.
+- **Custom Icons & Labels**: Override the default checkbox and label through dedicated slots.
+- **Value Comparator**: Supply a custom comparator when working with non-primitive values.
 
 [API Reference →](./api)
 

@@ -61,13 +61,9 @@ const props = defineProps({
       return a === b;
     },
   },
-  color: {
+  variant: {
     type: String,
-    default: 'green',
-  },
-  labelColor: {
-    type: String,
-    default: '#000',
+    default: 'default',
   },
 });
 
@@ -82,6 +78,7 @@ const {
   multiple,
   value: inputValue,
   toggle,
+  variant,
 } = toRefs(props);
 
 const internalValue = computed(() => {
@@ -136,11 +133,11 @@ function handleClick(event) {
 </script>
 
 <template>
-  <label class="radio-container" :class="[size, { disabled, readonly }]" :style="{ color: labelColor }">
+  <label class="radio-container" :class="[size, variant, { disabled, readonly }]">
     <input hidden type="radio" :value="inputValue" :checked="isChecked" :disabled="disabled" @click="handleClick" />
     <slot name="icon" :props="{ isChecked }">
-      <div class="radio" :style="{ borderColor: color }">
-        <div class="inner-circle" :style="{ backgroundColor: color }"></div>
+      <div class="radio">
+        <div class="inner-circle"></div>
       </div>
     </slot>
     <slot name="label" :props="{ isChecked }">{{ label }}</slot>
@@ -241,6 +238,27 @@ function handleClick(event) {
     .radio {
       width: 1.25rem;
       height: 1.25rem;
+    }
+  }
+
+  // Variants
+  &.default {
+    color: #000;
+    .radio {
+      border-color: #000;
+      .inner-circle {
+        background-color: #000;
+      }
+    }
+  }
+
+  &.success {
+    color: #22c55e;
+    .radio {
+      border-color: #22c55e;
+      .inner-circle {
+        background-color: #22c55e;
+      }
     }
   }
 }
