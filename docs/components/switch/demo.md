@@ -1,25 +1,53 @@
-# Switch Component Demo
+# Switch Component Demos
 
-This page demonstrates the Switch component with various configurations and examples.
+<script setup>
+import { ref } from 'vue';
 
-## Basic Switch Button
+const basicSwitch = ref(false);
+const sizeXs = ref(false);
+const sizeSm = ref(false);
+const sizeMd = ref(false);
+const sizeLg = ref(false);
+const sizeXl = ref(false);
+const variantDefault = ref(false);
+const variantSuccess = ref(false);
+const labelRight = ref(false);
+const labelLeft = ref(false);
+const normalSwitch = ref(false);
+const disabledUnchecked = ref(false);
+const disabledChecked = ref(true);
+const readonlyUnchecked = ref(false);
+const readonlyChecked = ref(true);
+const customLeftLabel = ref(false);
+const customRightLabel = ref(false);
+const eventSwitch = ref(false);
+const lastEvent = ref('No events yet');
+const insetSwitch = ref(false);
+const dotLabelsSwitch = ref(false);
+const dotLabelsInset = ref(false);
+
+const handleChange = (newValue) => {
+  lastEvent.value = `Switch changed to: ${newValue}`;
+};
+</script>
+
+## Basic Switch
 
 A simple switch with a label.
 
 ```vue
 <template>
-  <!-- Using v-model -->
   <OSwitch v-model="isEnabled" label="Enable Feature" />
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { ref } from 'vue';
 
 const isEnabled = ref(false);
 </script>
 ```
 
-<OSwitch v-model="isEnabled" label="Enable Feature" />
+<OSwitch v-model="basicSwitch" label="Enable Feature" />
 
 ## Switch Sizes
 
@@ -37,145 +65,60 @@ Switches in different sizes (xs, sm, md, lg, xl).
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { ref } from 'vue';
 
 const isEnabled = ref(false);
 </script>
-
-<style>
-.switch-size-demo {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-</style>
 ```
 
 <div class="switch-size-demo">
-  <OSwitch v-model="isEnabled" label="Extra Small" size="xs" />
-  <OSwitch v-model="isEnabled" label="Small" size="sm" />
-  <OSwitch v-model="isEnabled" label="Medium" size="md" />
-  <OSwitch v-model="isEnabled" label="Large" size="lg" />
-  <OSwitch v-model="isEnabled" label="Extra Large" size="xl" />
+  <OSwitch v-model="sizeXs" label="Extra Small" size="xs" />
+  <OSwitch v-model="sizeSm" label="Small" size="sm" />
+  <OSwitch v-model="sizeMd" label="Medium" size="md" />
+  <OSwitch v-model="sizeLg" label="Large" size="lg" />
+  <OSwitch v-model="sizeXl" label="Extra Large" size="xl" />
 </div>
 
-<style>
-.switch-size-demo {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-</style>
+## Variant Styles
 
-## Custom Colors
-
-Switches with custom colors for both active and inactive states.
+Switches with different variant styles.
 
 ```vue
 <template>
-  <div class="custom-color-demo">
-    <OSwitch v-model="isEnabled" label="Default Colors" />
-
+  <div class="variant-demo">
     <OSwitch
-      v-model="isEnabled"
-      label="Blue Theme"
-      bg-color="#e0e0e0"
-      active-bg-color="#4a90e2"
-      slider-color="#ffffff"
-      active-slider-color="#ffffff"
+      v-model="isEnabled1"
+      label="Default Variant"
+      variant="default"
     />
-
     <OSwitch
-      v-model="isEnabled"
-      label="Dark Theme"
-      bg-color="#e0e0e0"
-      active-bg-color="#2c3e50"
-      slider-color="#ffffff"
-      active-slider-color="#ffffff"
-    />
-
-    <OSwitch
-      v-model="isEnabled"
-      label="Green Theme"
-      bg-color="#e0e0e0"
-      active-bg-color="#2ecc71"
-      slider-color="#ffffff"
-      active-slider-color="#ffffff"
-    />
-
-    <OSwitch
-      v-model="isEnabled"
-      label="Purple Theme"
-      bg-color="#e0e0e0"
-      active-bg-color="#9b59b6"
-      slider-color="#ffffff"
-      active-slider-color="#ffffff"
+      v-model="isEnabled2"
+      label="Success Variant"
+      variant="success"
     />
   </div>
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { ref } from 'vue';
 
-const isEnabled = ref(false);
+const isEnabled1 = ref(false);
+const isEnabled2 = ref(false);
 </script>
-
-<style>
-.custom-color-demo {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-</style>
 ```
 
-<div class="custom-color-demo">
-  <OSwitch v-model="isEnabled" label="Default Colors" />
-  
+<div class="variant-demo">
   <OSwitch
-    v-model="isEnabled"
-    label="Blue Theme"
-    bg-color="#e0e0e0"
-    active-bg-color="#4a90e2"
-    slider-color="#ffffff"
-    active-slider-color="#ffffff"
+    v-model="variantDefault"
+    label="Default Variant"
+    variant="default"
   />
-  
   <OSwitch
-    v-model="isEnabled"
-    label="Dark Theme"
-    bg-color="#e0e0e0"
-    active-bg-color="#2c3e50"
-    slider-color="#ffffff"
-    active-slider-color="#ffffff"
-  />
-  
-  <OSwitch
-    v-model="isEnabled"
-    label="Green Theme"
-    bg-color="#e0e0e0"
-    active-bg-color="#2ecc71"
-    slider-color="#ffffff"
-    active-slider-color="#ffffff"
-  />
-  
-  <OSwitch
-    v-model="isEnabled"
-    label="Purple Theme"
-    bg-color="#e0e0e0"
-    active-bg-color="#9b59b6"
-    slider-color="#ffffff"
-    active-slider-color="#ffffff"
+    v-model="variantSuccess"
+    label="Success Variant"
+    variant="success"
   />
 </div>
-
-<style>
-.custom-color-demo {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-</style>
 
 ## Label Positions
 
@@ -189,43 +132,25 @@ Switches with labels on different positions.
       label="Right Label (Default)"
       label-position="right"
     />
-
     <OSwitch v-model="isEnabled" label="Left Label" label-position="left" />
   </div>
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { ref } from 'vue';
 
 const isEnabled = ref(false);
 </script>
-
-<style>
-.label-position-demo {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-</style>
 ```
 
 <div class="label-position-demo">
   <OSwitch
-    v-model="isEnabled"
+    v-model="labelRight"
     label="Right Label (Default)"
     label-position="right"
   />
-  
-  <OSwitch v-model="isEnabled" label="Left Label" label-position="left" />
+  <OSwitch v-model="labelLeft" label="Left Label" label-position="left" />
 </div>
-
-<style>
-.label-position-demo {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-</style>
 
 ## Disabled and Readonly States
 
@@ -235,87 +160,59 @@ Switches in disabled and readonly states.
 <template>
   <div class="state-demo">
     <OSwitch v-model="isEnabled" label="Normal Switch" />
-
     <OSwitch
       v-model="isEnabled"
       label="Disabled Switch (Unchecked)"
       :disabled="true"
     />
-
     <OSwitch
+      :model-value="true"
       label="Disabled Switch (Checked)"
       :disabled="true"
-      :value="!isEnabled"
-      @change="isEnabled = $event"
     />
-
     <OSwitch
       v-model="isEnabled"
       label="Readonly Switch (Unchecked)"
       :readonly="true"
     />
-
     <OSwitch
+      :model-value="true"
       label="Readonly Switch (Checked)"
       :readonly="true"
-      :value="!isEnabled"
-      @change="isEnabled = $event"
     />
   </div>
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { ref } from 'vue';
 
 const isEnabled = ref(false);
 </script>
-
-<style>
-.state-demo {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-</style>
 ```
 
 <div class="state-demo">
-  <OSwitch v-model="isEnabled" label="Normal Switch" />
-  
+  <OSwitch v-model="normalSwitch" label="Normal Switch" />
   <OSwitch
-    v-model="isEnabled"
+    v-model="disabledUnchecked"
     label="Disabled Switch (Unchecked)"
     :disabled="true"
   />
-  
   <OSwitch
+    :model-value="disabledChecked"
     label="Disabled Switch (Checked)"
     :disabled="true"
-    :value="!isEnabled"
-    @change="isEnabled = $event"
   />
-  
   <OSwitch
-    v-model="isEnabled"
+    v-model="readonlyUnchecked"
     label="Readonly Switch (Unchecked)"
     :readonly="true"
   />
-  
   <OSwitch
+    :model-value="readonlyChecked"
     label="Readonly Switch (Checked)"
     :readonly="true"
-    :value="!isEnabled"
-    @change="isEnabled = $event"
   />
 </div>
-
-<style>
-.state-demo {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-</style>
 
 ## Custom Label Slots
 
@@ -324,7 +221,7 @@ Switches with custom label content using slots.
 ```vue
 <template>
   <div class="custom-label-demo">
-    <OSwitch v-model="isEnabled" labelPosition="left" label="Notifications">
+    <OSwitch v-model="isEnabled" label-position="left" label="Notifications">
       <template #left-label>
         <div class="custom-label">
           <span class="label-icon">🔔</span>
@@ -345,36 +242,14 @@ Switches with custom label content using slots.
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { ref } from 'vue';
 
 const isEnabled = ref(false);
 </script>
-
-<style>
-.custom-label-demo {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.custom-label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.label-icon {
-  font-size: 1.2em;
-}
-
-.label-text {
-  font-weight: 500;
-}
-</style>
 ```
 
 <div class="custom-label-demo">
-  <OSwitch v-model="isEnabled" labelPosition="left" label="Notifications">
+  <OSwitch v-model="customLeftLabel" label-position="left" label="Notifications">
     <template #left-label>
       <div class="custom-label">
         <span class="label-icon">🔔</span>
@@ -383,7 +258,7 @@ const isEnabled = ref(false);
     </template>
   </OSwitch>
 
-  <OSwitch v-model="isEnabled" label="Dark Mode">
+  <OSwitch v-model="customRightLabel" label="Dark Mode">
     <template #right-label>
       <div class="custom-label">
         <span class="label-icon">🌙</span>
@@ -392,28 +267,6 @@ const isEnabled = ref(false);
     </template>
   </OSwitch>
 </div>
-
-<style>
-.custom-label-demo {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.custom-label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.label-icon {
-  font-size: 1.2em;
-}
-
-.label-text {
-  font-weight: 500;
-}
-</style>
 
 ## Event Handling
 
@@ -427,72 +280,30 @@ Example of handling switch events.
       label="Event Handling"
       @change="handleChange"
     />
-
     <div class="event-log">Last event: {{ lastEvent }}</div>
   </div>
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { ref } from 'vue';
 
 const isEnabled = ref(false);
-const lastEvent = ref("No events yet");
+const lastEvent = ref('No events yet');
 
 const handleChange = (newValue) => {
   lastEvent.value = `Switch changed to: ${newValue}`;
 };
 </script>
-
-<style>
-.event-demo {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.event-log {
-  margin-top: 16px;
-  padding: 8px;
-  background-color: #f5f5f5;
-  border-radius: 4px;
-}
-</style>
 ```
 
-<script setup>
-import { ref } from "vue";
-
-const isEnabled = ref(false);
-const lastEvent = ref("No events yet");
-
-const handleChange = (newValue) => {
-  lastEvent.value = `Switch changed to: ${newValue}`;
-};
-</script>
 <div class="event-demo">
   <OSwitch
-    v-model="isEnabled"
+    v-model="eventSwitch"
     label="Event Handling"
     @change="handleChange"
   />
-  
   <div class="event-log">Last event: {{ lastEvent }}</div>
 </div>
-
-<style>
-.event-demo {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.event-log {
-  margin-top: 16px;
-  padding: 8px;
-  background-color: #f5f5f5;
-  border-radius: 4px;
-}
-</style>
 
 ## Inset Style
 
@@ -500,29 +311,37 @@ Switches with inset style.
 
 ```vue
 <template>
-  <div class="event-demo">
+  <div class="inset-demo">
+    <OSwitch v-model="isEnabled" label="Inset Switch" :inset="true" />
     <OSwitch
       v-model="isEnabled"
-      label="Inset Switch"
-      inset
+      label="Inset Success"
+      variant="success"
+      :inset="true"
     />
   </div>
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { ref } from 'vue';
 
 const isEnabled = ref(false);
 </script>
 ```
 
 <div class="inset-demo">
-  <OSwitch v-model="isEnabled" label="Inset Switch" inset />
+  <OSwitch v-model="insetSwitch" label="Inset Switch" :inset="true" />
+  <OSwitch
+    v-model="insetSwitch"
+    label="Inset Success"
+    variant="success"
+    :inset="true"
+  />
 </div>
 
-# Dot Labels
+## Dot Labels
 
-Switches with dot labels.
+Switches with dot labels displayed inside the switch.
 
 ```vue
 <template>
@@ -530,50 +349,72 @@ Switches with dot labels.
     <OSwitch
       v-model="isEnabled"
       label="Dot Labels"
-      :dotLabels="{ true: 'On', false: 'Off' }"
+      :dot-labels="{ true: 'On', false: 'Off' }"
     />
     <OSwitch
       v-model="isEnabled"
-      label="Dot Labels"
-      :dotLabels="{ true: 'On', false: 'Off' }"
-      inset
+      label="Dot Labels (Inset)"
+      :dot-labels="{ true: 'On', false: 'Off' }"
+      :inset="true"
     />
   </div>
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { ref } from 'vue';
 
 const isEnabled = ref(false);
 </script>
-
-<style>
-.dot-label-demo {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-</style>
 ```
 
 <div class="dot-label-demo">
-    <OSwitch
-     v-model="isEnabled" 
-     label="Dot Labels" 
-     :dotLabels="{ true: 'On', false: 'Off' }"
-    />
-    <OSwitch
-      v-model="isEnabled"
-      label="Dot Labels"
-      :dotLabels="{ true: 'On', false: 'Off' }"
-      inset
-    />
+  <OSwitch
+    v-model="dotLabelsSwitch"
+    label="Dot Labels"
+    :dot-labels="{ true: 'On', false: 'Off' }"
+  />
+  <OSwitch
+    v-model="dotLabelsInset"
+    label="Dot Labels (Inset)"
+    :dot-labels="{ true: 'On', false: 'Off' }"
+    :inset="true"
+  />
 </div>
 
-<style>
+<style scoped>
+.switch-size-demo,
+.variant-demo,
+.label-position-demo,
+.state-demo,
+.custom-label-demo,
+.event-demo,
+.inset-demo,
 .dot-label-demo {
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.custom-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.label-icon {
+  font-size: 1.2em;
+}
+
+.label-text {
+  font-weight: 500;
+}
+
+.event-log {
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  background-color: #f5f5f5;
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
 }
 </style>

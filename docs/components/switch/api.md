@@ -8,16 +8,12 @@
 | `value`             | Boolean | -         | Alternative to modelValue                                           |
 | `disabled`          | Boolean | `false`   | Disables the switch                                                 |
 | `readonly`          | Boolean | `false`   | Makes the switch read-only                                          |
-| `bgColor`           | String  | `'grey'`  | Background color of the switch when inactive                        |
-| `activeBgColor`     | String  | `'blue'`  | Background color of the switch when active                          |
-| `sliderColor`       | String  | `'white'` | Color of the slider dot when inactive                               |
-| `activeSliderColor` | String  | `'white'` | Color of the slider dot when active                                 |
+| `variant`           | String  | `'default'` | Visual variant class (e.g. `'default'`, `'success'`)                |
 | `size`              | String  | `'xl'`    | Size of the switch. Options: `'xs'`, `'sm'`, `'md'`, `'lg'`, `'xl'` |
-| `label`             | String  | `''` | Label text for the switch                                           |
+| `label`             | String  | `''`      | Label text for the switch                                           |
 | `labelPosition`     | String  | `'right'` | Position of the label. Options: `'left'`, `'right'`                 |
-| `inset`             | Boolean | `false`   | Inset style for the switch                                        |
-| `dotLabels`         | Object  | `null` | Labels for the switch dots when active and inactive                  |
-| `dotLabelColors`    | Object  | `{ true: '#000', false: '#000' }` | Colors for the labels when active and inactive |
+| `inset`             | Boolean | `false`   | Inset style for the switch                                          |
+| `dotLabels`         | Object  | `null`    | Labels for the switch dots when active and inactive. Format: `{ true: 'On', false: 'Off' }` |
 
 ## Events
 
@@ -46,7 +42,7 @@ The component doesn't expose any methods via template refs.
   <OSwitch
     v-model="isEnabled"
     label="Enable Feature"
-    active-bg-color="#4a90e2"
+    variant="default"
   />
 </template>
 
@@ -58,25 +54,30 @@ const isEnabled = ref(false);
 </script>
 ```
 
-#### With Custom Colors
+#### With Variants
 
 ```vue
 <template>
-  <OSwitch
-    v-model="isEnabled"
-    label="Dark Mode"
-    bg-color="#e0e0e0"
-    active-bg-color="#2c3e50"
-    slider-color="#ffffff"
-    active-slider-color="#ffffff"
-  />
+  <div class="switch-group">
+    <OSwitch
+      v-model="isEnabled1"
+      label="Default Variant"
+      variant="default"
+    />
+    <OSwitch
+      v-model="isEnabled2"
+      label="Success Variant"
+      variant="success"
+    />
+  </div>
 </template>
 
 <script setup>
 import { ref } from "vue";
 import { OSwitch } from "your-component-library";
 
-const isEnabled = ref(false);
+const isEnabled1 = ref(false);
+const isEnabled2 = ref(false);
 </script>
 ```
 
