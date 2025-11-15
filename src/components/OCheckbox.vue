@@ -40,17 +40,9 @@ const props = defineProps({
     type: Function,
     default: (a, b) => Array.isArray(a) && a.includes(b),
   },
-  innerTickColor: {
+  variant: {
     type: String,
-    default: "#fff",
-  },
-  backgroundColor: {
-    type: String,
-    default: "#000",
-  },
-  labelColor: {
-    type: String,
-    default: "#000",
+    default: "default",
   },
   allItems: {
     type: Array,
@@ -130,8 +122,7 @@ function handleClick(event) {
 <template>
   <label
     class="checkbox-container"
-    :class="[size, { disabled, readonly }]"
-    :style="{ color: labelColor }"
+    :class="[size, variant, { disabled, readonly }]"
   >
     <input
       hidden
@@ -142,14 +133,8 @@ function handleClick(event) {
       @click="handleClick"
     />
     <slot name="icon" :props="{ isChecked }">
-      <div
-        class="checkbox"
-        :style="{
-          borderColor: backgroundColor,
-          '--background-checked-color': backgroundColor,
-        }"
-      >
-        <div class="inner-tick" :style="{ borderColor: innerTickColor }"></div>
+      <div class="checkbox">
+        <div class="inner-tick"></div>
       </div>
     </slot>
     <slot name="label" :props="{ isChecked }">{{ label }}</slot>
@@ -176,7 +161,6 @@ function handleClick(event) {
     display: none;
 
     &:checked + .checkbox {
-      background-color: var(--background-checked-color, #000) !important;
       .inner-tick {
         visibility: visible;
         opacity: 1;
@@ -210,10 +194,6 @@ function handleClick(event) {
       transform: rotate(45deg);
       visibility: hidden;
       opacity: 0;
-    }
-
-    &:hover {
-      background-color: var(--background-checked-color, #000) !important;
     }
 
     &:active {
@@ -254,6 +234,39 @@ function handleClick(event) {
     .checkbox {
       width: 1.25rem;
       height: 1.25rem;
+    }
+  }
+
+  // Variants
+  &.default {
+    color: #000;
+    .checkbox {
+      border-color: #000;
+      &:hover {
+        background-color: #000 !important;
+      }
+    }
+    input:checked + .checkbox {
+      background-color: #000 !important;
+    }
+    .inner-tick {
+      border-color: #fff;
+    }
+  }
+
+  &.success {
+    color: #22c55e;
+    .checkbox {
+      border-color: #22c55e;
+      &:hover {
+        background-color: #22c55e !important;
+      }
+    }
+    input:checked + .checkbox {
+      background-color: #22c55e !important;
+    }
+    .inner-tick {
+      border-color: #fff;
     }
   }
 }

@@ -1,28 +1,20 @@
 # Checkbox Component Demo
 
-This page demonstrates the Checkbox component with various configurations and examples.
+This page demonstrates the Checkbox component with the latest API surface, covering basic usage, sizing, variants, states, select-all workflows, and slot customization.
 
 ## Basic Checkbox
 
-A simple checkbox with a label.
+A single checkbox bound to an array via `v-model`.
 
 ```vue
 <template>
-  <OCheckbox
-    label="Option 1"
-    value="option1"
-    :modelValue="selectedOptions"
-    @update:modelValue="handleSelect"
-  />
+  <OCheckbox v-model="selectedOptions" label="Option 1" value="option1" />
 </template>
 
 <script setup>
 import { ref } from "vue";
 
 const selectedOptions = ref([]);
-const handleSelect = (updatedValue, checkboxValue, event) => {
-  selectedOptions.value = updatedValue;
-};
 </script>
 ```
 
@@ -34,49 +26,18 @@ const handleSelect = (updatedValue, checkboxValue, event) => {
 
 ## Checkbox Sizes
 
-Checkboxes in different sizes.
+All available size options in a vertical stack.
 
 ```vue
 <template>
   <div class="checkbox-size-demo">
     <OCheckbox
-      label="Extra Small"
-      value="xs"
-      size="xs"
-      :modelValue="selectedOptions"
-      @update:modelValue="selectedOptions = $event"
-    />
-
-    <OCheckbox
-      label="Small"
-      value="sm"
-      size="sm"
-      :modelValue="selectedOptions"
-      @update:modelValue="selectedOptions = $event"
-    />
-
-    <OCheckbox
-      label="Medium"
-      value="md"
-      size="md"
-      :modelValue="selectedOptions"
-      @update:modelValue="selectedOptions = $event"
-    />
-
-    <OCheckbox
-      label="Large"
-      value="lg"
-      size="lg"
-      :modelValue="selectedOptions"
-      @update:modelValue="selectedOptions = $event"
-    />
-
-    <OCheckbox
-      label="Extra Large"
-      value="xl"
-      size="xl"
-      :modelValue="selectedOptions"
-      @update:modelValue="selectedOptions = $event"
+      v-for="size in sizes"
+      :key="size.value"
+      v-model="selected"
+      :label="size.label"
+      :value="size.value"
+      :size="size.value"
     />
   </div>
 </template>
@@ -84,10 +45,18 @@ Checkboxes in different sizes.
 <script setup>
 import { ref } from "vue";
 
-const selectedOptions = ref([]);
+const sizes = [
+  { label: "Extra Small", value: "xs" },
+  { label: "Small", value: "sm" },
+  { label: "Medium", value: "md" },
+  { label: "Large", value: "lg" },
+  { label: "Extra Large", value: "xl" },
+];
+
+const selected = ref([]);
 </script>
 
-<style>
+<style scoped>
 .checkbox-size-demo {
   display: flex;
   flex-direction: column;
@@ -97,109 +66,31 @@ const selectedOptions = ref([]);
 ```
 
 <div class="checkbox-size-demo">
-  <OCheckbox
-    label="Extra Small"
-    value="xs"
-    size="xs"
-    :modelValue="['xs']"
-  />
-  
-  <OCheckbox
-    label="Small"
-    value="sm"
-    size="sm"
-    :modelValue="['sm']"
-  />
-  
-  <OCheckbox
-    label="Medium"
-    value="md"
-    size="md"
-    :modelValue="['md']"
-  />
-  
-  <OCheckbox
-    label="Large"
-    value="lg"
-    size="lg"
-    :modelValue="['lg']"
-  />
-  
-  <OCheckbox
-    label="Extra Large"
-    value="xl"
-    size="xl"
-    :modelValue="['xl']"
-  />
+  <OCheckbox label="Extra Small" value="xs" size="xs" :modelValue="['xs']" />
+  <OCheckbox label="Small" value="sm" size="sm" :modelValue="['sm']" />
+  <OCheckbox label="Medium" value="md" size="md" :modelValue="['md']" />
+  <OCheckbox label="Large" value="lg" size="lg" :modelValue="['lg']" />
+  <OCheckbox label="Extra Large" value="xl" size="xl" :modelValue="['xl']" />
 </div>
 
-## Custom Colors
+## Variant Styles
 
-Checkboxes with custom colors for both the checkbox and label.
+Use the `variant` prop to switch between the styles shipped with the component.
 
 ```vue
 <template>
-  <div class="custom-color-demo">
+  <div class="variant-demo">
     <OCheckbox
-      label="Default Colors"
+      v-model="selected"
+      label="Default Variant"
       value="default"
-      :modelValue="selectedOptions"
-      @update:modelValue="selectedOptions = $event"
+      variant="default"
     />
-
     <OCheckbox
-      label="Blue Theme"
-      value="blue"
-      backgroundColor="#4a90e2"
-      labelColor="#4a90e2"
-      :modelValue="selectedOptions"
-      @update:modelValue="selectedOptions = $event"
-    />
-
-    <OCheckbox
-      label="Red Theme"
-      value="red"
-      backgroundColor="#e24a4a"
-      labelColor="#e24a4a"
-      :modelValue="selectedOptions"
-      @update:modelValue="selectedOptions = $event"
-    />
-
-    <OCheckbox
-      label="Purple Theme"
-      value="purple"
-      backgroundColor="#9c4ae2"
-      labelColor="#9c4ae2"
-      :modelValue="selectedOptions"
-      @update:modelValue="selectedOptions = $event"
-    />
-
-    <OCheckbox
-      label="Orange Theme"
-      value="orange"
-      backgroundColor="#e29c4a"
-      labelColor="#e29c4a"
-      :modelValue="selectedOptions"
-      @update:modelValue="selectedOptions = $event"
-    />
-
-    <OCheckbox
-      label="Green Theme"
-      value="green"
-      backgroundColor="#4ae24a"
-      labelColor="#4ae24a"
-      :modelValue="selectedOptions"
-      @update:modelValue="selectedOptions = $event"
-    />
-
-    <OCheckbox
-      label="Custom Tick Color"
-      value="custom-tick"
-      backgroundColor="#333333"
-      innerTickColor="#ffeb3b"
-      labelColor="#333333"
-      :modelValue="selectedOptions"
-      @update:modelValue="selectedOptions = $event"
+      v-model="selected"
+      label="Success Variant"
+      value="success"
+      variant="success"
     />
   </div>
 </template>
@@ -207,70 +98,27 @@ Checkboxes with custom colors for both the checkbox and label.
 <script setup>
 import { ref } from "vue";
 
-const selectedOptions = ref(["blue"]);
+const selected = ref(["success"]);
 </script>
 ```
 
-<div class="custom-color-demo">
+<div class="variant-demo">
   <OCheckbox
-    label="Default Colors"
+    label="Default Variant"
     value="default"
-    :modelValue="['blue']"
+    variant="default"
+    :modelValue="['default']"
   />
-  
   <OCheckbox
-    label="Blue Theme"
-    value="blue"
-    backgroundColor="#4a90e2"
-    labelColor="#4a90e2"
-    :modelValue="['blue']"
+    label="Success Variant"
+    value="success"
+    variant="success"
+    :modelValue="['success']"
   />
-  
-  <OCheckbox
-    label="Red Theme"
-    value="red"
-    backgroundColor="#e24a4a"
-    labelColor="#e24a4a"
-    :modelValue="['blue']"
-  />
-  
-  <OCheckbox
-    label="Purple Theme"
-    value="purple"
-    backgroundColor="#9c4ae2"
-    labelColor="#9c4ae2"
-    :modelValue="['blue']"
-  />
-  
-  <OCheckbox
-    label="Orange Theme"
-    value="orange"
-    backgroundColor="#e29c4a"
-    labelColor="#e29c4a"
-    :modelValue="['blue']"
-  />
-
-<OCheckbox
-    label="Green Theme"
-    value="green"
-    backgroundColor="#4ae24a"
-    labelColor="#4ae24a"
-    :modelValue="['blue']"
-  />
-
-<OCheckbox
-    label="Custom Tick Color"
-    value="custom-tick"
-    backgroundColor="#333333"
-    innerTickColor="#ffeb3b"
-    labelColor="#333333"
-    :modelValue="['blue']"
-  />
-
 </div>
 
-<style>
-.custom-color-demo {
+<style scoped>
+.variant-demo {
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -279,78 +127,66 @@ const selectedOptions = ref(["blue"]);
 
 ## Disabled and Readonly States
 
-Checkboxes in disabled and readonly states.
+Prevent user interaction while still rendering the checkbox for context.
 
 ```vue
 <template>
   <div class="state-demo">
+    <OCheckbox label="Normal" value="normal" v-model="selected" />
     <OCheckbox
-      label="Normal Checkbox"
-      value="normal"
-      :modelValue="['normal']"
-    />
-
-    <OCheckbox
-      label="Disabled Checkbox (Unchecked)"
+      label="Disabled (unchecked)"
       value="disabled-unchecked"
-      :disabled="true"
-      :modelValue="['normal']"
+      disabled
     />
-
     <OCheckbox
-      label="Disabled Checkbox (Checked)"
+      label="Disabled (checked)"
       value="disabled-checked"
       :disabled="true"
       :modelValue="['disabled-checked']"
     />
-
     <OCheckbox
-      label="Readonly Checkbox (Unchecked)"
+      label="Readonly (unchecked)"
       value="readonly-unchecked"
-      :readonly="true"
-      :modelValue="['normal']"
+      readonly
     />
-
     <OCheckbox
-      label="Readonly Checkbox (Checked)"
+      label="Readonly (checked)"
       value="readonly-checked"
       :readonly="true"
       :modelValue="['readonly-checked']"
     />
   </div>
 </template>
+
+<script setup>
+import { ref } from "vue";
+
+const selected = ref(["normal"]);
+</script>
 ```
 
 <div class="state-demo">
+  <OCheckbox label="Normal" value="normal" :modelValue="['normal']" />
   <OCheckbox
-    label="Normal Checkbox"
-    value="normal"
-    :modelValue="['normal']"
-  />
-  
-  <OCheckbox
-    label="Disabled Checkbox (Unchecked)"
+    label="Disabled (unchecked)"
     value="disabled-unchecked"
     :disabled="true"
-    :modelValue="['normal']"
+    :modelValue="[]"
   />
-  
   <OCheckbox
-    label="Disabled Checkbox (Checked)"
+    label="Disabled (checked)"
     value="disabled-checked"
     :disabled="true"
     :modelValue="['disabled-checked']"
   />
-  
   <OCheckbox
-    label="Readonly Checkbox (Unchecked)"
+    label="Readonly (unchecked)"
     value="readonly-unchecked"
     :readonly="true"
-    :modelValue="['normal']"
+    :modelValue="[]"
   />
-  
   <OCheckbox
-    label="Readonly Checkbox (Checked)"
+    label="Readonly (checked)"
     value="readonly-checked"
     :readonly="true"
     :modelValue="['readonly-checked']"
@@ -359,31 +195,29 @@ Checkboxes in disabled and readonly states.
 
 ## Select All Functionality
 
-Checkbox with select all functionality.
+Combine `allItems`, `valueKey`, and the special `selectAll` value to add a “Select All” option to a list.
 
 ```vue
 <template>
   <div class="select-all-demo">
     <OCheckbox
+      v-model="selectedIds"
       label="Select All"
       value="selectAll"
-      :modelValue="selectedItems"
       :allItems="items"
-      :valueKey="'id'"
-      @update:modelValue="selectedItems = $event"
+      valueKey="id"
     />
 
     <OCheckbox
       v-for="item in items"
       :key="item.id"
+      v-model="selectedIds"
       :label="item.name"
       :value="item.id"
-      :modelValue="selectedItems"
-      @update:modelValue="selectedItems = $event"
     />
 
     <div class="selected-value">
-      Selected items: {{ selectedItems.join(", ") }}
+      Selected items: {{ selectedIds.join(", ") || "none" }}
     </div>
   </div>
 </template>
@@ -397,8 +231,23 @@ const items = [
   { id: 3, name: "Item 3" },
 ];
 
-const selectedItems = ref([1, 2, 3]);
+const selectedIds = ref([]);
 </script>
+
+<style scoped>
+.select-all-demo {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.selected-value {
+  margin-top: 16px;
+  padding: 8px;
+  background-color: #f5f5f5;
+  border-radius: 4px;
+}
+</style>
 ```
 
 <div class="select-all-demo">
@@ -411,33 +260,69 @@ const selectedItems = ref([1, 2, 3]);
       { id: 2, name: 'Item 2' },
       { id: 3, name: 'Item 3' }
     ]"
-    :valueKey="'id'"
+    valueKey="id"
   />
-  
-  <OCheckbox
-    label="Item 1"
-    :value="1"
-    :modelValue="[1, 2, 3]"
-  />
-  
-  <OCheckbox
-    label="Item 2"
-    :value="2"
-    :modelValue="[1, 2, 3]"
-  />
-  
-  <OCheckbox
-    label="Item 3"
-    :value="3"
-    :modelValue="[1, 2, 3]"
-  />
-  
-  <div class="selected-value">
-    Selected items: 1, 2, 3
-  </div>
+  <OCheckbox label="Item 1" :value="1" :modelValue="[1, 2, 3]" />
+  <OCheckbox label="Item 2" :value="2" :modelValue="[1, 2, 3]" />
+  <OCheckbox label="Item 3" :value="3" :modelValue="[1, 2, 3]" />
+  <div class="selected-value">Selected items: 1, 2, 3</div>
 </div>
 
+## Custom Icon Slot
+
+Use the `icon` slot to render your own checkmark UI.
+
+```vue
+<template>
+  <OCheckbox v-model="selected" value="custom" label="Custom Icon">
+    <template #icon="{ props }">
+      <span class="custom-icon" :class="{ checked: props.isChecked }"> ✓ </span>
+    </template>
+  </OCheckbox>
+</template>
+
+<script setup>
+import { ref } from "vue";
+
+const selected = ref(["custom"]);
+</script>
+
+<style scoped>
+.custom-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid #000;
+  border-radius: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: transparent;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.custom-icon.checked {
+  background-color: #000;
+  color: #fff;
+}
+</style>
+```
+
+<OCheckbox
+  label="Custom Icon"
+  value="custom"
+  :modelValue="['custom']"
+>
+  <template #icon="{ props }">
+    <span class="custom-icon" :class="{ checked: props.isChecked }">
+      ✓
+    </span>
+  </template>
+</OCheckbox>
+
 <style>
+.checkbox-size-demo,
+.variant-demo,
+.state-demo,
 .select-all-demo {
   display: flex;
   flex-direction: column;
@@ -449,5 +334,22 @@ const selectedItems = ref([1, 2, 3]);
   padding: 8px;
   background-color: #f5f5f5;
   border-radius: 4px;
+}
+
+.custom-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid #000;
+  border-radius: 0.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: transparent;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.custom-icon.checked {
+  background-color: #000;
+  color: #fff;
 }
 </style>

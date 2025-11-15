@@ -4,21 +4,21 @@
 This component requires:
 
 - Vue 3 with Composition API
-:::
+  :::
 
 ## Full Component Code
 
 ```vue
 <script setup>
-import { computed, ref, toRefs } from 'vue';
+import { computed, ref, toRefs } from "vue";
 
-const emit = defineEmits(['update:modelValue', 'change']);
+const emit = defineEmits(["update:modelValue", "change"]);
 
 const props = defineProps({
   size: {
     type: String,
-    default: 'md',
-    validator: (value) => ['xs', 'sm', 'md', 'lg', 'xl'].includes(value),
+    default: "md",
+    validator: (value) => ["xs", "sm", "md", "lg", "xl"].includes(value),
   },
   disabled: {
     type: Boolean,
@@ -30,12 +30,12 @@ const props = defineProps({
   },
   label: {
     type: String,
-    default: '',
+    default: "",
   },
   value: {
     type: [String, Number, Boolean],
     required: true,
-    default: '',
+    default: "",
   },
   modelValue: {
     type: Array,
@@ -51,17 +51,9 @@ const props = defineProps({
     type: Function,
     default: (a, b) => Array.isArray(a) && a.includes(b),
   },
-  innerTickColor: {
+  variant: {
     type: String,
-    default: '#fff',
-  },
-  backgroundColor: {
-    type: String,
-    default: '#000',
-  },
-  labelColor: {
-    type: String,
-    default: '#000',
+    default: "default",
   },
   allItems: {
     type: Array,
@@ -69,20 +61,29 @@ const props = defineProps({
   },
   valueKey: {
     type: String,
-    default: '',
+    default: "",
   },
 });
 
-const { disabled, readonly, modelValue, selected, valueComparator, value: inputValue } = toRefs(props);
+const {
+  disabled,
+  readonly,
+  modelValue,
+  selected,
+  valueComparator,
+  value: inputValue,
+} = toRefs(props);
 
 const internalValue = computed(() => {
   let val = modelValue.value?.length ? modelValue.value : selected.value;
   return Array.isArray(val) ? val : [];
 });
 
+// Determine if this radio should be selected
 const isChecked = computed(() => {
   if (!internalValue.value?.length) return false;
-  if (inputValue.value === 'selectAll') {
+  if (inputValue.value === "selectAll") {
+    // Check if all items from allItems are present in internalValue
     if (internalValue.value?.length !== props.allItems?.length) return false;
     return props.allItems.every((item) => {
       const itemValue = props.valueKey ? item[props.valueKey] : item;
@@ -92,14 +93,20 @@ const isChecked = computed(() => {
   return valueComparator.value(internalValue.value, inputValue.value);
 });
 
+// Handle click
 function handleClick(event) {
+  // Skip if disabled or readonly
   if (disabled.value || readonly.value) return;
 
   const isSelected = isChecked.value;
-  const currentValues = Array.isArray(internalValue.value) ? internalValue.value : [];
+  const currentValues = Array.isArray(internalValue.value)
+    ? internalValue.value
+    : [];
 
   let newValue;
-  if (inputValue.value === 'selectAll') {
+  if (inputValue.value === "selectAll") {
+    // If selectAll is clicked and not all items are selected, select all
+    // Otherwise, empty the array
     if (currentValues.length < props.allItems.length) {
       if (props.valueKey) {
         newValue = props.allItems.map((item) => item[props.valueKey]);
@@ -110,6 +117,7 @@ function handleClick(event) {
       newValue = [];
     }
   } else {
+    // Normal checkbox behavior
     if (isSelected) {
       newValue = currentValues.filter((v) => v !== inputValue.value);
     } else {
@@ -117,23 +125,27 @@ function handleClick(event) {
     }
   }
   console.log(newValue, inputValue.value);
-  emit('update:modelValue', newValue);
-  emit('change', newValue, inputValue.value, event);
+  emit("update:modelValue", newValue);
+  emit("change", newValue, inputValue.value, event);
 }
 </script>
 
 <template>
-  <label class="checkbox-container" :class="[size, { disabled, readonly }]" :style="{ color: labelColor }">
-    <input hidden type="checkbox" :value="inputValue" :checked="isChecked" :disabled="disabled" @click="handleClick" />
+  <label
+    class="checkbox-container"
+    :class="[size, variant, { disabled, readonly }]"
+  >
+    <input
+      hidden
+      type="checkbox"
+      :value="inputValue"
+      :checked="isChecked"
+      :disabled="disabled"
+      @click="handleClick"
+    />
     <slot name="icon" :props="{ isChecked }">
-      <div
-        class="checkbox"
-        :style="{
-          borderColor: backgroundColor,
-          '--background-checked-color': backgroundColor,
-        }"
-      >
-        <div class="inner-tick" :style="{ borderColor: innerTickColor }"></div>
+      <div class="checkbox">
+        <div class="inner-tick"></div>
       </div>
     </slot>
     <slot name="label" :props="{ isChecked }">{{ label }}</slot>
@@ -160,7 +172,6 @@ function handleClick(event) {
     display: none;
 
     &:checked + .checkbox {
-      background-color: var(--background-checked-color, #000) !important;
       .inner-tick {
         visibility: visible;
         opacity: 1;
@@ -196,14 +207,11 @@ function handleClick(event) {
       opacity: 0;
     }
 
-    &:hover {
-      background-color: var(--background-checked-color, #000) !important;
-    }
-
     &:active {
       opacity: 0.7;
     }
   }
+  // Sizes
   &.xs {
     font-size: 0.625rem;
     .checkbox {
@@ -237,6 +245,39 @@ function handleClick(event) {
     .checkbox {
       width: 1.25rem;
       height: 1.25rem;
+    }
+  }
+
+  // Variants
+  &.default {
+    color: #000;
+    .checkbox {
+      border-color: #000;
+      &:hover {
+        background-color: #000 !important;
+      }
+    }
+    input:checked + .checkbox {
+      background-color: #000 !important;
+    }
+    .inner-tick {
+      border-color: #fff;
+    }
+  }
+
+  &.success {
+    color: #22c55e;
+    .checkbox {
+      border-color: #22c55e;
+      &:hover {
+        background-color: #22c55e !important;
+      }
+    }
+    input:checked + .checkbox {
+      background-color: #22c55e !important;
+    }
+    .inner-tick {
+      border-color: #fff;
     }
   }
 }
