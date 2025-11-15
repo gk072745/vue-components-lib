@@ -3,756 +3,355 @@
 <script setup>
 import { ref } from 'vue';
 
-// Common data for all demos
-const isOpen1 = ref(false);
-const isOpen2 = ref(false);
-const isOpen3 = ref(false);
-const isOpen4 = ref(false);
-const isOpen5 = ref(false);
-const isOpen6 = ref(false);
-const isOpen7 = ref(false);
-const isOpen8 = ref(false);
-const isOpen9 = ref(false);
-const isOpen10 = ref(false);
-
-// Menu items for different demos
-const basicMenuItems = [
-  { text: 'Profile', icon: '👤' },
-  { text: 'Settings', icon: '⚙️' },
-  { text: 'Help', icon: '❓' },
-  { text: 'Logout', icon: '🚪' }
+const profileItems = [
+  { label: 'Profile', icon: '👤' },
+  { label: 'Settings', icon: '⚙️' },
+  { label: 'Help Center', icon: '❓' },
+  { label: 'Logout', icon: '🚪' },
 ];
 
-const colorMenuItems = [
-  { text: 'Red', color: '#ef4444' },
-  { text: 'Blue', color: '#3b82f6' },
-  { text: 'Green', color: '#10b981' },
-  { text: 'Yellow', color: '#f59e0b' },
-  { text: 'Purple', color: '#8b5cf6' }
+const quickFilters = [
+  { label: 'Completed' },
+  { label: 'In Progress' },
+  { label: 'Blocked' },
+  { label: 'Archived' },
 ];
 
-const sizeMenuItems = [
-  { text: 'Small', size: 'sm' },
-  { text: 'Medium', size: 'md' },
-  { text: 'Large', size: 'lg' },
-  { text: 'Extra Large', size: 'xl' }
+const statusOptions = [
+  { label: 'Draft' },
+  { label: 'In Review' },
+  { label: 'Published' },
 ];
 
-// Methods
-const handleMenuOpen = (menuNumber) => {
-  console.log(`Menu ${menuNumber} opened`);
+const menuRef = ref(null);
+const anchoredMenuRef = ref(null);
+const anchoredPosition = ref({
+  x: 'calc(50vw - 120px)',
+  y: '160px',
+});
+
+const handleSelect = (item) => {
+  console.log('Selected:', item.label);
 };
 
-const handleMenuClose = (menuNumber) => {
-  console.log(`Menu ${menuNumber} closed`);
-};
+const openMenu = () => menuRef.value?.openMenu();
+const closeMenu = () => menuRef.value?.closeMenu();
 
-const handleItemClick = (item) => {
-  console.log('Selected:', item);
+const moveAnchor = () => {
+  const randomY = 120 + Math.round(Math.random() * 200);
+  anchoredPosition.value = {
+    x: 'calc(50vw - 140px)',
+    y: `${randomY}px`,
+  };
+  anchoredMenuRef.value?.openMenu();
 };
 </script>
 
-## Basic Menu
-
-Simple menu with click trigger and default placement.
-
-### Code Example
+## Basic Menu (Click Trigger)
 
 ```vue
 <template>
-  <OMenu
-    v-model:is-open="isOpen1"
-    trigger-type="click"
-    placement="bottom"
-    @open="handleMenuOpen(1)"
-    @close="handleMenuClose(1)"
-  >
+  <OMenu trigger-type="click" placement="bottom-start" :width="300">
     <template #trigger>
       <button class="menu-trigger">
-        Click me
-        <span class="arrow">▼</span>
+        Account
+        <span aria-hidden="true">▾</span>
       </button>
     </template>
     <template #content>
       <div class="menu-items">
-        <div 
-          v-for="item in basicMenuItems" 
-          :key="item.text"
-          class="menu-item"
-          @click="handleItemClick(item)"
-        >
+        <button v-for="item in profileItems" :key="item.label" class="menu-item" @click="handleSelect(item)">
           <span class="item-icon">{{ item.icon }}</span>
-          {{ item.text }}
-        </div>
+          {{ item.label }}
+        </button>
       </div>
     </template>
   </OMenu>
 </template>
 ```
 
-### Demo
-
-<OMenu
-  v-model:is-open="isOpen1"
-  trigger-type="click"
-  placement="bottom"
-  @open="handleMenuOpen(1)"
-  @close="handleMenuClose(1)"
->
+<OMenu trigger-type="click" placement="bottom-start" :width="300">
   <template #trigger>
     <button class="menu-trigger">
-      Click me
-      <span class="arrow">▼</span>
+      Account
+      <span aria-hidden="true">▾</span>
     </button>
   </template>
   <template #content>
     <div class="menu-items">
-      <div 
-        v-for="item in basicMenuItems" 
-        :key="item.text"
-        class="menu-item"
-        @click="handleItemClick(item)"
-      >
+      <button v-for="item in profileItems" :key="item.label" class="menu-item" @click="handleSelect(item)">
         <span class="item-icon">{{ item.icon }}</span>
-        {{ item.text }}
-      </div>
+        {{ item.label }}
+      </button>
     </div>
   </template>
 </OMenu>
 
 ## Hover Menu
 
-Menu that opens on hover with a small delay to prevent accidental closing.
-
-### Code Example
-
 ```vue
 <template>
-  <OMenu
-    v-model:is-open="isOpen2"
-    trigger-type="hover"
-    placement="bottom-start"
-    @open="handleMenuOpen(2)"
-    @close="handleMenuClose(2)"
-  >
+  <OMenu trigger-type="hover" placement="bottom" :offset="[0, 0.25]">
     <template #trigger>
       <button class="menu-trigger hover-trigger">
-        Hover me
-        <span class="arrow">▼</span>
+        Hover for actions
+        <span aria-hidden="true">▾</span>
       </button>
     </template>
     <template #content>
       <div class="menu-items">
-        <div 
-          v-for="item in basicMenuItems" 
-          :key="item.text"
-          class="menu-item"
-          @click="handleItemClick(item)"
-        >
-          <span class="item-icon">{{ item.icon }}</span>
-          {{ item.text }}
-        </div>
+        <button v-for="item in quickFilters" :key="item.label" class="menu-item" @click="handleSelect(item)">
+          {{ item.label }}
+        </button>
       </div>
     </template>
   </OMenu>
 </template>
 ```
 
-### Demo
-
-<OMenu
-  v-model:is-open="isOpen2"
-  trigger-type="hover"
-  placement="bottom-start"
-  @open="handleMenuOpen(2)"
-  @close="handleMenuClose(2)"
->
+<OMenu trigger-type="hover" placement="bottom" :offset="[0, 0.25]">
   <template #trigger>
     <button class="menu-trigger hover-trigger">
-      Hover me
-      <span class="arrow">▼</span>
+      Hover for actions
+      <span aria-hidden="true">▾</span>
     </button>
   </template>
   <template #content>
     <div class="menu-items">
-      <div 
-        v-for="item in basicMenuItems" 
-        :key="item.text"
-        class="menu-item"
-        @click="handleItemClick(item)"
-      >
-        <span class="item-icon">{{ item.icon }}</span>
-        {{ item.text }}
+      <button v-for="item in quickFilters" :key="item.label" class="menu-item" @click="handleSelect(item)">
+        {{ item.label }}
+      </button>
+    </div>
+  </template>
+</OMenu>
+
+## Custom Width & Offset
+
+```vue
+<template>
+  <OMenu
+    trigger-type="click"
+    placement="bottom-start"
+    :width="280"
+    :match-trigger-width="false"
+    :offset="[0, 0.5]"
+  >
+    <template #trigger>
+      <button class="menu-trigger">Advanced filters</button>
+    </template>
+    <template #content>
+      <div class="menu-items wide-menu">
+        <p class="menu-heading">Choose a status</p>
+        <button v-for="item in statusOptions" :key="item.label" class="menu-item" @click="handleSelect(item)">
+          {{ item.label }}
+        </button>
+      </div>
+    </template>
+  </OMenu>
+</template>
+```
+
+<OMenu
+  trigger-type="click"
+  placement="bottom-start"
+  :width="280"
+  :match-trigger-width="false"
+  :offset="[0, 0.5]"
+>
+  <template #trigger>
+    <button class="menu-trigger">Advanced filters</button>
+  </template>
+  <template #content>
+    <div class="menu-items wide-menu">
+      <p class="menu-heading">Choose a status</p>
+      <button v-for="item in statusOptions" :key="item.label" class="menu-item" @click="handleSelect(item)">
+        {{ item.label }}
+      </button>
+    </div>
+  </template>
+</OMenu>
+
+## Anchored Menu (Fixed Coordinates)
+
+```vue
+<template>
+  <OMenu
+    ref="anchoredMenuRef"
+    trigger-type="click"
+    :fixed-x="anchoredPosition.x"
+    :fixed-y="anchoredPosition.y"
+    :match-trigger-width="false"
+  >
+    <template #trigger>
+      <button class="menu-trigger" @click="moveAnchor">
+        Pin near viewport center
+      </button>
+    </template>
+    <template #content>
+      <div class="menu-items">
+        <div class="menu-item">This menu ignores the trigger position.</div>
+        <div class="menu-item">Use fixedX/fixedY for global hotkeys, fab menus, etc.</div>
+      </div>
+    </template>
+  </OMenu>
+</template>
+```
+
+<OMenu
+  ref="anchoredMenuRef"
+  trigger-type="click"
+  :fixed-x="anchoredPosition.x"
+  :fixed-y="anchoredPosition.y"
+  :match-trigger-width="false"
+>
+  <template #trigger>
+    <button class="menu-trigger" @click="moveAnchor">
+      Pin near viewport center
+    </button>
+  </template>
+  <template #content>
+    <div class="menu-items">
+      <div class="menu-item">
+        This menu ignores the trigger position.
+      </div>
+      <div class="menu-item">
+        Use `fixedX` / `fixedY` for floating command palettes.
       </div>
     </div>
   </template>
 </OMenu>
 
-## Different Placements
-
-Menus with various placement options demonstrating collision detection.
-
-### Code Example
+## Programmatic Control & Custom Panel
 
 ```vue
 <template>
-  <div class="placement-demos">
-    <!-- Top placement -->
-    <OMenu
-      v-model:is-open="isOpen3"
-      trigger-type="click"
-      placement="top"
-      @open="handleMenuOpen(3)"
-    >
-      <template #trigger>
-        <button class="menu-trigger">Top</button>
-      </template>
-      <template #content>
-        <div class="menu-items">
-          <div class="menu-item">Top placement</div>
-        </div>
-      </template>
-    </OMenu>
+  <OMenu
+    ref="menuRef"
+    trigger-type="click"
+    placement="bottom-end"
+    :menu-content-class="['menu-panel']"
+  >
+    <template #trigger>
+      <button class="menu-trigger">Programmatic menu</button>
+    </template>
+    <template #content>
+      <div class="menu-items">
+        <div class="menu-item">Programmatic open/close via exposed methods.</div>
+      </div>
+    </template>
+  </OMenu>
 
-    <!-- Right placement -->
-    <OMenu
-      v-model:is-open="isOpen4"
-      trigger-type="click"
-      placement="right"
-      @open="handleMenuOpen(4)"
-    >
-      <template #trigger>
-        <button class="menu-trigger">Right</button>
-      </template>
-      <template #content>
-        <div class="menu-items">
-          <div class="menu-item">Right placement</div>
-        </div>
-      </template>
-    </OMenu>
-
-    <!-- Left placement -->
-    <OMenu
-      v-model:is-open="isOpen5"
-      trigger-type="click"
-      placement="left"
-      @open="handleMenuOpen(5)"
-    >
-      <template #trigger>
-        <button class="menu-trigger">Left</button>
-      </template>
-      <template #content>
-        <div class="menu-items">
-          <div class="menu-item">Left placement</div>
-        </div>
-      </template>
-    </OMenu>
+  <div class="menu-actions">
+    <button @click="openMenu">Open</button>
+    <button @click="closeMenu">Close</button>
   </div>
 </template>
 ```
 
-### Demo
-
-<div class="placement-demos">
-  <!-- Top placement -->
-  <OMenu
-    v-model:is-open="isOpen3"
-    trigger-type="click"
-    placement="top"
-    @open="handleMenuOpen(3)"
-  >
-    <template #trigger>
-      <button class="menu-trigger">Top</button>
-    </template>
-    <template #content>
-      <div class="menu-items">
-        <div class="menu-item">Top placement</div>
-      </div>
-    </template>
-  </OMenu>
-
-  <!-- Right placement -->
-  <OMenu
-    v-model:is-open="isOpen4"
-    trigger-type="click"
-    placement="right"
-    @open="handleMenuOpen(4)"
-  >
-    <template #trigger>
-      <button class="menu-trigger">Right</button>
-    </template>
-    <template #content>
-      <div class="menu-items">
-        <div class="menu-item">Right placement</div>
-      </div>
-    </template>
-  </OMenu>
-
-  <!-- Left placement -->
-  <OMenu
-    v-model:is-open="isOpen5"
-    trigger-type="click"
-    placement="left"
-    @open="handleMenuOpen(5)"
-  >
-    <template #trigger>
-      <button class="menu-trigger">Left</button>
-    </template>
-    <template #content>
-      <div class="menu-items">
-        <div class="menu-item">Left placement</div>
-      </div>
-    </template>
-  </OMenu>
-</div>
-
-## Custom Width
-
-Menu with custom width instead of matching trigger width.
-
-### Code Example
-
-```vue
-<template>
-  <OMenu
-    v-model:is-open="isOpen6"
-    trigger-type="click"
-    :width="300"
-    :match-trigger-width="false"
-    @open="handleMenuOpen(6)"
-  >
-    <template #trigger>
-      <button class="menu-trigger">Custom Width</button>
-    </template>
-    <template #content>
-      <div class="menu-items wide-menu">
-        <div class="menu-item">This menu has a custom width of 300px</div>
-        <div class="menu-item">It doesn't match the trigger width</div>
-        <div class="menu-item">Useful for content that needs more space</div>
-      </div>
-    </template>
-  </OMenu>
-</template>
-```
-
-### Demo
-
 <OMenu
-  v-model:is-open="isOpen6"
-  trigger-type="click"
-  :width="300"
-  :match-trigger-width="false"
-  @open="handleMenuOpen(6)"
->
-  <template #trigger>
-    <button class="menu-trigger">Custom Width</button>
-  </template>
-  <template #content>
-    <div class="menu-items wide-menu">
-      <div class="menu-item">This menu has a custom width of 300px</div>
-      <div class="menu-item">It doesn't match the trigger width</div>
-      <div class="menu-item">Useful for content that needs more space</div>
-    </div>
-  </template>
-</OMenu>
-
-## Custom Offset
-
-Menu with custom offset from the trigger element.
-
-### Code Example
-
-```vue
-<template>
-  <OMenu
-    v-model:is-open="isOpen7"
-    trigger-type="click"
-    :offset="[0, 0.5]"
-    @open="handleMenuOpen(7)"
-  >
-    <template #trigger>
-      <button class="menu-trigger">Custom Offset</button>
-    </template>
-    <template #content>
-      <div class="menu-items">
-        <div class="menu-item">This menu has a larger offset</div>
-        <div class="menu-item">More space between trigger and menu</div>
-      </div>
-    </template>
-  </OMenu>
-</template>
-```
-
-### Demo
-
-<OMenu
-  v-model:is-open="isOpen7"
-  trigger-type="click"
-  :offset="[0, 0.5]"
-  @open="handleMenuOpen(7)"
->
-  <template #trigger>
-    <button class="menu-trigger">Custom Offset</button>
-  </template>
-  <template #content>
-    <div class="menu-items">
-      <div class="menu-item">This menu has a larger offset</div>
-      <div class="menu-item">More space between trigger and menu</div>
-    </div>
-  </template>
-</OMenu>
-
-## Color Picker Menu
-
-Menu with custom content for color selection.
-
-### Code Example
-
-```vue
-<template>
-  <OMenu
-    v-model:is-open="isOpen8"
-    trigger-type="click"
-    placement="bottom-start"
-    :width="200"
-    :match-trigger-width="false"
-    @open="handleMenuOpen(8)"
-  >
-    <template #trigger>
-      <button class="menu-trigger color-trigger">
-        <span class="color-preview"></span>
-        Choose Color
-      </button>
-    </template>
-    <template #content>
-      <div class="menu-items">
-        <div 
-          v-for="item in colorMenuItems" 
-          :key="item.text"
-          class="menu-item color-item"
-          @click="handleItemClick(item)"
-        >
-          <span 
-            class="color-dot"
-            :style="{ backgroundColor: item.color }"
-          ></span>
-          {{ item.text }}
-        </div>
-      </div>
-    </template>
-  </OMenu>
-</template>
-```
-
-### Demo
-
-<OMenu
-  v-model:is-open="isOpen8"
-  trigger-type="click"
-  placement="bottom-start"
-  :width="200"
-  :match-trigger-width="false"
-  @open="handleMenuOpen(8)"
->
-  <template #trigger>
-    <button class="menu-trigger color-trigger">
-      <span class="color-preview"></span>
-      Choose Color
-    </button>
-  </template>
-  <template #content>
-    <div class="menu-items">
-      <div 
-        v-for="item in colorMenuItems" 
-        :key="item.text"
-        class="menu-item color-item"
-        @click="handleItemClick(item)"
-      >
-        <span 
-          class="color-dot"
-          :style="{ backgroundColor: item.color }"
-        ></span>
-        {{ item.text }}
-      </div>
-    </div>
-  </template>
-</OMenu>
-
-## Size Selector Menu
-
-Menu with size options and custom styling.
-
-### Code Example
-
-```vue
-<template>
-  <OMenu
-    v-model:is-open="isOpen9"
-    trigger-type="click"
-    placement="bottom-end"
-    @open="handleMenuOpen(9)"
-  >
-    <template #trigger>
-      <button class="menu-trigger size-trigger">
-        Size: Medium
-        <span class="arrow">▼</span>
-      </button>
-    </template>
-    <template #content>
-      <div class="menu-items">
-        <div 
-          v-for="item in sizeMenuItems" 
-          :key="item.text"
-          class="menu-item size-item"
-          :class="{ 'selected': item.size === 'md' }"
-          @click="handleItemClick(item)"
-        >
-          <span class="size-label">{{ item.text }}</span>
-          <span class="size-badge">{{ item.size.toUpperCase() }}</span>
-        </div>
-      </div>
-    </template>
-  </OMenu>
-</template>
-```
-
-### Demo
-
-<OMenu
-  v-model:is-open="isOpen9"
+  ref="menuRef"
   trigger-type="click"
   placement="bottom-end"
-  @open="handleMenuOpen(9)"
+  :menu-content-class="['menu-panel']"
 >
   <template #trigger>
-    <button class="menu-trigger size-trigger">
-      Size: Medium
-      <span class="arrow">▼</span>
-    </button>
+    <button class="menu-trigger">Programmatic menu</button>
   </template>
   <template #content>
     <div class="menu-items">
-      <div 
-        v-for="item in sizeMenuItems" 
-        :key="item.text"
-        class="menu-item size-item"
-        :class="{ 'selected': item.size === 'md' }"
-        @click="handleItemClick(item)"
-      >
-        <span class="size-label">{{ item.text }}</span>
-        <span class="size-badge">{{ item.size.toUpperCase() }}</span>
-      </div>
+      <div class="menu-item">Programmatic open/close via exposed methods.</div>
+      <div class="menu-item">Add elevation with `menuContentClass`.</div>
     </div>
   </template>
 </OMenu>
 
-## Disabled Menu
+<div class="menu-actions">
+  <button @click="openMenu">Open</button>
+  <button @click="closeMenu">Close</button>
+</div>
 
-Menu with disabled state and custom styling.
-
-### Code Example
-
-```vue
-<template>
-  <OMenu
-    v-model:is-open="isOpen10"
-    trigger-type="click"
-    placement="bottom"
-    @open="handleMenuOpen(10)"
-  >
-    <template #trigger>
-      <button class="menu-trigger disabled-trigger" disabled>
-        Disabled Menu
-        <span class="arrow">▼</span>
-      </button>
-    </template>
-    <template #content>
-      <div class="menu-items disabled-menu">
-        <div class="menu-item disabled-item">
-          This menu is disabled
-        </div>
-        <div class="menu-item disabled-item">
-          No interactions allowed
-        </div>
-      </div>
-    </template>
-  </OMenu>
-</template>
-```
-
-### Demo
-
-<OMenu
-  v-model:is-open="isOpen10"
-  trigger-type="click"
-  placement="bottom"
-  @open="handleMenuOpen(10)"
->
-  <template #trigger>
-    <button class="menu-trigger disabled-trigger" disabled>
-      Disabled Menu
-      <span class="arrow">▼</span>
-    </button>
-  </template>
-  <template #content>
-    <div class="menu-items disabled-menu">
-      <div class="menu-item disabled-item">
-        This menu is disabled
-      </div>
-      <div class="menu-item disabled-item">
-        No interactions allowed
-      </div>
-    </div>
-  </template>
-</OMenu>
+<style>
+.menu-items {
+  background: #fff;
+}
+</style>
 
 <style scoped>
 .menu-trigger {
-  padding: 0.5rem 1rem;
-  background: #3b82f6;
-  color: white;
-  border: none;
-  border-radius: 0.25rem;
-  cursor: pointer;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 0.875rem;
-  transition: background-color 0.2s;
+  gap: 0.25rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: 0.375rem;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  cursor: pointer;
+  font-weight: 500;
 }
 
-.menu-trigger:hover {
-  background: #2563eb;
-}
-
-.menu-trigger:disabled {
-  background: #9ca3af;
-  cursor: not-allowed;
-}
-
-.arrow {
-  font-size: 0.75rem;
-  transition: transform 0.2s;
-}
-
-.hover-trigger:hover .arrow {
-  transform: rotate(180deg);
+.hover-trigger {
+  background: #1f2937;
+  color: #fff;
+  border-color: #1f2937;
 }
 
 .menu-items {
-  padding: 0.5rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem;
 }
 
 .menu-item {
-  padding: 0.5rem 1rem;
-  cursor: pointer;
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  transition: background-color 0.2s;
+  border: none;
+  background: transparent;
+  padding: 0.4rem;
+  border-radius: 0.375rem;
+  text-align: left;
+  cursor: pointer;
 }
 
 .menu-item:hover {
   background: #f3f4f6;
 }
 
-.menu-item:disabled {
-  cursor: not-allowed;
-  opacity: 0.5;
-}
-
 .item-icon {
-  font-size: 1rem;
+  width: 1.25rem;
+  text-align: center;
 }
 
-.placement-demos {
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
-  margin: 1rem 0;
-}
-
-.color-trigger {
-  display: flex;
-  align-items: center;
+.wide-menu {
   gap: 0.5rem;
 }
 
-.color-preview {
-  width: 1rem;
-  height: 1rem;
-  background: #3b82f6;
-  border-radius: 50%;
-  border: 2px solid white;
-  box-shadow: 0 0 0 1px #d1d5db;
-}
-
-.color-item {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.color-dot {
-  width: 1rem;
-  height: 1rem;
-  border-radius: 50%;
-  border: 2px solid white;
-  box-shadow: 0 0 0 1px #d1d5db;
-}
-
-.size-trigger {
-  min-width: 120px;
-}
-
-.size-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.size-item.selected {
-  background: #eff6ff;
-  color: #1d4ed8;
-}
-
-.size-badge {
-  background: #e5e7eb;
-  color: #374151;
-  padding: 0.125rem 0.375rem;
-  border-radius: 0.25rem;
-  font-size: 0.75rem;
-  font-weight: 500;
-}
-
-.disabled-trigger {
-  background: #9ca3af !important;
-  cursor: not-allowed !important;
-}
-
-.disabled-menu {
-  opacity: 0.6;
-}
-
-.disabled-item {
-  cursor: not-allowed !important;
+.menu-heading {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
   color: #6b7280;
+  margin: 0;
 }
 
-.disabled-item:hover {
-  background: transparent !important;
+.menu-panel {
+  box-shadow:
+    0 15px 35px rgba(15, 23, 42, 0.15),
+    0 5px 15px rgba(15, 23, 42, 0.08);
 }
 
-.wide-menu .menu-item {
-  padding: 0.75rem 1rem;
-  border-bottom: 1px solid #f3f4f6;
+.menu-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
 }
 
-.wide-menu .menu-item:last-child {
-  border-bottom: none;
+.menu-actions button {
+  padding: 0.45rem 0.9rem;
+  border-radius: 0.375rem;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  cursor: pointer;
 }
-
-.mt-2 { margin-top: 0.5rem; }
-.text-sm { font-size: 0.875rem; }
-.text-gray-600 { color: #4b5563; }
 </style>
