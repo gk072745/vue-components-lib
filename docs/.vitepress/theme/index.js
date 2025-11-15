@@ -32,7 +32,7 @@ import OPagination from "../../../src/components/OPagination.vue";
 import ODropdown from "../../../src/components/ODropdown.vue";
 import OSpotOverlay from "../../../src/components/OSpotOverlay.vue";
 import OColorNameFinder from "../../../src/components/OColorNameFinder.vue";
-import { useToast } from "../../../src/composables/useToast";
+import { useToast } from "../../../src/composables/useToastComposable.js"; 
 import OTooltip from "../../../src/components/OTooltip.vue";
 
 export default {
@@ -66,7 +66,6 @@ export default {
     app.component("OTimePicker", OTimePicker);
     app.component("OPopOver", OPopOver);
     app.component("OBreadCrumb", OBreadCrumb);
-    app.component("OToast", OToast);
     app.component("OSnackbar", OSnackbar);
     app.component("OPagination", OPagination);
     app.component("ODropdown", ODropdown);

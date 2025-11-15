@@ -7,7 +7,7 @@ The `useToast` composable provides all methods and state management for the toas
 ### Import
 
 ```javascript
-import { useToast } from '@/composables/useToast'
+import { useToast } from '@/composables/useToastComposable'
 ```
 
 ## Methods
@@ -47,10 +47,12 @@ import { useToast } from '@/composables/useToast'
 | `type` | `string` | `'info'` | Notification type: `'success'`, `'error'`, `'warning'`, `'info'` |
 | `primaryMessage` | `string` | **required** | Main message text |
 | `secondaryMessage` | `string` | `null` | Optional secondary message |
-| `timeout` | `number` | `5000` | Auto-dismiss timeout in milliseconds |
+| `timeout` | `number` | `config.defaultTimeout` | Auto-dismiss timeout in milliseconds |
 | `isPersistent` | `boolean` | `false` | Whether notification persists until manually closed |
 | `showCloseButton` | `boolean` | `true` | Whether to show close button |
 | `icon` | `string` | `null` | Custom icon HTML string (SVG recommended) |
+| `position` | `string` | `config.position` | Override position for this notification (uses global config if not provided) |
+| `offset` | `object` | `config.offset` | Override offset for this notification `{ x: number, y: number }` in rem units |
 
 ### Convenience Method Options
 
@@ -59,10 +61,12 @@ All convenience methods (`success`, `error`, `warning`, `info`) accept an option
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
 | `secondaryMessage` | `string` | `null` | Optional secondary message |
-| `timeout` | `number` | `5000` | Auto-dismiss timeout (`error` defaults to persistent) |
+| `timeout` | `number` | `config.defaultTimeout` | Auto-dismiss timeout (`error` defaults to persistent) |
 | `isPersistent` | `boolean` | `false` | Override persistence (`error` is persistent by default) |
 | `showCloseButton` | `boolean` | `true` | Whether to show close button |
 | `icon` | `string` | auto | Custom icon (defaults to type-specific icon) |
+| `position` | `string` | `config.position` | Override position for this notification |
+| `offset` | `object` | `config.offset` | Override offset for this notification `{ x: number, y: number }` |
 
 ## State Properties
 
@@ -93,16 +97,18 @@ All convenience methods (`success`, `error`, `warning`, `info`) accept an option
   position: 'bottom-right',
   offset: { x: 1, y: 1 }, // rem units
   defaultTimeout: 5000,   // milliseconds
-  maxNotifications: null  // no limit
+  maxNotifications: null  // defaults to 5 per position if not set
 }
 ```
+
+**Note**: When `maxNotifications` is `null`, the system defaults to 5 notifications per position. Setting it to a number limits notifications per position to that value.
 
 ## Usage Examples
 
 ### Basic Usage
 
 ```javascript
-import { useToast } from '@/composables/useToast'
+import { useToast } from '@/composables/useToastComposable'
 
 const { success, error, warning, info } = useToast()
 
@@ -127,6 +133,12 @@ success('Profile updated', {
 error('Connection failed', {
   secondaryMessage: 'Please check your internet connection',
   timeout: 10000
+})
+
+// Per-notification position override
+success('Saved!', {
+  position: 'top-right',
+  offset: { x: 2, y: 2 }
 })
 ```
 
@@ -159,6 +171,9 @@ setMaxNotifications(5)
 ### State Access
 
 ```javascript
+import { watch } from 'vue'
+import { useToast } from '@/composables/useToastComposable'
+
 const { notifications, hasNotifications, notificationCount } = useToast()
 
 // Watch for notifications
@@ -167,6 +182,9 @@ watch(hasNotifications, (hasToasts) => {
     console.log(`${notificationCount.value} notifications active`)
   }
 })
+
+// Access all notifications
+console.log(notifications.value) // Array of notification objects
 ```
 
 ## Component Usage
@@ -226,10 +244,42 @@ interface ToastConfig {
 }
 ```
 
+## Notification Object Structure
+
+Each notification object contains:
+
+| Property | Type | Description |
+|----------|------|-------------|
+| `id` | `string` | Unique identifier (UUID v4) |
+| `type` | `string` | Notification type |
+| `primaryMessage` | `string` | Main message text |
+| `secondaryMessage` | `string \| null` | Optional secondary message |
+| `iconRef` | `string` | Icon HTML string |
+| `showCloseButton` | `boolean` | Whether close button is shown |
+| `timeout` | `number` | Auto-dismiss timeout |
+| `isPersistent` | `boolean` | Whether notification persists |
+| `notificationClass` | `Array` | CSS classes applied to notification |
+| `position` | `string` | Position for this notification |
+| `offset` | `object` | Offset for this notification `{ x: number, y: number }` |
+| `createdAt` | `number` | Timestamp when notification was created |
+| `shouldRemove` | `boolean` | Internal flag for animation-based removal |
+
 ## Notes
 
 - Error notifications are persistent by default and require manual dismissal
 - The composable uses global state - all instances share the same notifications
-- UUID is used for notification IDs to ensure uniqueness
+- UUID v4 (from `uuid` package) is used for notification IDs to ensure uniqueness
 - Notifications are automatically removed when timeout expires (unless persistent)
-- The component handles rem to pixel conversion for positioning 
+- The component handles rem to pixel conversion for positioning
+- Notifications are grouped by position and displayed in separate containers
+- Bottom positions (bottom, bottom-left, bottom-right) use reverse order for proper stacking
+- When `maxNotifications` limit is exceeded per position, oldest notifications are removed first
+- Per-notification `position` and `offset` override global configuration
+
+## Dependencies
+
+The Toast component depends on:
+- `useToastComposable` composable for state management
+- `uuid` package (v4) for generating unique notification IDs
+- `convertRemToPixels` inject for responsive positioning (optional, falls back to computed rem conversion)
+- Vue 3 with Composition API 

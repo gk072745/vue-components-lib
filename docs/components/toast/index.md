@@ -42,6 +42,8 @@ Position toasts anywhere on screen:
 - Top: left, center, right
 - Bottom: left, center, right
 - Configurable X/Y offsets in rem units
+- Per-notification position and offset overrides
+- Notifications grouped by position in separate containers
 
 ### ⏱️ **Smart Timing**
 - Auto-dismiss with configurable timeouts
@@ -49,9 +51,10 @@ Position toasts anywhere on screen:
 - Default 5-second timeout with override options
 
 ### 📚 **Stack Management**
-- Multiple notifications display in a stack
-- Configurable maximum notification limits
+- Multiple notifications display in a stack per position
+- Configurable maximum notification limits (defaults to 5 per position)
 - Automatic oldest-first removal when limit exceeded
+- Bottom positions use reverse order for proper visual stacking
 
 ### 🎛️ **Runtime Configuration**
 - Change position, offsets, and limits dynamically
@@ -77,7 +80,7 @@ Position toasts anywhere on screen:
 
 ```vue
 <script setup>
-import { useToast } from '@/composables/useToast'
+import { useToast } from '@/composables/useToastComposable'
 
 const { success, error, warning, info } = useToast()
 
@@ -91,14 +94,14 @@ const handleClick = () => {
 
 ```vue
 <script setup>
-import { useToast } from '@/composables/useToast'
+import { useToast } from '@/composables/useToastComposable'
 
 const { setPosition, setOffset, setMaxNotifications } = useToast()
 
 // Configure the toast system
 setPosition('top-right')
 setOffset(2, 1) // 2rem from right, 1rem from top
-setMaxNotifications(3)
+setMaxNotifications(3) // Limit to 3 notifications per position
 </script>
 ```
 
@@ -106,8 +109,8 @@ setMaxNotifications(3)
 
 The toast system consists of two main parts:
 
-1. **`OToast.vue`** - The display component that renders notifications
-2. **`useToast.js`** - The composable that manages global state and provides methods
+1. **`OToast.vue`** - The display component that renders notifications grouped by position
+2. **`useToastComposable.js`** - The composable that manages global state and provides methods
 
 This separation allows you to:
 - Place the component once in your app
