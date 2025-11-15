@@ -10,7 +10,9 @@ A simple accordion with default settings.
 <template>
   <OAccordion accordionTextRef="Click to expand/collapse">
     <template #accordionContent>
-      <p>This is the content that will be shown when the accordion is expanded.</p>
+      <p>
+        This is the content that will be shown when the accordion is expanded.
+      </p>
       <p>You can include any HTML or components here.</p>
     </template>
   </OAccordion>
@@ -37,14 +39,14 @@ Multiple accordions can be used together to create a collapsible content section
         <p>You can include any HTML or components here.</p>
       </template>
     </OAccordion>
-    
+
     <OAccordion accordionTextRef="Section 2">
       <template #accordionContent>
         <p>Content for section 2</p>
         <p>This section can be expanded or collapsed independently.</p>
       </template>
     </OAccordion>
-    
+
     <OAccordion accordionTextRef="Section 3">
       <template #accordionContent>
         <p>Content for section 3</p>
@@ -105,18 +107,21 @@ Accordions can contain any type of content, including other components, images, 
       <div class="rich-content">
         <h3>Nested Heading</h3>
         <p>This accordion contains rich content with various elements.</p>
-        
+
         <div class="image-container">
-          <img src="https://via.placeholder.com/300x150" alt="Placeholder Image">
+          <img
+            src="https://via.placeholder.com/300x150"
+            alt="Placeholder Image"
+          />
         </div>
-        
+
         <h4>Features List</h4>
         <ul>
           <li>Feature 1: Lorem ipsum dolor sit amet</li>
           <li>Feature 2: Consectetur adipiscing elit</li>
           <li>Feature 3: Sed do eiusmod tempor incididunt</li>
         </ul>
-        
+
         <div class="code-example">
           <h4>Code Example</h4>
           <pre>
@@ -229,13 +234,13 @@ Accordions can be nested inside each other to create hierarchical content.
   <OAccordion accordionTextRef="Parent Accordion">
     <template #accordionContent>
       <p>This is the parent accordion content.</p>
-      
+
       <OAccordion accordionTextRef="Child Accordion 1">
         <template #accordionContent>
           <p>This is the content of the first child accordion.</p>
         </template>
       </OAccordion>
-      
+
       <OAccordion accordionTextRef="Child Accordion 2">
         <template #accordionContent>
           <p>This is the content of the second child accordion.</p>
