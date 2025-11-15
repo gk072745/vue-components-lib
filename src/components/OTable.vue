@@ -621,7 +621,8 @@ const copyValue = (rowData, cell) => {
               background: #e2fff4;
             }
           }
-        }https://github.com/altersquare/altersquare-vue-ui-component-lib/pull/34/conflict?name=src%252Fcomponents%252FOTable.vue&ancestor_oid=ab8b854994a83310d244f3307df74a3cc1812179&base_oid=77348aa9f7f0f2c270c759612f9a17d39e8cc74f&head_oid=13ab24ecd3dbf5d0acff364b35868a565f6ee966
+        }
+        // https://github.com/altersquare/altersquare-vue-ui-component-lib/pull/34/conflict?name=src%252Fcomponents%252FOTable.vue&ancestor_oid=ab8b854994a83310d244f3307df74a3cc1812179&base_oid=77348aa9f7f0f2c270c759612f9a17d39e8cc74f&head_oid=13ab24ecd3dbf5d0acff364b35868a565f6ee966
       }
       
       &:has(th) {

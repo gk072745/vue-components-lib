@@ -289,6 +289,7 @@ export default {
                 { text: 'Demo', link: '/components/snackbar/demo' }
               ]
             },
+            {
               text: 'Pagination',
               collapsed: true,
               items: [

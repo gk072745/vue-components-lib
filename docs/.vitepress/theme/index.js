@@ -71,7 +71,7 @@ export default {
     app.component('OSnackbar', OSnackbar)
     app.component('OPagination', OPagination)
     app.component('ODropdown', ODropdown)
-    app.component('OTooltip', OTooltip
-    app.component('OSpotOverlay', OSpotOverlay
+    app.component('OTooltip', OTooltip)
+    app.component('OSpotOverlay', OSpotOverlay)
   }
 }
