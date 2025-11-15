@@ -29,7 +29,7 @@ Use the OVerticalAppBar component when you need to:
 - **Positioning and Layout**:
 
   - Left or right side positioning
-  - Customizable width and height
+  - Fixed width (20rem) with responsive behavior
   - Floating or fixed positioning
   - Sticky positioning option
   - Elevation/shadow support
@@ -45,10 +45,10 @@ Use the OVerticalAppBar component when you need to:
 
 - **Header Section**:
 
-  - Logo display with optional rounded style
+  - Logo display with optional rounded style (supports SVG strings or image URLs)
   - Title display
   - Close button
-  - Customizable prepend height
+  - Fixed prepend height (4rem)
   - Click handlers for logo and title
 
 - **Display Options**:
@@ -57,15 +57,15 @@ Use the OVerticalAppBar component when you need to:
   - Expand on click
   - Persist icons when collapsed
   - Overlay backdrop support
-  - Customizable transition duration
+  - Smooth transitions (0.3s)
 
 - **Styling Customization**:
 
-  - Custom background color
-  - Custom title color
-  - Custom logo sizes
-  - Custom navigation icon sizes
+  - Fixed background color (#f2f2f2)
+  - Fixed title color (#111)
+  - Fixed logo and icon sizes (2.5rem)
   - Elevation control
+  - Customizable via CSS classes and slots
 
 - **Interactive Features**:
   - Item click handling
@@ -78,41 +78,33 @@ Use the OVerticalAppBar component when you need to:
 
 | Prop               | Type    | Default   | Description                                 |
 | ------------------ | ------- | --------- | ------------------------------------------- |
-| width              | String  | '20rem'   | Width of the app bar                        |
-| height             | String  | '100%'    | Height of the app bar                       |
-| elevation          | Boolean | true      | Whether to show elevation/shadow            |
-| floating           | Boolean | true      | Whether the app bar should float            |
-| sticky             | Boolean | true      | Whether the app bar should be sticky        |
-| logo               | String  | ''        | URL or SVG string for the logo              |
-| roundedLogo        | Boolean | false     | Whether to show rounded logo                |
-| title              | String  | ''        | Title text                                  |
-| showCloseButton    | Boolean | true      | Whether to show close button                |
-| prependHeight      | String  | '4rem'    | Height of the prepend section               |
-| navigationLogoSize | String  | '2.5rem'  | Size of navigation icons                    |
-| logoSize           | String  | '2.5rem'  | Size of the logo                            |
-| titleColor         | String  | '#111'    | Color of the title text                     |
-| backgroundColor    | String  | '#f2f2f2' | Background color                            |
-| modelValue         | Boolean | true      | Controls visibility of the app bar          |
-| persistIconsOnHide | Boolean | true      | Whether to show icons when collapsed        |
-| expandOnHover      | Boolean | false     | Whether to expand on hover                  |
-| expandOnClick      | Boolean | true      | Whether to expand on click                  |
-| overlay            | Boolean | true      | Whether to show overlay backdrop            |
-| position           | String  | 'left'    | Position of the app bar ('left' or 'right') |
-| transitionDuration | String  | '0.3s'    | Duration of transitions                     |
-| items              | Array   | []        | Navigation items array                      |
-| activeItem         | String  | ''        | Currently active item                       |
-| showChevron        | Boolean | true      | Whether to show chevron icons               |
-| multiExpand        | Boolean | true      | Whether to allow multiple expanded sections |
+| elevation          | Boolean | `true`    | Whether to show elevation/shadow            |
+| floating           | Boolean | `true`    | Whether the app bar should float            |
+| sticky             | Boolean | `true`    | Whether the app bar should be sticky        |
+| logo               | String  | `''`      | URL or SVG string for the logo              |
+| roundedLogo        | Boolean | `false`   | Whether to show rounded logo                |
+| title              | String  | `''`      | Title text                                  |
+| showCloseButton    | Boolean | `true`    | Whether to show close button                |
+| modelValue         | Boolean | `true`    | Controls visibility of the app bar (v-model) |
+| persistIconsOnHide | Boolean | `true`    | Whether to show icons when collapsed        |
+| expandOnHover      | Boolean | `false`   | Whether to expand on hover                  |
+| expandOnClick      | Boolean | `true`    | Whether to expand on click                  |
+| overlay            | Boolean | `true`    | Whether to show overlay backdrop            |
+| position           | String  | `'left'`  | Position of the app bar (`'left'` or `'right'`) |
+| items              | Array   | `[]`      | Navigation items array                      |
+| activeItem         | String  | `''`      | Currently active item (v-model)             |
+| showChevron        | Boolean | `true`    | Whether to show chevron icons               |
+| multiExpand        | Boolean | `true`    | Whether to allow multiple expanded sections |
 
 ## Events
 
-| Event             | Description                          |
-| ----------------- | ------------------------------------ |
-| logoClick         | Emitted when logo is clicked         |
-| closeClick        | Emitted when close button is clicked |
-| titleClick        | Emitted when title is clicked        |
-| update:modelValue | Emitted when visibility changes      |
-| update:activeItem | Emitted when active item changes     |
+| Event             | Payload | Description                          |
+| ----------------- | ------- | ------------------------------------ |
+| `logoClick`       | -       | Emitted when logo is clicked         |
+| `closeClick`      | -       | Emitted when close button is clicked |
+| `titleClick`      | -       | Emitted when title is clicked        |
+| `update:modelValue` | `Boolean` | Emitted when visibility changes (v-model) |
+| `update:activeItem` | `String` | Emitted when active item changes (v-model) |
 
 ## Slots
 
