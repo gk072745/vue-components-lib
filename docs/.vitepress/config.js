@@ -27,16 +27,13 @@ export default {
           ],
         },
       ],
-      "/guides/": [
+      '/guides/': [
         {
-          text: "Guides",
+          text: 'Guides',
           items: [
-            {
-              text: "Uploading assets to CDN and deployment Flow",
-              link: "/guides/uploading-assets-to-cdn-and-deployment-flow",
-            },
-          ],
-        },
+            { text: 'Uploading assets to CDN and deployment Flow', link: '/guides/uploading-assets-to-cdn-and-deployment-flow' }
+          ]
+        }
       ],
       "/components/": [
         {
@@ -395,6 +392,21 @@ export default {
               ],
             },
           ],
+        },
+        {
+          text: 'Chat Agent Components',
+          items: [
+            {
+              text: 'Chat Shell',
+              collapsed: true,
+              items: [
+                { text: 'Overview', link: '/components/chatAgentComponents/' },
+                { text: 'API Reference', link: '/components/chatAgentComponents/api' },
+                { text: 'Code', link: '/components/chatAgentComponents/code' },
+                { text: 'Demo', link: '/components/chatAgentComponents/demo' }
+              ]
+            }
+          ]
         },
         {
           text: "Composables",
