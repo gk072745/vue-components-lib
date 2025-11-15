@@ -1,9 +1,17 @@
+<script setup>
+import { usePopup } from '../composables/usePopupComposable';
+
+const { popup, closePopup, handleOverlayClick, handleFooterClick } = usePopup();
+
+// Handle component updates (for dynamic components)
+const handleComponentUpdate = (data) => {
+  // You can emit this data or handle it as needed
+  console.log('Component updated:', data);
+};
+</script>
+
 <template>
-  <div 
-    v-if="popup" 
-    class="default-pop-over-styles" 
-    @click.stop="handleOverlayClick($event, 'overlayClick')"
-  >
+  <div v-if="popup" class="default-pop-over-styles" @click.stop="handleOverlayClick($event, 'overlayClick')">
     <div class="popup-body" :class="popup.customClass" @click.stop>
       <slot name="header">
         <div class="popup-header">
@@ -11,13 +19,7 @@
             {{ popup.title }}
           </div>
           <div v-if="popup.showCloseIcon" class="icon-wrapper close-icon" @click="closePopup">
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 20 20"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path
                 d="M5 15L15 5M5 5L15 15"
                 stroke="#6B7280"
@@ -29,38 +31,28 @@
           </div>
         </div>
       </slot>
-      
+
       <div class="popup-content-container">
         <slot name="main">
           <!-- Content slot -->
           <div v-if="popup.content" class="popup-content">
             {{ popup.content }}
           </div>
-          
+
           <!-- Dynamic component slot -->
-          <component 
-            v-if="popup.component" 
-            :is="popup.component" 
+          <component
+            v-if="popup.component"
+            :is="popup.component"
             v-bind="popup.componentProps"
             @update="handleComponentUpdate"
           />
         </slot>
-        
+
         <slot name="footer">
-          <div
-            class="popup-actions"
-            v-if="popup.buttonConfig && popup.buttonConfig.length"
-            @click="handleFooterClick"
-          >
+          <div class="popup-actions" v-if="popup.buttonConfig && popup.buttonConfig.length" @click="handleFooterClick">
             <div v-if="popup.showMandatoryFieldsError" class="error-foot">
               <div class="error-icon-svg">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="14"
-                  height="14"
-                  viewBox="0 0 14 14"
-                  fill="none"
-                >
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none">
                   <path
                     fill-rule="evenodd"
                     clip-rule="evenodd"
@@ -79,7 +71,7 @@
               @click="button.action(button)"
             >
               <div v-if="button.icon" class="icon-wrapper">
-                <img :src="button.icon"/>
+                <img :src="button.icon" />
               </div>
               <div v-if="button.buttonText" class="">
                 {{ button.buttonText }}
@@ -93,18 +85,6 @@
   </div>
 </template>
 
-<script setup>
-import { usePopup } from '../composables/usePopupComposable';
-
-const { popup, closePopup, handleOverlayClick, handleFooterClick } = usePopup();
-
-// Handle component updates (for dynamic components)
-const handleComponentUpdate = (data) => {
-  // You can emit this data or handle it as needed
-  console.log('Component updated:', data);
-};
-</script>
-
 <style lang="scss" scoped>
 .close-icon {
   cursor: pointer;
@@ -116,7 +96,7 @@ const handleComponentUpdate = (data) => {
   position: fixed;
   top: 0;
   left: 0;
-  background: rgba(52, 52, 52, 0.40);
+  background: rgba(52, 52, 52, 0.4);
   backdrop-filter: blur(10px);
   height: 100%;
   width: 100%;
@@ -133,7 +113,7 @@ const handleComponentUpdate = (data) => {
     flex-direction: column;
     align-items: flex-start;
     border-radius: 10px;
-    background: #FFF;
+    background: #fff;
     box-shadow: 0px 1px 30px 0px rgba(0, 0, 0, 0.05);
     max-width: 90vw;
     max-height: 90vh;
@@ -141,12 +121,12 @@ const handleComponentUpdate = (data) => {
 
     .popup-header {
       display: flex;
-      padding: .5rem 1.5rem;
+      padding: 0.5rem 1.5rem;
       justify-content: space-between;
       align-items: center;
       align-self: stretch;
       border-radius: 10px 10px 0px 0px;
-      
+
       .title {
         color: #000;
         font-size: 1.25rem;
@@ -155,20 +135,20 @@ const handleComponentUpdate = (data) => {
         line-height: normal;
       }
     }
-    
+
     .popup-content-container {
       width: 100%;
       display: flex;
       padding: 0px 1.5rem;
       flex-direction: column;
       gap: 1rem;
-      
+
       .popup-content {
         color: #374151;
         font-size: 0.875rem;
         line-height: 1.5;
       }
-      
+
       .popup-actions {
         display: flex;
         justify-content: flex-end;
@@ -179,16 +159,16 @@ const handleComponentUpdate = (data) => {
 
         .popup-button {
           display: flex;
-          padding: .65rem 1rem;
+          padding: 0.65rem 1rem;
           justify-content: center;
           align-items: center;
           border-radius: 10px;
-          border: 1px solid #6B7280;
-          background: #FFF;
+          border: 1px solid #6b7280;
+          background: #fff;
           box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.05);
           color: #000;
           text-align: center;
-          font-size: .875rem;
+          font-size: 0.875rem;
           font-weight: 700;
           cursor: pointer;
           transition: all 0.2s ease;
@@ -201,40 +181,40 @@ const handleComponentUpdate = (data) => {
         }
 
         .primary-button {
-          background: #FFC500;
-          border-color: #FFC500;
-          
+          background: #ffc500;
+          border-color: #ffc500;
+
           &:hover:not(.disabled) {
-            background: #FFE41B;
+            background: #ffe41b;
           }
         }
 
         .primary-button-v2 {
-          background: #FFC500;
+          background: #ffc500;
           border: none;
-          
+
           &:hover:not(.disabled) {
-            background: #FFE41B;
+            background: #ffe41b;
           }
         }
 
         .secondary-button-v2 {
-          border: 1px solid #E5E7EB;
-          
+          border: 1px solid #e5e7eb;
+
           &:hover:not(.disabled) {
-            color: #4B5563;
-            background: #F9FAFB;
+            color: #4b5563;
+            background: #f9fafb;
           }
         }
 
         .secondary-button-v3 {
-          color: #6B7280;
+          color: #6b7280;
           border: none;
           padding-left: 0;
           padding-right: 0;
           box-shadow: none;
           background: transparent;
-          
+
           &:hover:not(.disabled) {
             color: #374151;
           }
@@ -259,7 +239,7 @@ const handleComponentUpdate = (data) => {
   font-weight: 500;
   height: 2.25rem;
   gap: 0.25rem;
-  
+
   .error-icon-svg {
     width: 0.875rem;
     height: 0.875rem;
@@ -283,17 +263,19 @@ const handleComponentUpdate = (data) => {
 }
 
 .spinning-loader {
-  width: .625rem;
+  width: 0.625rem;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: 
-    radial-gradient(farthest-side,#3246D2 94%,#0000) top/3px 3px no-repeat,
-    conic-gradient(#0000 30%,#3246D2);
-  -webkit-mask: radial-gradient(farthest-side,#0000 calc(100% - 3px),#000 0);
+  background:
+    radial-gradient(farthest-side, #3246d2 94%, #0000) top/3px 3px no-repeat,
+    conic-gradient(#0000 30%, #3246d2);
+  -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 3px), #000 0);
   animation: l13 1s infinite linear;
 }
 
-@keyframes l13{ 
-  100%{transform: rotate(1turn)}
+@keyframes l13 {
+  100% {
+    transform: rotate(1turn);
+  }
 }
 </style>
