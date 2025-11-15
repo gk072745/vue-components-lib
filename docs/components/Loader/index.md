@@ -1,15 +1,15 @@
 # Loader Component
 
-A versatile loading indicator component that supports both spinner and custom image loaders with flexible positioning options.
+A versatile loading indicator that supports a built-in spinner, custom imagery, and local or full-screen presentation using variants for consistent styling.
 
 ## Overview
 
 The Loader component provides:
 
-- A smooth, animated spinner loader
-- Support for custom image loaders
-- Flexible positioning (fixed or local)
-- Customizable appearance
+- Smooth, animated circular spinner
+- Drop-in support for custom loader imagery
+- Local (relative) or full-screen positioning
+- Variant-based appearance controls
 - Accessible loading states
 
 ## When to Use
@@ -24,15 +24,12 @@ Use the Loader component when you need to:
 
 ## Key Features
 
-- **Multiple Loader Types**: Choose between default spinner or custom image loader
-- **Flexible Positioning**: Support for both fixed (full-screen) and local (container) positioning
-- **Customizable Appearance**:
-  - Adjustable size and stroke width
-  - Custom colors for background, fill, and track
-  - Custom image support
-- **Custom Content**: Use slots to create completely custom loader content
-- **Smooth Animations**: Built-in animations for the spinner loader
-- **Responsive Design**: Works well at any size and in any container
+- **Spinner or Image**: Use the default SVG loader or swap in a custom image via `src`.
+- **Variants**: Apply library variants (e.g. `default`, `success`) for consistent overlay colors.
+- **Size & Stroke Control**: Adjust `size` and `width` to fit dense cards or large modals.
+- **Flexible Positioning**: Toggle `isLocalLoader` for container-relative loaders or full-screen overlays.
+- **Custom Content Slot**: Replace the spinner entirely via the default slot.
+- **Accessible Animation**: Smooth, infinite rotation with pointer-blocking overlays when global.
 
 [API Reference →](./api)
 
