@@ -13,13 +13,9 @@ This component requires:
 import { computed } from "vue";
 
 const props = defineProps({
-  bgColor: {
+  variant: {
     type: String,
-    default: "#ddd",
-  },
-  color: {
-    type: String,
-    default: "#000",
+    default: "default",
   },
   indeterminate: {
     type: Boolean,
@@ -64,6 +60,7 @@ const valueFontSize = computed(() => `${Math.min(props.size * 0.25, 24)}px`);
 <template>
   <div
     class="circular-progress"
+    :class="[variant]"
     :style="{
       width: `${size}px`,
       height: `${size}px`,
@@ -83,7 +80,6 @@ const valueFontSize = computed(() => `${Math.min(props.size * 0.25, 24)}px`);
         fill="none"
         :r="radius"
         :stroke-width="width"
-        :stroke="bgColor"
         stroke-linecap="butt"
       />
       <g
@@ -98,7 +94,6 @@ const valueFontSize = computed(() => `${Math.min(props.size * 0.25, 24)}px`);
           fill="none"
           :r="radius"
           :stroke-width="width"
-          :stroke="color"
           :stroke-dasharray="`${circumference} ${circumference}`"
           :stroke-dashoffset="strokeDashoffset"
           :stroke-linecap="round ? 'round' : 'butt'"
@@ -148,8 +143,32 @@ const valueFontSize = computed(() => `${Math.min(props.size * 0.25, 24)}px`);
   .circular-progress-value {
     position: absolute;
     font-weight: 500;
-    color: v-bind(color);
     line-height: 1;
+  }
+
+  // Variants
+  &.default {
+    .circular-progress-background {
+      stroke: #ddd;
+    }
+    .circular-progress-circle {
+      stroke: #000;
+    }
+    .circular-progress-value {
+      color: #000;
+    }
+  }
+
+  &.success {
+    .circular-progress-background {
+      stroke: #ddd;
+    }
+    .circular-progress-circle {
+      stroke: #22c55e;
+    }
+    .circular-progress-value {
+      color: #22c55e;
+    }
   }
 }
 
@@ -159,11 +178,11 @@ const valueFontSize = computed(() => `${Math.min(props.size * 0.25, 24)}px`);
     stroke-dashoffset: 0;
   }
   30% {
-    stroke-dasharray: calc(var(--circumference) * 0.2), var(--circumference);
+    stroke-dasharray: calc(var(--circumference) * 0.01), var(--circumference);
     stroke-dashoffset: calc(var(--circumference) * -1);
   }
   50% {
-    stroke-dasharray: calc(var(--circumference) * 0.2), var(--circumference);
+    stroke-dasharray: calc(var(--circumference) * 0.01), var(--circumference);
     stroke-dashoffset: calc(var(--circumference) * -1);
   }
   70% {
