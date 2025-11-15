@@ -1,5 +1,5 @@
 <script setup>
-import { ref, useAttrs, computed } from "vue";
+import { ref, useAttrs, computed, watch } from "vue";
 import OInput from "./OInput.vue";
 
 const emit = defineEmits([
@@ -276,6 +276,13 @@ const handlePaste = (e) => {
     updateFileValue(files);
   }
 };
+
+watch(
+  () => props.modelValue ?? props.value ?? '',
+  (newVal) => {
+    internalValue.value = newVal;
+  }
+);
 </script>
 
 <template>

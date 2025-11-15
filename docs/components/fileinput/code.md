@@ -13,7 +13,7 @@ Due to the length of this component, only key sections are shown here. For the c
 
 ```vue
 <script setup>
-import { ref, useAttrs, computed } from "vue";
+import { ref, useAttrs, computed, watch } from "vue";
 import BasicInput from "./BasicInput.vue";
 
 const emit = defineEmits([
@@ -206,6 +206,13 @@ const formatFileSize = (bytes) => {
 const triggerEvent = (eventName, event) => {
   emit(eventName, event);
 };
+
+watch(
+  () => props.modelValue ?? props.value ?? '',
+  (newVal) => {
+    internalValue.value = newVal;
+  }
+);
 </script>
 
 <template>
