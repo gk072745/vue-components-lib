@@ -1,24 +1,58 @@
+<script setup>
+import { computed } from 'vue';
+
+const props = defineProps({
+  chip: {
+    type: [Object, String],
+    required: true,
+  },
+  textKey: {
+    type: String,
+    default: 'text',
+  },
+  valueKey: {
+    type: String,
+    default: 'value',
+  },
+  closable: {
+    type: Boolean,
+    default: false,
+  },
+});
+
+const emit = defineEmits(['onDeleteChip']);
+
+const displayText = computed(() => {
+  if (typeof props.chip === 'string') {
+    return props.chip;
+  }
+  return props.chip[props.textKey] || '';
+});
+
+const chipValue = computed(() => {
+  if (typeof props.chip === 'string') {
+    return props.chip;
+  }
+  return props.chip[props.valueKey] || props.chip;
+});
+</script>
+
 <template>
   <div class="basic-chip" :class="{ 'with-close': closable }">
     <div v-if="$slots.prepend" class="chip-prepend">
       <slot name="prepend" v-bind:chip="chip"></slot>
     </div>
-    
+
     <div class="chip-content">
-      <slot v-bind:chip>{{ displayText }}</slot>
+      <slot :chip="chip">{{ displayText }}</slot>
     </div>
 
     <div v-if="$slots.append" class="chip-append">
-      <slot name="append" v-bind:chip></slot>
+      <slot name="append" :chip="chip"></slot>
     </div>
 
-    <slot name="close" v-bind:chip>
-      <button
-        v-if="closable"
-        class="chip-close"
-        @click="$emit('onDeleteChip', chipValue)"
-        aria-label="Remove chip"
-      >
+    <slot name="close" :chip="chip">
+      <button v-if="closable" class="chip-close" @click="$emit('onDeleteChip', chipValue)" aria-label="Remove chip">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width="16"
@@ -38,46 +72,7 @@
   </div>
 </template>
 
-<script setup>
-import { computed } from 'vue'
-
-const props = defineProps({
-  chip: {
-    type: [Object, String],
-    required: true
-  },
-  textKey: {
-    type: String,
-    default: 'text'
-  },
-  valueKey: {
-    type: String,
-    default: 'value'
-  },
-  closable: {
-    type: Boolean,
-    default: false
-  }
-})
-
-const emit = defineEmits(['onDeleteChip'])
-
-const displayText = computed(() => {
-  if (typeof props.chip === 'string') {
-    return props.chip
-  }
-  return props.chip[props.textKey] || ''
-})
-
-const chipValue = computed(() => {
-  if (typeof props.chip === 'string') {
-    return props.chip
-  }
-  return props.chip[props.valueKey] || props.chip
-})
-</script>
-
-<style scoped>
+<style scoped lang="scss">
 .basic-chip {
   display: inline-flex;
   align-items: center;
@@ -89,67 +84,66 @@ const chipValue = computed(() => {
   color: rgba(0, 0, 0, 0.87);
   transition: background-color 0.2s ease;
   cursor: pointer;
-}
 
-.basic-chip:hover {
-  background-color: #d5d5d5;
-}
+  &:hover {
+    background-color: #d5d5d5;
+  }
 
-.chip-prepend {
-  margin-right: 0.5rem;
-  display: flex;
-  align-items: center;
-}
+  &.with-close {
+    padding-right: 0.5rem;
+  }
 
-.chip-content {
-  display: flex;
-  align-items: center;
-}
+  &.success-chip {
+    background-color: #4caf50;
+    color: #fff;
+  }
 
-.chip-append {
-  margin-left: 0.5rem;
-  display: flex;
-  align-items: center;
-}
+  &.warning-chip {
+    background-color: #ffc107;
+    color: #000;
+  }
 
-.chip-close {
-  margin-left: 0.5rem;
-  padding: 0.25rem;
-  background: none;
-  border: none;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: rgba(0, 0, 0, 0.54);
-  border-radius: 50%;
-  transition: background-color 0.2s ease;
-}
+  &.error-chip {
+    background-color: #f44336;
+    color: #fff;
+  }
 
-.chip-close:hover {
-  background-color: rgba(0, 0, 0, 0.08);
-}
+  &.info-chip {
+    background-color: #2196f3;
+    color: #fff;
+  }
 
-.with-close {
-  padding-right: 0.5rem;
-}
-.success-chip {
-  background-color: #4CAF50;
-  color: white;
-}
+  .chip-prepend,
+  .chip-content,
+  .chip-append {
+    display: flex;
+    align-items: center;
+  }
 
-.warning-chip {
-  background-color: #FFC107;
-  color: black;
-}
+  .chip-prepend {
+    margin-right: 0.5rem;
+  }
 
-.error-chip {
-  background-color: #F44336;
-  color: white;
-}
+  .chip-append {
+    margin-left: 0.5rem;
+  }
 
-.info-chip {
-  background-color: #2196F3;
-  color: white;
+  .chip-close {
+    margin-left: 0.5rem;
+    padding: 0.25rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(0, 0, 0, 0.54);
+    border-radius: 50%;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: rgba(0, 0, 0, 0.08);
+    }
+  }
 }
-</style> 
+</style>
