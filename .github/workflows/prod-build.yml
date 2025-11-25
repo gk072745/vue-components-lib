@@ -1,60 +1,26 @@
-# GitHub Actions workflow for building the Vue UI component library,
-# packaging the compiled assets into an Nginx-based Docker image,
-# and publishing the image to Docker Hub.
-name: Prod Build and Push
+name: Build Docker Image
 
 on:
   push:
-    branches:
-      - main
+    branches: ["main"]
 
 jobs:
   build:
-    name: Build and Publish Docker Image
     runs-on: ubuntu-latest
-    steps:
-      # Fetch the repository contents so the runner has the latest code.
-      - name: Checkout repository
-        uses: actions/checkout@v4
 
-      # Install Node.js 18.x so npm commands match the production runtime.
-      - name: Setup Node.js 18
-        uses: actions/setup-node@v4
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Set up Node
+        uses: actions/setup-node@v3
         with:
           node-version: 18
 
-      # Install project dependencies required for building the library.
-      - name: Install dependencies
-        run: npm install
+      - name: Install deps & Build
+        run: |
+          npm install
+          npm run build
 
-      # Compile the project to generate the production-ready dist/ folder.
-      - name: Build project
-        run: npm run build
-
-      # Authenticate with Docker Hub using repository secrets.
-      - name: Log in to Docker Hub
-        uses: docker/login-action@v3
-        with:
-          username: ${{ secrets.DOCKER_USERNAME }}
-          password: ${{ secrets.DOCKER_PASSWORD }}
-
-      # Build the Docker image that serves dist/ via Nginx and tag as latest.
-      - name: Build Docker image
-        run: docker build -t my-org/my-app:latest .
-
-      # Push the freshly built image to Docker Hub for downstream deployment.
-      - name: Push Docker image
-        run: docker push my-org/my-app:latest
-
-# deploy:
-#   if: ${{ false }}  # TODO: Enable once remote SSH deployment is ready.
-#   needs: build
-#   runs-on: ubuntu-latest
-#   steps:
-#     - name: Deploy to remote server
-#       run: |
-#         echo "TODO: Use SSH private key (from secrets) to connect to remote host."
-#         echo "TODO: Run 'docker pull my-org/my-app:latest' on the server."
-#         echo "TODO: Stop existing container if one is running."
-#         echo "TODO: Run 'docker run -d -p 80:80 my-org/my-app:latest' to serve the app."
-
+      - name: Build local Docker image
+        run: docker build -t my-app-local .
