@@ -46,3 +46,25 @@ jobs:
 
       - name: Stop container
         run: docker stop test-container
+
+      - name: Log in to Docker Hub
+        env:
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: echo "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
+
+      - name: Tag Docker image for Docker Hub
+        run: |
+          docker tag docs-local-build rohandhamapurkar/altersquare-vue-ui-component-lib:latest
+
+      - name: Push Docker image to Docker Hub
+        run: docker push rohandhamapurkar/altersquare-vue-ui-component-lib:latest
+
+      - name: Trigger Coolify deploy webhook
+        env:
+          COOLIFY_WEBHOOK_URL: ${{ secrets.COOLIFY_WEBHOOK_URL }}
+        run: |
+          curl -X POST "$COOLIFY_WEBHOOK_URL" -H 'Content-Type: application/json' || {
+            echo "Coolify webhook call failed";
+            exit 1;
+          }
