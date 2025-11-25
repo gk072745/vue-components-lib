@@ -1,8 +1,8 @@
 # Docker image that serves the built Vue component library via Nginx.
 FROM nginx:alpine
 
-# Copy the production assets produced by `npm run build`.
-COPY dist/ /usr/share/nginx/html
+# Copy the VitePress production assets produced in docs/.vitepress/dist.
+COPY docs/.vitepress/dist/ /usr/share/nginx/html
 
 # Expose port 80 so container can serve HTTP traffic.
 EXPOSE 80
