@@ -43,7 +43,9 @@ const pinia = createPinia();
 export default {
   extends: DefaultTheme,
   Layout() {
-    return h(ThemeWrapper, null, [h(DefaultTheme.Layout)]);
+    return h(ThemeWrapper, null, {
+      default: () => h(DefaultTheme.Layout),
+    });
   },
   enhanceApp({ app }) {
     app.component("OMenu", OMenu);

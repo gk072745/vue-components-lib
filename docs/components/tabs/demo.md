@@ -10,6 +10,7 @@ A simple tabs component with default settings.
   <OTabs 
     :tabItems="basicTabs" 
     :selected="selectedBasic"
+    :isLabeli18String="false"
     @item:clicked="handleBasicTabClick"
   />
   <p>Selected: {{ selectedBasic }}</p>
@@ -20,6 +21,7 @@ A simple tabs component with default settings.
   <OTabs 
     :tabItems="basicTabs" 
     :selected="selectedBasic"
+    :isLabeli18String="false"
     @item:clicked="handleBasicTabClick"
   />
 </template>
@@ -49,6 +51,7 @@ Tabs with an animated bottom line indicator.
   <OTabs 
     :tabItems="basicTabsWithBottomLine" 
     :selected="selectedBasicWithBottomLine"
+    :isLabeli18String="false"
     :bottomLineStyle="true"
     @item:clicked="handleBasicTabWithBottomLineClick"
   />
@@ -60,6 +63,7 @@ Tabs with an animated bottom line indicator.
   <OTabs 
     :tabItems="basicTabsWithBottomLine" 
     :selected="selectedBasicWithBottomLine"
+    :isLabeli18String="false"
     :bottomLineStyle="true"
     @item:clicked="handleBasicTabWithBottomLineClick"
   />
@@ -90,6 +94,7 @@ Tabs that use icons instead of text labels.
   <OTabs 
     :tabItems="iconTabs" 
     :selected="selectedIcon"
+    :isLabeli18String="false"
     @item:clicked="handleIconTabClick"
   />
   <p>Selected: {{ selectedIcon }}</p>
@@ -100,6 +105,7 @@ Tabs that use icons instead of text labels.
   <OTabs 
     :tabItems="iconTabs" 
     :selected="selectedIcon"
+    :isLabeli18String="false"
     @item:clicked="handleIconTabClick"
   />
 </template>
@@ -131,6 +137,7 @@ Icon tabs with an animated bottom line indicator.
     :tabItems="iconTabs" 
     :bottomLineStyle="true"
     :selected="selectedIcon"
+    :isLabeli18String="false"
     @item:clicked="handleIconTabClick"
   />
   <p>Selected: {{ selectedIcon }}</p>
@@ -142,6 +149,7 @@ Icon tabs with an animated bottom line indicator.
     :tabItems="iconTabs" 
     :bottomLineStyle="true"
     :selected="selectedIcon"
+    :isLabeli18String="false"
     @item:clicked="handleIconTabClick"
   />
 </template>
@@ -216,6 +224,7 @@ Tabs with icons before and after the text, using custom styling.
   <OTabs 
     :tabItems="tabWithIcon" 
     :selected="selectedTabWithIcon"
+    :isLabeli18String="false"
     :tabClasses="['dark-gold-tab']"
     @item:clicked="handleTabWithIconClick"
   />
@@ -227,6 +236,7 @@ Tabs with icons before and after the text, using custom styling.
   <OTabs 
     :tabItems="tabWithIcon" 
     :selected="selectedTabWithIcon"
+    :isLabeli18String="false"
     :tabClasses="['dark-gold-tab']"
     @item:clicked="handleTabWithIconClick"
   />
@@ -257,6 +267,7 @@ Tabs with icons and bottom line style.
     :tabItems="tabWithIcon" 
     :bottomLineStyle="true"
     :selected="selectedTabWithIcon"
+    :isLabeli18String="false"
     :tabClasses="['dark-gold-tab']"
     @item:clicked="handleTabWithIconClick"
   />
@@ -269,6 +280,7 @@ Tabs with icons and bottom line style.
     :tabItems="tabWithIcon" 
     :bottomLineStyle="true"
     :selected="selectedTabWithIcon"
+    :isLabeli18String="false"
     :tabClasses="['dark-gold-tab']"
     @item:clicked="handleTabWithIconClick"
   />

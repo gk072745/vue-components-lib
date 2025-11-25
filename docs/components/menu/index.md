@@ -17,7 +17,7 @@ The Menu component provides:
 This is a **base component** primarily used to build higher-level primitives. Reach for it when you need bespoke overlays or advanced behavior beyond the bundled components:                                                                    
 - [Dropdown](/components/dropdown/)
 - [Tooltip](/components/tooltip/)
-- [Popover](/components/popover/)
+- [Popover](/components/popOver/)
 
 ## Key Features
 

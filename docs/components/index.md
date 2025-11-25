@@ -32,18 +32,18 @@ Our Vue component library is organized into several categories of reusable Vue c
 
 - [Accordion Component →](/components/accordion/)
 - [Tabs Component →](/components/tabs/)
-- [SliderGroup Component →](/components/slidergroup/)
+- [SliderGroup Component →](/components/sliderGroup/)
 - [BreadCrumb Component →](/components/breadcrumb/)
 - [Snackbar Component →](/components/snackbar/)
 - [Pagination Component →](/components/pagination/)
 
 ### Progress Components
 
-- [Loader Component →](/components/loader/)
-- [LinearProgress Component →](/components/linearprogress/)
-- [CircularProgress Component →](/components/circularprogress/)
+- [Loader Component →](/components/Loader/)
+- [LinearProgress Component →](/components/linearProgress/)
+- [CircularProgress Component →](/components/circularProgress/)
 
 ### Navigation Components
 
-- [HorizontalAppBar Component →](/components/horizontalappbar/)
-- [VerticalAppBar Component →](/components/verticalappbar/)
+- [HorizontalAppBar Component →](/components/horizontalAppBar/)
+- [VerticalAppBar Component →](/components/verticalAppBar/)

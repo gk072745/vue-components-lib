@@ -3,7 +3,7 @@ export default {
     css: {
       preprocessorOptions: {
         scss: {
-          additionalData: `@import "./docs/.vitepress/theme/styles/variables.scss";`,
+          additionalData: `@use "./docs/.vitepress/theme/styles/variables.scss" as *;`,
         },
       },
     },
