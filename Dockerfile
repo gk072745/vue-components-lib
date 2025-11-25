@@ -1,0 +1,12 @@
+# Docker image that serves the built Vue component library via Nginx.
+FROM nginx:alpine
+
+# Copy the production assets produced by `npm run build`.
+COPY dist/ /usr/share/nginx/html
+
+# Expose port 80 so container can serve HTTP traffic.
+EXPOSE 80
+
+# Start Nginx in the foreground to keep the container alive.
+CMD ["nginx", "-g", "daemon off;"]
+
