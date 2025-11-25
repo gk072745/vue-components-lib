@@ -1,0 +1,9 @@
+version: "3.8"
+
+services:
+  altersquare-vue-ai-lib:
+    image: rohandhamapurkar/altersquare-vue-ui-component-lib:latest
+    # Coolify will map this internal port to an external port you configure
+    ports:
+      - "80:80"
+    restart: unless-stopped
