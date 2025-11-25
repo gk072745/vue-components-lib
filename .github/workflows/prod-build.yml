@@ -1,4 +1,4 @@
-name: Build Docker Image
+name: Build & Validate Docker Image
 
 on:
   push:
@@ -9,18 +9,40 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v3
 
-      - name: Set up Node
+      - name: Use Node 18
         uses: actions/setup-node@v3
         with:
           node-version: 18
 
-      - name: Install deps & Build
-        run: |
-          npm install
-          npm run docs:build
+      - name: Install dependencies
+        run: npm install
 
-      - name: Build local Docker image
-        run: docker build -t my-app-local .
+      - name: Build VitePress docs
+        run: npm run docs:build
+
+      # Build docker image from Dockerfile and latest dist output
+      - name: Build Docker image locally
+        run: docker build -t docs-local-build .
+
+      # Run container to validate correct build
+      - name: Run docker container for testing
+        run: docker run -d --name test-container -p 8080:80 docs-local-build
+
+      - name: Wait for container to boot
+        run: sleep 5
+
+      # Curl test confirms docker image is valid and running
+      - name: Validate response returns HTTP 200
+        run: |
+          STATUS=$(curl -o /dev/null -s -w "%{http_code}" http://localhost:8080)
+          if [ "$STATUS" -ne 200 ]; then
+            echo "❌ Docker image failed validation: Expected HTTP 200, got $STATUS"
+            exit 1
+          fi
+          echo "🎉 Build successful: Docker image responded with HTTP 200"
+
+      - name: Stop container
+        run: docker stop test-container
