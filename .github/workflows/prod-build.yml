@@ -20,7 +20,7 @@ jobs:
       - name: Install deps & Build
         run: |
           npm install
-          npm run build
+          npm run docs:build
 
       - name: Build local Docker image
         run: docker build -t my-app-local .
