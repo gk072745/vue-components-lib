@@ -14,6 +14,7 @@ import OScrollObserver from "../../../src/components/OScrollObserver.vue";
 import OTabs from "../../../src/components/OTabs.vue";
 import OTextArea from "../../../src/components/OTextArea.vue";
 import ThemeWrapper from "../../components/ThemeWrapper.vue";
+import FloatingNavButton from "../../components/FloatingNavButton.vue";
 import OSliderGroup from "../../../src/components/OSliderGroup.vue";
 import OSwitch from "../../../src/components/OSwitch.vue";
 import OLoader from "../../../src/components/OLoader.vue";
@@ -81,6 +82,7 @@ export default {
     app.component("OColorNameFinder", OColorNameFinder);
     app.component("ChatViewWrapper", ChatViewWrapper);
     app.component("DraggableChatBoxWrapper", DraggableChatBoxWrapper);
+    app.component("FloatingNavButton", FloatingNavButton);
     app.use(pinia);
   },
 };

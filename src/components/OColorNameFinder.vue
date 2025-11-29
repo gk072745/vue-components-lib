@@ -19,30 +19,43 @@
     </section>
 
     <section v-if="result" class="result-row">
-      <div class="swatch" :style="{ backgroundColor: result.normalizedHex }" />
+      <div class="result-header">
+        <div
+          class="swatch"
+          :style="{ backgroundColor: result.normalizedHex }"
+        />
 
-      <div class="result-info">
-        <p class="result-name">{{ result.modifiedName }}</p>
-        <p class="result-value">{{ result.displayValue }}</p>
-        <p v-if="result.opacity < 0.999" class="result-opacity">
-          opacity {{ result.opacityLabel }}
-        </p>
+        <div class="result-info">
+          <p class="result-name">{{ result.modifiedName }}</p>
+          <p class="result-value">{{ result.displayValue }}</p>
+          <p v-if="result.opacity < 0.999" class="result-opacity">
+            opacity {{ result.opacityLabel }}
+          </p>
+        </div>
       </div>
 
-      <button
-        type="button"
-        class="copy-btn"
-        @click="copyResult"
-        :disabled="copyStatus === 'copied'"
-      >
-        {{ copyStatus === "copied" ? "Copied!" : "Copy" }}
-      </button>
+      <div class="detail-list">
+        <div class="detail-row" v-for="row in detailRows" :key="row.id">
+          <div class="detail-copy">
+            <p class="detail-label">{{ row.label }}</p>
+            <p class="detail-value">{{ row.value }}</p>
+          </div>
+          <button
+            type="button"
+            class="copy-btn"
+            @click="copyDetail(row)"
+            :disabled="copyStatus === row.id"
+          >
+            {{ copyStatus === row.id ? "Copied!" : "Copy" }}
+          </button>
+        </div>
+      </div>
     </section>
   </div>
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { ref, computed } from "vue";
 import chroma from "chroma-js";
 import namer from "color-namer";
 
@@ -85,6 +98,19 @@ const formatOpacityToken = (value) => {
     label = label.replace(/^0\./, ".");
   }
   return label;
+};
+
+const formatAlphaDecimal = (value) => {
+  const clamped = Math.min(Math.max(value, 0), 1);
+  if (clamped >= 0.999) {
+    return "1";
+  }
+  const formatted = parseFloat(clamped.toFixed(3));
+  if (Number.isNaN(formatted)) {
+    return clamped.toString();
+  }
+  const str = formatted.toString();
+  return str === "" ? "0" : str;
 };
 
 const normalizeHexNotation = (value) => {
@@ -163,10 +189,32 @@ const normalizeToHex = (value) => {
         const opacity = chromaColor.alpha();
         const displayHex =
           opacity < 0.999 ? `${hex}${toAlphaHex(opacity)}` : hex;
+        const [r, g, b] = chromaColor
+          .rgb()
+          .map((channel) => Math.round(channel));
+        const alphaDecimal = formatAlphaDecimal(opacity);
+        const rgbString = `rgb(${r}, ${g}, ${b})`;
+        const rgbaString =
+          opacity < 0.999
+            ? `rgba(${r}, ${g}, ${b}, ${alphaDecimal})`
+            : rgbString;
+        const [h, s, l] = chromaColor.hsl();
+        const safeHue = Number.isFinite(h) ? Math.round(h) : 0;
+        const safeSaturation = Math.round(Math.min(Math.max(s, 0), 1) * 100);
+        const safeLightness = Math.round(Math.min(Math.max(l, 0), 1) * 100);
+        const hslString = `hsl(${safeHue}, ${safeSaturation}%, ${safeLightness}%)`;
+        const hslaString =
+          opacity < 0.999
+            ? `hsla(${safeHue}, ${safeSaturation}%, ${safeLightness}%, ${alphaDecimal})`
+            : hslString;
         return {
           hex,
           opacity,
           displayHex,
+          rgbString,
+          rgbaString,
+          hslString,
+          hslaString,
         };
       }
     } catch {
@@ -221,6 +269,10 @@ const handleSearch = () => {
       hex: normalizedHex,
       opacity,
       displayHex,
+      rgbString,
+      rgbaString,
+      hslString,
+      hslaString,
     } = normalizeToHex(submittedValue);
     const opacityLabel = formatOpacityLabel(opacity);
     const baseMatch = findBaseMatch(normalizedHex);
@@ -232,6 +284,10 @@ const handleSearch = () => {
       displayValue: submittedValue,
       opacity,
       opacityLabel,
+      rgbString,
+      rgbaString,
+      hslString,
+      hslaString,
       modifiedName: `${baseMatch.modifiedName}-${opacitySuffix}`,
     };
   } catch (error) {
@@ -241,18 +297,64 @@ const handleSearch = () => {
   }
 };
 
-const copyResult = async () => {
-  if (!result.value) return;
+const detailRows = computed(() => {
+  if (!result.value) return [];
+
+  const prefix = result.value.modifiedName;
+  const toCopy = (value) => `${prefix} : ${value}`;
+
+  const rows = [
+    {
+      id: "hex",
+      label: "hex",
+      value: result.value.displayHex,
+      copyText: toCopy(result.value.displayHex),
+    },
+  ];
+
+  if (result.value.opacity < 0.999) {
+    rows.push({
+      id: "rgba",
+      label: "rgba",
+      value: result.value.rgbaString,
+      copyText: toCopy(result.value.rgbaString),
+    });
+    rows.push({
+      id: "hsla",
+      label: "hsla",
+      value: result.value.hslaString,
+      copyText: toCopy(result.value.hslaString),
+    });
+  } else {
+    rows.push({
+      id: "rgb",
+      label: "rgb",
+      value: result.value.rgbString,
+      copyText: toCopy(result.value.rgbString),
+    });
+    rows.push({
+      id: "hsl",
+      label: "hsl",
+      value: result.value.hslString,
+      copyText: toCopy(result.value.hslString),
+    });
+  }
+
+  return rows;
+});
+
+const copyDetail = async (row) => {
+  if (!row) return;
   try {
-    await navigator.clipboard.writeText(
-      `${result.value.modifiedName} : ${result.value.displayValue}`
-    );
-    copyStatus.value = "copied";
+    await navigator.clipboard.writeText(row.copyText);
+    copyStatus.value = row.id;
     setTimeout(() => {
-      copyStatus.value = "";
+      if (copyStatus.value === row.id) {
+        copyStatus.value = "";
+      }
     }, 1500);
   } catch {
-    copyStatus.value = "failed";
+    copyStatus.value = "";
   }
 };
 </script>
@@ -319,23 +421,29 @@ const copyResult = async () => {
 .result-row {
   border: 1px solid #e4e7ec;
   border-radius: 12px;
-  padding: 0.75rem 1rem;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.result-header {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 1rem;
 }
 
 .swatch {
-  width: 50px;
-  height: 50px;
-  border-radius: 8px;
+  width: 58px;
+  height: 58px;
+  border-radius: 10px;
   border: 1px solid #d0d5dd;
 }
 
 .result-info {
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
+  gap: 0.2rem;
 
   p {
     margin: 0;
@@ -344,10 +452,12 @@ const copyResult = async () => {
   .result-name {
     font-weight: 600;
     text-transform: lowercase;
+    font-size: 1.15rem;
   }
 
   .result-value {
     font-family: "Courier New", Courier, monospace;
+    color: #1f2937;
   }
 
   .result-opacity {
@@ -356,14 +466,52 @@ const copyResult = async () => {
   }
 }
 
+.detail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.detail-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid #f1f5f9;
+}
+
+.detail-row:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.detail-copy {
+  flex: 1;
+}
+
+.detail-label {
+  margin: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+.detail-value {
+  margin: 0;
+  font-family: "Courier New", Courier, monospace;
+  color: #111827;
+  word-break: break-all;
+}
+
 .copy-btn {
-  margin-left: auto;
   border: none;
   border-radius: 6px;
   background: #2563eb;
   color: #fff;
-  padding: 0.5rem 1rem;
+  padding: 0.4rem 0.85rem;
   cursor: pointer;
+  font-size: 0.85rem;
 
   &:disabled {
     opacity: 0.7;
