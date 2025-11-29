@@ -37,17 +37,18 @@
       <div class="detail-list">
         <div class="detail-row" v-for="row in detailRows" :key="row.id">
           <div class="detail-copy">
-            <p class="detail-label">{{ row.label }}</p>
-            <p class="detail-value">{{ row.value }}</p>
+            <p class="detail-copy-preview">{{ row.copyText }}</p>
           </div>
-          <button
-            type="button"
-            class="copy-btn"
-            @click="copyDetail(row)"
-            :disabled="copyStatus === row.id"
-          >
-            {{ copyStatus === row.id ? "Copied!" : "Copy" }}
-          </button>
+          <div class="copy-section">
+            <button
+              type="button"
+              class="copy-btn"
+              @click="copyDetail(row)"
+              :disabled="copyStatus === row.id"
+            >
+              {{ copyStatus === row.id ? "Copied!" : "Copy" }}
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -301,7 +302,7 @@ const detailRows = computed(() => {
   if (!result.value) return [];
 
   const prefix = result.value.modifiedName;
-  const toCopy = (value) => `${prefix} : ${value}`;
+  const toCopy = (value) => `${prefix} : ${value};`;
 
   const rows = [
     {
@@ -361,19 +362,20 @@ const copyDetail = async (row) => {
 
 <style scoped lang="scss">
 .color-finder {
-  padding: 1.5rem;
+  padding: $vp-space-lg;
   max-width: 640px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: $vp-space-md;
 
   .back-link {
     width: fit-content;
-    color: #2563eb;
+    color: var(--vp-c-brand-1);
     text-decoration: none;
 
     &:hover {
+      color: var(--vp-c-brand-2);
       text-decoration: underline;
     }
   }
@@ -381,6 +383,7 @@ const copyDetail = async (row) => {
   h1 {
     margin: 0;
     font-size: 1.75rem;
+    color: var(--vp-c-text-1);
   }
 }
 
@@ -391,53 +394,75 @@ const copyDetail = async (row) => {
 
   input {
     flex: 1;
-    border: 1px solid #d0d5dd;
+    border: 1px solid var(--vp-c-divider);
     border-radius: 6px;
     padding: 0.55rem 0.75rem;
     font-size: 1rem;
-    background: #fff;
+    background: var(--vp-c-bg-alt);
+    color: var(--vp-c-text-1);
+
+    &::placeholder {
+      color: var(--vp-c-text-2);
+    }
+
+    &:focus {
+      outline: none;
+      border-color: var(--vp-c-brand-1);
+      box-shadow: 0 0 0 2px var(--vp-c-brand-soft);
+    }
   }
 
   button {
     border: none;
     border-radius: 6px;
-    background: #111827;
+    background: var(--vp-c-brand-1);
     color: #fff;
     padding: 0.55rem 1.25rem;
     cursor: pointer;
+    transition: background-color 0.2s;
+    font-weight: 500;
+
+    &:hover {
+      background: var(--vp-c-brand-2);
+    }
+
+    &:active {
+      background: var(--vp-c-brand-3);
+    }
   }
 }
 
 .state {
-  padding: 0.75rem 1rem;
+  padding: 0.75rem $vp-space-md;
   border-radius: 6px;
 
   &--error {
-    background: #fee2e2;
-    color: #991b1b;
+    background: rgba($vp-error-color, 0.1);
+    color: $vp-error-color;
   }
 }
 
 .result-row {
-  border: 1px solid #e4e7ec;
+  border: 1px solid var(--vp-c-divider);
   border-radius: 12px;
-  padding: 1rem;
+  padding: $vp-space-md;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: $vp-space-md;
+  background: var(--vp-c-bg-alt);
 }
 
 .result-header {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: $vp-space-md;
 }
 
 .swatch {
   width: 58px;
   height: 58px;
   border-radius: 10px;
-  border: 1px solid #d0d5dd;
+  border: 1px solid var(--vp-c-divider);
 }
 
 .result-info {
@@ -453,31 +478,32 @@ const copyDetail = async (row) => {
     font-weight: 600;
     text-transform: lowercase;
     font-size: 1.15rem;
+    color: var(--vp-c-text-1);
   }
 
   .result-value {
     font-family: "Courier New", Courier, monospace;
-    color: #1f2937;
+    color: var(--vp-c-text-1);
   }
 
   .result-opacity {
     font-size: 0.85rem;
-    color: #4b5563;
+    color: var(--vp-c-text-2);
   }
 }
 
 .detail-list {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: $vp-space-sm;
 }
 
 .detail-row {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  padding-top: 0.5rem;
-  border-top: 1px solid #f1f5f9;
+  padding-top: $vp-space-sm;
+  border-top: 1px solid var(--vp-c-divider);
 }
 
 .detail-row:first-child {
@@ -494,24 +520,52 @@ const copyDetail = async (row) => {
   font-size: 0.75rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: #6b7280;
+  color: var(--vp-c-text-2);
 }
 
 .detail-value {
   margin: 0;
   font-family: "Courier New", Courier, monospace;
-  color: #111827;
+  color: var(--vp-c-text-1);
   word-break: break-all;
+}
+
+.detail-copy-preview {
+  margin: 0;
+  font-family: "Courier New", Courier, "Consolas", "Monaco", monospace;
+  font-size: 0.875rem;
+  color: var(--vp-c-text-1);
+  word-break: break-all;
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+  padding: 0.65rem 0.85rem;
+  line-height: 1.5;
+}
+
+.copy-section {
+  display: flex;
+  align-items: center;
 }
 
 .copy-btn {
   border: none;
   border-radius: 6px;
-  background: #2563eb;
+  background: var(--vp-c-brand-1);
   color: #fff;
   padding: 0.4rem 0.85rem;
   cursor: pointer;
   font-size: 0.85rem;
+  transition: background-color 0.2s;
+  font-weight: 500;
+
+  &:hover:not(:disabled) {
+    background: var(--vp-c-brand-2);
+  }
+
+  &:active:not(:disabled) {
+    background: var(--vp-c-brand-3);
+  }
 
   &:disabled {
     opacity: 0.7;
