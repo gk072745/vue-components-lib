@@ -5,6 +5,7 @@ This guide explains how to integrate and use the Altersquare Vue Component Libra
 ## Overview
 
 The Altersquare Component Library is a **copy-paste** component library. This means:
+
 - Components are copied directly into your project
 - You have full control over customization
 - No external package dependencies for components
@@ -18,73 +19,62 @@ This is the primary way to use components from the library.
 
 **Step 1: Browse the Component Documentation**
 
-Visit the [Components](/components/) section to find the component you need.
+Visit the [Components](/components/) section to find the component you need. Each component page includes:
+
+- Overview and description
+- API Reference (props, events, slots)
+- Code tab with full source code
+- Examples and demos
 
 **Step 2: Copy the Component Code**
 
-Each component has a "Code" tab with the full source code. Copy the entire component file.
+1. Navigate to the component's documentation page
+2. Click on the **Code** tab
+3. Copy the entire component file content (template, script, and style sections)
+4. Ensure you copy everything including all imports and styles
 
-**Step 3: Add to Your Project**
+**Step 3: Create Component File in Your Project**
 
-Place the component in your `src/components/sharedComponents/` folder:
+1. Create a new file in `src/components/sharedComponents/` folder
+2. Name it exactly as shown in the documentation (e.g., `OInput.vue`, `OButton.vue`)
+3. Paste the copied code into the file
+4. Save the file
 
-```
-src/components/sharedComponents/
-├── OInput.vue          # Form input component
-├── OButton.vue         # Button component
-├── OToast.vue          # Toast notifications
-└── ...
-```
+**Step 4: Modify Component According to Your Project Design Pattern**
 
-**Step 4: Import and Use**
+**Important:** Before using the component, modify it to match your project's design patterns and styling:
 
-```vue
-<script setup>
-import OInput from '@/components/sharedComponents/OInput.vue'
-import OButton from '@/components/sharedComponents/OButton.vue'
-</script>
+1. **Update styles** - Adjust colors, spacing, typography, and other design tokens to match your project's design system
+2. **Update SCSS variables** - Replace any hardcoded values with your project's SCSS variables
+3. **Adjust component structure** - Modify the template structure if needed to match your project's patterns
+4. **Update class names** - Ensure class naming follows your project's conventions
+5. **Review imports** - Check that all imports are correct and match your project structure
 
-<template>
-  <form @submit.prevent="handleSubmit">
-    <OInput
-      v-model="email"
-      label="Email"
-      type="email"
-      placeholder="Enter your email"
-    />
-    <OButton type="submit">Submit</OButton>
-  </form>
-</template>
-```
+This ensures the component integrates seamlessly with your project's design and code style.
+
+**Step 5: Import and Use**
+
+Import the component in your Vue files and use it in your templates. Check individual component documentation for usage examples.
 
 ### Method 2: Clone the Component Library Repo
 
-For bulk component access:
-
-```bash
-# Clone the component library
-git clone https://github.com/altersquare/vue-ui-component-lib.git
-
-# Copy the components you need
-cp -r vue-ui-component-lib/src/components/OInput.vue your-project/src/components/sharedComponents/
-```
+For bulk component access, clone the component library repository and copy the components you need into your project.
 
 ---
 
 ## Component Naming Convention
 
-All components in the library are prefixed with `O` (for "OS" - Open Source):
+All components in the library are prefixed with `O` (for "OS" - Order Stack):
 
-| Component | File Name | Description |
-|-----------|-----------|-------------|
-| OInput | `OInput.vue` | Text input field |
-| OButton | `OButton.vue` | Button component |
-| OCheckbox | `OCheckbox.vue` | Checkbox input |
-| ODropdown | `ODropdown.vue` | Dropdown select |
-| OToast | `OToast.vue` | Toast notifications |
-| OModal | `OModal.vue` | Modal dialogs |
-| OTable | `OTable.vue` | Data table |
-| ... | ... | ... |
+| Component | File Name       | Description         |
+| --------- | --------------- | ------------------- |
+| OInput    | `OInput.vue`    | Text input field    |
+| OButton   | `OButton.vue`   | Button component    |
+| OCheckbox | `OCheckbox.vue` | Checkbox input      |
+| ODropdown | `ODropdown.vue` | Dropdown select     |
+| OToast    | `OToast.vue`    | Toast notifications |
+| OModal    | `OModal.vue`    | Modal dialogs       |
+| OTable    | `OTable.vue`    | Data table          |
 
 ::: tip Why the "O" Prefix?
 The prefix helps distinguish library components from your custom components and avoids naming conflicts with HTML elements or other libraries.
@@ -96,282 +86,87 @@ The prefix helps distinguish library components from your custom components and 
 
 ### Basic Usage
 
-```vue
-<script setup>
-import OInput from '@/components/sharedComponents/OInput.vue'
-import OButton from '@/components/sharedComponents/OButton.vue'
-
-import { ref } from 'vue'
-
-const username = ref('')
-const isLoading = ref(false)
-</script>
-
-<template>
-  <div class="form-group">
-    <OInput
-      v-model="username"
-      label="Username"
-      placeholder="Enter username"
-      :disabled="isLoading"
-    />
-    
-    <OButton
-      :loading="isLoading"
-      @click="handleSubmit"
-    >
-      Save
-    </OButton>
-  </div>
-</template>
-```
-
-### Component Props
-
-Each component accepts specific props. Check the **API Reference** page for each component to see all available props.
-
-**Example: OInput Props**
-
-```vue
-<OInput
-  v-model="value"           <!-- Two-way binding -->
-  label="Field Label"       <!-- Label text -->
-  type="text"               <!-- Input type: text, email, password, etc. -->
-  placeholder="Hint text"   <!-- Placeholder text -->
-  :disabled="false"         <!-- Disable input -->
-  :required="true"          <!-- Mark as required -->
-  :error="errorMessage"     <!-- Error message to display -->
-  @input="onInput"          <!-- Input event -->
-  @blur="onBlur"            <!-- Blur event -->
-/>
-```
-
-### Component Events
-
-Components emit events you can listen to:
-
-```vue
-<script setup>
-import ODropdown from '@/components/sharedComponents/ODropdown.vue'
-
-const options = [
-  { value: 'opt1', label: 'Option 1' },
-  { value: 'opt2', label: 'Option 2' },
-]
-
-const handleSelect = (selectedValue) => {
-  console.log('Selected:', selectedValue)
-}
-
-const handleOpen = () => {
-  console.log('Dropdown opened')
-}
-
-const handleClose = () => {
-  console.log('Dropdown closed')
-}
-</script>
-
-<template>
-  <ODropdown
-    :options="options"
-    @select="handleSelect"
-    @open="handleOpen"
-    @close="handleClose"
-  />
-</template>
-```
-
-### Component Slots
-
-Many components support slots for custom content:
-
-```vue
-<OButton>
-  <!-- Default slot -->
-  <template #default>
-    Click Me
-  </template>
-  
-  <!-- Icon slot (if supported) -->
-  <template #icon>
-    <svg>...</svg>
-  </template>
-</OButton>
-```
-
-```vue
-<OModal>
-  <template #header>
-    <h2>Modal Title</h2>
-  </template>
-  
-  <template #default>
-    <p>Modal content goes here</p>
-  </template>
-  
-  <template #footer>
-    <OButton @click="close">Cancel</OButton>
-    <OButton variant="primary" @click="confirm">Confirm</OButton>
-  </template>
-</OModal>
-```
-
----
-
-## Using Composables
-
-The library also provides composable functions for components that require programmatic control.
-
-### Toast Composable
-
-```vue
-<script setup>
-import { useToast } from '@/composable/useToast'
-
-const toast = useToast()
-
-const showSuccess = () => {
-  toast.success('Operation completed successfully!')
-}
-
-const showError = () => {
-  toast.error('Something went wrong')
-}
-
-const showWarning = () => {
-  toast.warning('Please review your input')
-}
-
-const showInfo = () => {
-  toast.info('Did you know...?')
-}
-</script>
-```
-
-### Snackbar Composable
-
-```vue
-<script setup>
-import { useSnackbar } from '@/composable/useSnackbar'
-
-const snackbar = useSnackbar()
-
-const showSnackbar = () => {
-  snackbar.show({
-    message: 'Item deleted',
-    action: {
-      label: 'Undo',
-      onClick: () => {
-        // Undo logic
-      }
-    },
-    duration: 5000
-  })
-}
-</script>
-```
-
-### Popup/Modal Composable
-
-```vue
-<script setup>
-import { usePopup } from '@/composable/usePopup'
-
-const popup = usePopup()
-
-const showConfirmDialog = async () => {
-  const confirmed = await popup.confirm({
-    title: 'Delete Item',
-    message: 'Are you sure you want to delete this item?',
-    confirmText: 'Delete',
-    cancelText: 'Cancel'
-  })
-  
-  if (confirmed) {
-    // Delete logic
-  }
-}
-</script>
-```
-
-::: tip Composable Setup
-To use composables, you need to have the corresponding component mounted in your app root. See the component's documentation for setup instructions.
-:::
+Import components from `@/components/sharedComponents/` and use them in your templates. Each component's documentation page includes detailed usage examples, API reference for props, events, and slots.
 
 ---
 
 ## Customizing Components
 
-### Overriding Styles
+### Modifying Component Styles
 
-Since you have the component source code, you can modify styles directly:
+**First Priority: Modify the Component Itself**
 
-**Option 1: Modify the component file**
+When you need to customize a component's appearance or behavior, **always modify the component file directly first**:
 
-```vue
-<!-- In OButton.vue -->
-<style lang="scss" scoped>
-.o-button {
-  // Your custom styles
-  background: $your-primary-color;
-  border-radius: 8px;
-  
-  &--primary {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  }
-}
-</style>
-```
+1. Open the component file in `src/components/sharedComponents/`
+2. Edit the `<style>` section to match your project's design patterns
+3. Update colors, spacing, typography, and other design tokens
+4. Replace hardcoded values with your project's SCSS variables
+5. Adjust styles to align with your project's design system
 
-**Option 2: Override with CSS variables**
+This approach ensures consistency across your project and makes the component truly yours.
 
-Many components use CSS variables that can be overridden:
+### Overriding Styles in Parent Components
 
-```scss
-// In your global.scss or component
-:root {
-  --o-primary-color: #3498db;
-  --o-border-radius: 8px;
-  --o-font-family: 'Inter', sans-serif;
-}
-```
+If you need to override component styles from a parent component (without modifying the component itself), use one of these methods:
 
-**Option 3: Scoped style overrides**
+**Option 1: Using `:deep()` Selector**
+
+Use the `:deep()` selector in a scoped style block to target child component styles:
 
 ```vue
 <style lang="scss" scoped>
-// Override specific component styles
 :deep(.o-button) {
-  font-weight: 600;
-  text-transform: uppercase;
+  background-color: $your-primary-color;
+  border-radius: 8px;
 }
 </style>
 ```
+
+**Option 2: Style Tag Without Scoped**
+
+Use a non-scoped style tag to override component styles:
+
+```vue
+<style lang="scss">
+.o-button {
+  background-color: $your-primary-color;
+  border-radius: 8px;
+}
+</style>
+```
+
+::: warning Style Override Priority
+
+- **First**: Modify the component itself (recommended for project-wide consistency)
+- **Second**: Use `:deep()` or non-scoped styles in parent components (for specific use cases)
+  :::
 
 ### Extending Components
 
-Create wrapper components to add functionality:
+Create wrapper components to add functionality or customize behavior while keeping the original component intact.
+
+**Example: Creating a Custom Button Wrapper**
 
 ```vue
 <!-- src/components/MyButton.vue -->
 <script setup>
-import OButton from '@/components/sharedComponents/OButton.vue'
+import OButton from "@/components/sharedComponents/OButton.vue";
 
-defineProps({
-  ...OButton.props,
-  analytics: String  // Add custom prop
-})
+const props = defineProps({
+  // Add custom props
+  analytics: String,
+});
 
-const emit = defineEmits(['click'])
+const emit = defineEmits(["click"]);
 
 const handleClick = (event) => {
-  // Add analytics tracking
+  // Add custom logic (e.g., analytics tracking)
   if (props.analytics) {
-    trackEvent('button_click', props.analytics)
+    console.log("Button clicked:", props.analytics);
   }
-  emit('click', event)
-}
+  emit("click", event);
+};
 </script>
 
 <template>
@@ -381,230 +176,81 @@ const handleClick = (event) => {
 </template>
 ```
 
+Now you can use `MyButton` with additional functionality while keeping the original `OButton` component unchanged.
+
 ---
 
 ## Theming
 
 ### Setting Up Themes
 
-Create theme variables in your SCSS:
+Theme variables are managed in `src/assets/scss/dynamicVariables.css` using CSS custom properties (CSS variables).
 
-```scss
-// src/assets/scss/_themes.scss
+**Light Theme (Default)**
 
-// Light theme (default)
+Light theme variables are defined in the `:root` selector:
+
+```css
 :root {
-  --bg-primary: #ffffff;
-  --bg-secondary: #f5f5f5;
-  --text-primary: #1a1a1a;
-  --text-secondary: #666666;
-  --border-color: #e0e0e0;
-  --primary: #3498db;
-  --success: #2ecc71;
-  --warning: #f39c12;
-  --danger: #e74c3c;
-}
-
-// Dark theme
-[data-theme="dark"] {
-  --bg-primary: #1a1a1a;
-  --bg-secondary: #2d2d2d;
-  --text-primary: #ffffff;
-  --text-secondary: #a0a0a0;
-  --border-color: #404040;
-  --primary: #5dade2;
-  --success: #58d68d;
-  --warning: #f7dc6f;
-  --danger: #ec7063;
+  --unbounded-font: "Unbounded", sans-serif;
+  --primary-color: #000000;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --border-white: #ffff;
+  --border-black: #000;
+  --background-white: #fff;
+  --background-black: #000;
 }
 ```
 
+**Dark Theme**
+
+Dark theme variables are defined in the `.dark` class. Override the variables you need for dark mode:
+
+```css
+.dark {
+  --primary-color: #ffffff;
+  --color-white: #000000;
+  --color-black: #ffffff;
+  /* Override variables for dark theme */
+}
+```
+
+::: warning Design System Reference
+Before adding any color variables, refer to the design system documentation linked in the `dynamicVariables.css` file comments.
+:::
+
 ### Theme Switching
 
-```vue
-<script setup>
-import { ref, onMounted } from 'vue'
+Theme switching is implemented by toggling the `.dark` class on the document element:
 
-const theme = ref('light')
+```javascript
+// Toggle dark theme
+document.documentElement.classList.toggle("dark");
 
-const toggleTheme = () => {
-  theme.value = theme.value === 'light' ? 'dark' : 'light'
-  document.documentElement.setAttribute('data-theme', theme.value)
-  localStorage.setItem('theme', theme.value)
+// Or set explicitly
+document.documentElement.classList.add("dark"); // Enable dark theme
+document.documentElement.classList.remove("dark"); // Enable light theme
+```
+
+When the `.dark` class is present on the document element, all CSS variables defined in `.dark` will override the `:root` variables, effectively switching the theme.
+
+**Using Theme Variables in Components**
+
+Reference these CSS variables in your component styles:
+
+```scss
+.my-component {
+  background-color: var(--background-white);
+  color: var(--color-black);
+  border: 1px solid var(--border-black);
 }
-
-onMounted(() => {
-  const savedTheme = localStorage.getItem('theme') || 'light'
-  theme.value = savedTheme
-  document.documentElement.setAttribute('data-theme', savedTheme)
-})
-</script>
-
-<template>
-  <button @click="toggleTheme">
-    {{ theme === 'light' ? '🌙 Dark' : '☀️ Light' }}
-  </button>
-</template>
 ```
 
 ---
 
 ## Best Practices
 
-### 1. Organize Components by Type
+### Organize Components by Type
 
-```
-src/components/
-├── sharedComponents/     # Library components (from this library)
-│   ├── OInput.vue
-│   ├── OButton.vue
-│   └── OTable.vue
-├── common/               # Your common components
-│   ├── AppHeader.vue
-│   └── AppFooter.vue
-└── features/             # Feature-specific components
-    ├── Dashboard/
-    └── Profile/
-```
-
-### 2. Create Component Barrel Exports
-
-```js
-// src/components/sharedComponents/index.js
-export { default as OInput } from './OInput.vue'
-export { default as OButton } from './OButton.vue'
-export { default as OCheckbox } from './OCheckbox.vue'
-export { default as ODropdown } from './ODropdown.vue'
-// ... more exports
-```
-
-**Usage:**
-```vue
-<script setup>
-import { OInput, OButton, OCheckbox } from '@/components/sharedComponents'
-</script>
-```
-
-### 3. Register Global Components (Optional)
-
-For frequently used components:
-
-```js
-// main.js
-import OButton from '@/components/sharedComponents/OButton.vue'
-import OInput from '@/components/sharedComponents/OInput.vue'
-
-app.component('OButton', OButton)
-app.component('OInput', OInput)
-```
-
-Now use without importing:
-```vue
-<template>
-  <OButton>Click Me</OButton>
-</template>
-```
-
-### 4. Keep Components Updated
-
-When the library updates:
-1. Check the [changelog](/guides/) for breaking changes
-2. Copy the updated component code
-3. Re-apply your customizations
-4. Test thoroughly
-
----
-
-## Component Categories
-
-### Form Components
-| Component | Description | Link |
-|-----------|-------------|------|
-| Input | Text input field | [View →](/components/input/) |
-| TextArea | Multi-line text input | [View →](/components/textarea/) |
-| Checkbox | Checkbox input | [View →](/components/checkbox/) |
-| Radio | Radio button group | [View →](/components/radio/) |
-| Dropdown | Select dropdown | [View →](/components/dropdown/) |
-| DatePicker | Date selection | [View →](/components/datepicker/) |
-| TimePicker | Time selection | [View →](/components/timepicker/) |
-| FileInput | File upload | [View →](/components/fileinput/) |
-| Switch | Toggle switch | [View →](/components/switch/) |
-| Slider | Range slider | [View →](/components/slider/) |
-| Range | Min/max range input | [View →](/components/range/) |
-| ColorPicker | Color selection | [View →](/components/colorpicker/) |
-
-### UI Components
-| Component | Description | Link |
-|-----------|-------------|------|
-| Accordion | Collapsible sections | [View →](/components/accordion/) |
-| Tabs | Tab navigation | [View →](/components/tabs/) |
-| Pagination | Page navigation | [View →](/components/pagination/) |
-| BreadCrumb | Breadcrumb navigation | [View →](/components/breadcrumb/) |
-| Snackbar | Brief messages | [View →](/components/snackbar/) |
-
-### Feedback Components
-| Component | Description | Link |
-|-----------|-------------|------|
-| Toast | Toast notifications | [View →](/components/toast/) |
-| Loader | Loading spinner | [View →](/components/loader/) |
-| CircularProgress | Circular progress | [View →](/components/circularprogress/) |
-| LinearProgress | Linear progress bar | [View →](/components/linearprogress/) |
-
-### Navigation Components
-| Component | Description | Link |
-|-----------|-------------|------|
-| HorizontalAppBar | Top navigation bar | [View →](/components/horizontalAppBar/) |
-| VerticalAppBar | Side navigation | [View →](/components/verticalAppBar/) |
-| Menu | Dropdown menu | [View →](/components/menu/) |
-
-### Overlay Components
-| Component | Description | Link |
-|-----------|-------------|------|
-| Tooltip | Hover tooltips | [View →](/components/tooltip/) |
-| PopOver | Click popovers | [View →](/components/popOver/) |
-| SpotlightOverlay | Feature highlighting | [View →](/components/spotlightOverlay/) |
-
----
-
-## Troubleshooting
-
-### "Component not found" Error
-
-Make sure the import path is correct:
-```vue
-<!-- ✅ Correct -->
-<script setup>
-import OInput from '@/components/sharedComponents/OInput.vue'
-</script>
-
-<!-- ❌ Wrong -->
-<script setup>
-import OInput from '@/components/OInput.vue'  // Missing sharedComponents
-</script>
-```
-
-### Styles Not Applied
-
-1. Ensure SCSS is imported in your main file
-2. Check that CSS variables are defined
-3. Verify scoped styles aren't blocking component styles
-
-### Props Not Working
-
-Check the component's API Reference for correct prop names and types:
-```vue
-<!-- ✅ Correct -->
-<OInput :disabled="true" />
-
-<!-- ❌ Wrong -->
-<OInput disabled="true" />  <!-- Should be boolean, not string -->
-```
-
----
-
-## Next Steps
-
-- Explore all [Components](/components/)
-- Learn about [Composables](/setup/composables-guide)
-- Check [Project Structure](/setup/project-structure) for organization tips
-
+Keep library components in `sharedComponents/` folder, your common components in a separate folder, and feature-specific components organized by feature.

@@ -11,8 +11,6 @@ This setup guide covers everything from initial project setup to advanced usage 
 | [Getting Started](/setup/getting-started)                     | Prerequisites, installation, and first run      |
 | [Project Structure](/setup/project-structure)                 | Deep dive into the boilerplate folder structure |
 | [Using the Component Library](/setup/using-component-library) | How to integrate and use our components         |
-| [Composables Guide](/setup/composables-guide)                 | Understanding and creating Vue composables      |
-| [REM Conversion](/setup/rem-conversion)                       | Utilities for consistent sizing                 |
 
 ## Quick Start
 

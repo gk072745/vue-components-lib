@@ -23,15 +23,6 @@ const buttons = computed(() => {
   const path = route.path;
   const buttonsList = [];
 
-  // For composables guide
-  if (path.includes("/setup/composables-guide")) {
-    buttonsList.push({
-      label: "View All Composables",
-      link: "/components/composable/popup",
-      icon: "🧩",
-    });
-  }
-
   // For component library usage
   if (path.includes("/setup/using-component-library")) {
     buttonsList.push({
@@ -41,18 +32,18 @@ const buttons = computed(() => {
     });
   }
 
-  // For getting started - show both
+  // For getting started
   if (path.includes("/setup/getting-started")) {
     buttonsList.push(
-      {
-        label: "Composables",
-        link: "/setup/composables-guide",
-        icon: "🧩",
-      },
       {
         label: "Components",
         link: "/components/",
         icon: "📦",
+      },
+      {
+        label: "Composables",
+        link: "/components/composable/popup",
+        icon: "🧩",
       }
     );
   }
@@ -67,7 +58,7 @@ const buttons = computed(() => {
       },
       {
         label: "Composables",
-        link: "/setup/composables-guide",
+        link: "/components/composable/popup",
         icon: "🧩",
       }
     );
@@ -83,23 +74,7 @@ const buttons = computed(() => {
       },
       {
         label: "Composables",
-        link: "/setup/composables-guide",
-        icon: "🧩",
-      }
-    );
-  }
-
-  // For rem conversion
-  if (path.includes("/setup/rem-conversion")) {
-    buttonsList.push(
-      {
-        label: "Components",
-        link: "/components/",
-        icon: "📦",
-      },
-      {
-        label: "Composables",
-        link: "/setup/composables-guide",
+        link: "/components/composable/",
         icon: "🧩",
       }
     );

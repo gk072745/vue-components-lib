@@ -6,12 +6,12 @@ This guide shows you how to use the `useToast` and `useSnackbar` composables in 
 
 Both Toast and Snackbar provide notification systems, but they serve different purposes:
 
-| Feature                    | Toast                                                                     | Snackbar                     |
-| -------------------------- | ------------------------------------------------------------------------- | ---------------------------- |
-| **Multiple notifications** | ✅ Yes - can show multiple at once                                        | ❌ No - shows one at a time  |
+| Feature                    | Toast                                                                     | Snackbar                                            |
+| -------------------------- | ------------------------------------------------------------------------- | --------------------------------------------------- |
+| **Multiple notifications** | ✅ Yes - can show multiple at once                                        | ❌ No - shows one at a time                         |
 | **Position**               | 6 positions (top-left, top, top-right, bottom-left, bottom, bottom-right) | 6 positions (same as Toast, default: bottom center) |
-| **Use case**               | Multiple notifications, system alerts                                     | Brief messages, undo actions |
-| **Auto-dismiss**           | Configurable timeout                                                      | Configurable timeout         |
+| **Use case**               | Multiple notifications, system alerts                                     | Brief messages, undo actions                        |
+| **Auto-dismiss**           | Configurable timeout                                                      | Configurable timeout                                |
 
 ## Setup
 
@@ -83,6 +83,47 @@ Use `showSnackbar()` with `buttonConfig` option to add action buttons like "Undo
 - You prefer bottom-center positioning
 - You need a simple, non-intrusive notification
 
+## Use Cases
+
+### Toast Use Cases
+
+**1. Form Submission Feedback**
+- Show success toast when form is submitted successfully
+- Show error toast if validation fails
+- Show multiple error toasts for different field errors
+
+**2. API Response Notifications**
+- Success toast when data is saved
+- Error toast when API call fails
+- Warning toast for partial success scenarios
+
+**3. System Alerts**
+- Multiple system notifications at once
+- Network status changes
+- Background task completions
+
+**4. User Action Confirmations**
+- File upload progress and completion
+- Bulk operations status
+- Import/export operation results
+
+### Snackbar Use Cases
+
+**1. Undo Actions**
+- Delete item with undo option
+- Move item with undo
+- Archive item with restore option
+
+**2. Brief Status Messages**
+- Item added to cart
+- Settings saved
+- Profile updated
+
+**3. Simple Confirmations**
+- Action completed successfully
+- Quick feedback for user interactions
+- Non-critical information messages
+
 ## Best Practices
 
 1. **Use Toast for multiple notifications** - When you need to show several alerts at once
@@ -96,6 +137,7 @@ Use `showSnackbar()` with `buttonConfig` option to add action buttons like "Undo
 
 📖 **Related Documentation:**
 
+- [useToast Composable API →](/components/composable/toast)
+- [useSnackbar Composable API →](/components/composable/snackbar)
 - [Toast Component API →](/components/toast/api)
 - [Snackbar Component API →](/components/snackbar/api)
-- [Composables Guide →](/setup/composables-guide)

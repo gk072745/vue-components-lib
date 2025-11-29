@@ -71,6 +71,33 @@ Use `popup.showPopup()` for complete control over popup configuration including 
 - `onClose` - Called when popup closes
 - `onFooterClick` - Called on footer click
 
+## Use Cases
+
+**1. Delete Confirmation**
+- Confirm before deleting user accounts
+- Confirm before removing items from lists
+- Confirm before clearing data
+
+**2. Form Dialogs**
+- Edit user profile in a popup
+- Create new item with form validation
+- Bulk edit multiple items
+
+**3. Information Alerts**
+- Show important system messages
+- Display terms and conditions
+- Show help or tutorial information
+
+**4. Custom Component Popups**
+- Complex forms with multiple steps
+- File upload dialogs
+- Settings configuration panels
+
+**5. Action Confirmations**
+- Confirm before publishing content
+- Confirm before making payments
+- Confirm before exporting data
+
 ## Best Practices
 
 1. **Use confirm for destructive actions** - Always confirm before deleting or modifying critical data
@@ -85,4 +112,3 @@ Use `popup.showPopup()` for complete control over popup configuration including 
 📖 **Related Documentation:**
 
 - [Popup Component API →](/components/composable/popup)
-- [Composables Guide →](/setup/composables-guide)

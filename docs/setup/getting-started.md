@@ -112,6 +112,22 @@ git --version
 - **macOS**: `brew install git` or Xcode Command Line Tools
 - **Linux**: `sudo apt install git` (Ubuntu/Debian)
 
+**Configure Git Identity:**
+
+After installing Git, configure your identity (required for commits):
+
+```bash
+# Set your name
+git config --global user.name "Your Name"
+
+# Set your email
+git config --global user.email "your.email@company.com"
+
+# Verify configuration
+git config --global user.name
+git config --global user.email
+```
+
 ### 4. Code Editor
 
 We recommend **Visual Studio Code** with the following extensions:
@@ -173,10 +189,6 @@ HTTPS is the simplest way to authenticate with GitHub. When you clone or push, G
 **First-time Setup:**
 
 ```bash
-# Configure your Git identity (if not already done)
-git config --global user.name "Your Name"
-git config --global user.email "your.email@company.com"
-
 # Test authentication
 git clone https://github.com/altersquare/vue3-boilerplate.git
 ```
@@ -188,43 +200,6 @@ git clone https://github.com/altersquare/vue3-boilerplate.git
 3. On Windows: Git Credential Manager will open a browser window for authentication
 4. On macOS: Keychain will store your credentials
 5. On Linux: Credentials will be stored in `~/.git-credentials`
-
-**Troubleshooting Access Issues:**
-
-**Problem: "Repository not found" or 404 Error**
-
-**Solutions:**
-
-1. **Verify access was granted** - Contact your team lead to confirm
-2. **Check your GitHub username** - Make sure you're using the correct username
-3. **Try logging out and back in** - Clear cached credentials:
-
-   ```bash
-   # Windows
-   git credential-manager-core erase https://github.com
-
-   # macOS
-   git credential-osxkeychain erase https://github.com
-
-   # Linux
-   git credential-cache exit
-   ```
-
-**Problem: "Permission denied" or Authentication Failed**
-
-**Solutions:**
-
-1. **Check your credentials** - Make sure username and password are correct
-2. **Clear credential cache** - Use commands above
-3. **Try logging out and back in** - Re-authenticate with GitHub
-
-**Problem: "Access denied" when pushing**
-
-**Solutions:**
-
-1. **Verify write permissions** - You may have read-only access
-2. **Check branch protection** - Some branches may be protected
-3. **Create a new branch** - Push to a feature branch instead of main
 
 ---
 
@@ -245,7 +220,6 @@ Before you start, here's where to find all the resources you'll need:
 | --------------------------- | --------------------------------------------------------- | ---------------------------------------------- |
 | **Getting Started Guide**   | [Getting Started](/setup/getting-started)                 | This guide - step-by-step setup instructions   |
 | **Project Structure**       | [Project Structure](/setup/project-structure)             | Detailed explanation of all folders and files  |
-| **Composables Guide**       | [Composables Guide](/setup/composables-guide)             | How to create and use composables              |
 | **Component Library Usage** | [Using Component Library](/setup/using-component-library) | How to integrate components into your project  |
 | **Composables**             | [Composables Documentation](/components/composable/popup) | Available composables in the component library |
 
@@ -254,7 +228,6 @@ Before you start, here's where to find all the resources you'll need:
 | Resource              | Location                                                                                      | Description                                |
 | --------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------ |
 | **Color Name Finder** | [Color Name Finder Tool](https://vue-library.coolify.orderstack.dev/tools/color-name-finder/) | Utility to find color names from hex codes |
-| **REM Conversion**    | [REM Conversion Guide](/setup/rem-conversion)                                                 | Utilities for converting REM to pixels     |
 
 ### 📖 Guides & Workflows
 
@@ -342,46 +315,6 @@ ls node_modules  # macOS/Linux
 dir node_modules  # Windows
 
 # You should see many folders (vue, vite, pinia, etc.)
-```
-
-::: tip Troubleshooting
-If you encounter permission errors on Windows, try running your terminal as Administrator. On macOS/Linux, avoid using `sudo` with npm.
-:::
-
-**Common Issues:**
-
-**Issue: "npm ERR! code EACCES" (Permission Error)**
-
-**Solution:**
-
-```bash
-# Don't use sudo! Instead, fix npm permissions:
-mkdir ~/.npm-global
-npm config set prefix '~/.npm-global'
-# Add to your ~/.bashrc or ~/.zshrc:
-export PATH=~/.npm-global/bin:$PATH
-```
-
-**Issue: "npm ERR! network timeout"**
-
-**Solution:**
-
-```bash
-# Increase timeout
-npm config set fetch-timeout 60000
-npm config set fetch-retries 5
-
-# Or use a different registry (if company has internal registry)
-npm config set registry https://registry.npmjs.org/
-```
-
-**Issue: "npm ERR! peer dependency missing"**
-
-**Solution:**
-
-```bash
-# Install missing peer dependencies
-npm install --legacy-peer-deps
 ```
 
 ### Step 4: Environment Configuration
@@ -562,118 +495,6 @@ dist/assets/index-CdGHgJpr.js   85.32 kB │ gzip: 27.15 kB
 npm run preview
 ```
 
----
-
-## Project Structure Overview
-
-After setup, your project will look like this:
-
-```
-my-project/
-├── public/                          # Static assets (favicon, etc.)
-│   └── favicon.ico
-├── src/
-│   ├── assets/                      # Images, SCSS, fonts
-│   │   ├── scss/
-│   │   │   ├── _variables.scss      # SCSS variables (colors, spacing, etc.)
-│   │   │   ├── _typography.scss     # Font sizes and text styles
-│   │   │   ├── _mixins.scss         # Reusable SCSS mixins
-│   │   │   └── global.scss          # Main stylesheet (imports all partials)
-│   │   ├── images/                  # Image assets
-│   │   │   └── [your images]
-│   │   └── getAssets.js             # Image loader utility
-│   ├── components/                  # Vue components
-│   │   ├── sharedComponents/        # Reusable cross-project components
-│   │   │   └── [ComponentName].vue
-│   │   └── [FeatureName]/           # Feature-specific components
-│   │       └── [ComponentName].vue
-│   ├── composable/                  # Reusable composition functions
-│   │   └── use[FeatureName].js
-│   ├── locales/                     # i18n translation files
-│   │   ├── en.json                  # English translations
-│   │   └── [lang].json              # Other languages
-│   ├── network/                     # API layer
-│   │   ├── appAxios.js              # Axios instance with interceptors
-│   │   ├── api.js                   # HTTP method wrappers (GET, POST, etc.)
-│   │   ├── apiRoutes.js             # API endpoint definitions
-│   │   └── project.service.js       # API call functions
-│   ├── router/                      # Vue Router configuration
-│   │   └── index.js                 # Route definitions and guards
-│   ├── stores/                      # Pinia state management
-│   │   └── [name].store.js          # Store files
-│   ├── views/                       # Page components
-│   │   └── [RouteName]Wrapper.vue   # Page wrappers for routes
-│   ├── Constants.js                 # Global constants
-│   ├── i18n.js                      # i18n configuration
-│   └── Provider.vue                 # App entry component
-├── .env                             # Environment variables
-├── .eslintrc.cjs                    # ESLint configuration
-├── .prettierrc.json                 # Prettier configuration
-├── index.html                       # Entry HTML file
-├── jsConfig.json                    # JavaScript configuration
-├── package.json                     # Dependencies and scripts
-└── vite.config.js                   # Vite configuration
-```
-
-For a detailed explanation of each folder, see the [Project Structure](/setup/project-structure) guide.
-
----
-
-## Brief About Composables
-
-Composables are reusable functions in Vue 3 that help you organize and share logic between components. They're a key part of the Vue 3 Composition API.
-
-### What Are Composables?
-
-- **Functions that start with `use`** (e.g., `useCommonUtility`, `useToast`)
-- **Return reactive state and methods** that components can use
-- **Reusable across multiple components** - write once, use anywhere
-- **Better than mixins** - no naming conflicts, clearer data flow
-
-### Simple Example
-
-```js
-// src/composable/useCommonUtility.js
-import { useRouter } from "vue-router";
-
-export function useCommonUtility() {
-  const router = useRouter();
-
-  const goToRoute = (route) => {
-    router.push(route);
-  };
-
-  return { goToRoute };
-}
-```
-
-**Usage in a component:**
-
-```vue
-<script setup>
-import { useCommonUtility } from "@/composable/useCommonUtility";
-const { goToRoute } = useCommonUtility();
-</script>
-
-<template>
-  <button @click="goToRoute('/dashboard')">Go to Dashboard</button>
-</template>
-```
-
-### Available Composables in Component Library
-
-Our component library includes ready-to-use composables:
-
-- **useToast** - Display toast notifications
-- **useSnackbar** - Show snackbar messages
-- **usePopup** - Control modal dialogs
-- **useRemToPixel** - Convert REM to pixels
-- **useSpotlightOverlay** - Create guided tours
-
-📖 **Learn more:** [Composables Guide](/setup/composables-guide) | [View All Composables →](/components/composable/popup)
-
----
-
 ## Integrating the Component Library
 
 The Altersquare component library provides ready-to-use Vue 3 components that you can copy directly into your boilerplate project. This section explains how to find, copy, and use components from the library.
@@ -831,43 +652,7 @@ const showSuccess = () => {
 </script>
 ```
 
-### Step 6: Set Up Required Components for Composables
-
-Some composables require their corresponding components to be mounted in your app root.
-
-**Example: Using Toast Composable**
-
-**Step 6.1: Copy OToast Component**
-
-1. Copy `OToast.vue` from the component library
-2. Place it in `src/components/sharedComponents/OToast.vue`
-
-**Step 6.2: Mount in App Root**
-
-Open `src/Provider.vue` (or `App.vue`) and add:
-
-```vue
-<template>
-  <router-view />
-  <!-- Add Toast component for useToast composable -->
-  <OToast />
-</template>
-
-<script setup>
-import OToast from "@/components/sharedComponents/OToast.vue";
-</script>
-```
-
-**Required Component Setup:**
-
-| Composable            | Required Component | Where to Mount          |
-| --------------------- | ------------------ | ----------------------- |
-| `useToast`            | `OToast.vue`       | App root (Provider.vue) |
-| `useSnackbar`         | `OSnackbar.vue`    | App root (Provider.vue) |
-| `usePopup`            | `OPopup.vue`       | App root (Provider.vue) |
-| `useSpotlightOverlay` | `OSpotOverlay.vue` | App root (Provider.vue) |
-
-### Step 7: Organize Your Components
+### Step 6: Organize Your Components
 
 **Recommended Folder Structure:**
 
@@ -888,7 +673,7 @@ src/components/
 - Library components: Keep original names (e.g., `OInput.vue`, `OToast.vue`)
 - Your custom components: Use descriptive names (e.g., `UserProfileCard.vue`, `ProductList.vue`)
 
-### Step 8: Verify Component Works
+### Step 7: Verify Component Works
 
 **Test Your Component:**
 
@@ -937,7 +722,7 @@ src/components/
 
 4. **Visit the page** in your browser and test the component
 
-### Step 9: Customize Components (Optional)
+### Step 8: Customize Components (Optional)
 
 Since you have the source code, you can customize components:
 
@@ -968,45 +753,6 @@ import OInput from "./OInput.vue";
 </style>
 ```
 
-### Troubleshooting Component Integration
-
-**Problem: "Component not found" or Import Error**
-
-**Solutions:**
-
-1. **Check file path** - Verify the component file exists at the specified path
-2. **Check import statement** - Ensure path uses `@/` alias correctly
-3. **Restart dev server** - Sometimes needed after adding new files:
-   ```bash
-   # Stop server (Ctrl+C) and restart
-   npm run dev
-   ```
-
-**Problem: "Component not rendering"**
-
-**Solutions:**
-
-1. **Check component registration** - Make sure component is imported
-2. **Check browser console** - Look for errors in DevTools
-3. **Verify component syntax** - Ensure valid Vue 3 syntax
-4. **Check for required props** - Some components require specific props
-
-**Problem: "Styles not working"**
-
-**Solutions:**
-
-1. **Check SCSS compilation** - Ensure `lang="scss"` in style tag
-2. **Verify global styles** - Check if component needs global SCSS variables
-3. **Check style scoping** - Remove `scoped` if styles need to be global
-
-**Problem: "Composable not working"**
-
-**Solutions:**
-
-1. **Check component is mounted** - Required components (OToast, OSnackbar, etc.) must be in app root
-2. **Verify composable import** - Check path is correct
-3. **Check browser console** - Look for error messages
-
 ### Best Practices
 
 1. **Copy only what you need** - Don't copy all components at once, add them as needed
@@ -1021,7 +767,6 @@ import OInput from "./OInput.vue";
 
 - [Using Component Library →](/setup/using-component-library) - Detailed guide on component integration
 - [Component Library Documentation →](/components/) - Browse all available components
-- [Composables Guide →](/setup/composables-guide) - Learn about composables
 
 ---
 
@@ -1034,101 +779,6 @@ import OInput from "./OInput.vue";
 | `npm run preview`  | Preview production build locally         |
 | `npm run lint`     | Run ESLint to check code quality         |
 | `npm run lint:fix` | Auto-fix linting issues                  |
-
----
-
-## Next Steps
-
-Now that your project is running, here's what to do next:
-
-### 1. Understand the Project Structure
-
-Learn how the boilerplate is organized:
-
-- 📁 [Project Structure Guide](/setup/project-structure) - Detailed explanation of all folders and files
-- Understand where to put your components, stores, and API calls
-
-### 2. Learn About Composables
-
-Composables are reusable functions that make your code cleaner:
-
-- 🔧 [Composables Guide](/setup/composables-guide) - What composables are and how to create them
-- Brief overview: Composables are functions that start with `use` and return reactive state and methods
-- Example: `useCommonUtility` with `goToRoute` function for navigation
-
-### 3. Add Components to Your Project
-
-Start using the component library:
-
-- 🧩 [Using the Component Library](/setup/using-component-library) - How to copy and use components
-- Browse available components at [/components/](/components/)
-- Each component has API docs, code, and live demos
-
-### 4. Additional Resources
-
-- 📏 [REM Conversion Utilities](/setup/rem-conversion) - Understanding sizing utilities
-- 🛠️ [Tools](/tools/) - Utility tools like Color Name Finder
-- 📚 [Guides](/guides/) - Deployment and workflow guides
-
----
-
-## Troubleshooting
-
-### "Command not found: npm"
-
-Node.js is not installed or not in your PATH. Reinstall Node.js and restart your terminal.
-
-### "EACCES: permission denied"
-
-On macOS/Linux, fix npm permissions:
-
-```bash
-mkdir ~/.npm-global
-npm config set prefix '~/.npm-global'
-echo 'export PATH=~/.npm-global/bin:$PATH' >> ~/.bashrc
-source ~/.bashrc
-```
-
-### "Port 5173 is already in use"
-
-Another process is using the port. You have two options:
-
-**Option 1: Kill the process using npx (Recommended)**
-
-```bash
-npx kill-port 5173
-```
-
-This will automatically find and stop whatever is using port 5173.
-
-**Option 2: Use a different port**
-
-If your backend API has CORS configured for all origins (`*`), you can run on a different port:
-
-```bash
-npm run dev -- --port 3000
-```
-
-::: warning CORS Note
-If your API only allows specific origins, you may need to update the backend CORS configuration to include the new port (e.g., `http://localhost:3000`).
-:::
-
-### "Module not found" errors
-
-Try removing `node_modules` and reinstalling:
-
-```bash
-rm -rf node_modules package-lock.json
-npm install
-```
-
-### Git authentication fails
-
-If Git prompts for credentials repeatedly or fails to authenticate:
-
-- **Windows**: Ensure Git Credential Manager is installed (included with Git for Windows)
-- **macOS**: Credentials are stored in Keychain automatically
-- **Linux**: Run `git config --global credential.helper store` to cache credentials
 
 ---
 
