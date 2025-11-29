@@ -57,6 +57,33 @@ Available arrow positions:
 | `resetInstructionBarConfig()` | Reset and close spotlight |
 | `highlightElement({ elementId, className })` | Add highlight class to element |
 
+## Use Cases
+
+**1. Onboarding Tours**
+- Guide new users through the application
+- Introduce key features and functionality
+- Show users where to find important tools
+
+**2. Feature Highlights**
+- Highlight new features after updates
+- Draw attention to recently added functionality
+- Announce new capabilities
+
+**3. Workflow Guidance**
+- Guide users through complex multi-step processes
+- Help users complete forms correctly
+- Show users how to use advanced features
+
+**4. Contextual Help**
+- Provide help when users are stuck
+- Show tips for better usage
+- Explain feature benefits
+
+**5. Product Tours**
+- Showcase product capabilities
+- Demonstrate key workflows
+- Highlight important UI elements
+
 ## Best Practices
 
 1. **Keep tours short** - 3-5 steps maximum to avoid overwhelming users
@@ -71,5 +98,5 @@ Available arrow positions:
 
 📖 **Related Documentation:**
 
+- [useSpotlightOverlay Composable API →](/components/composable/spotlightOverlay)
 - [Spotlight Overlay Component API →](/components/spotlightOverlay/api)
-- [Composables Guide →](/setup/composables-guide)

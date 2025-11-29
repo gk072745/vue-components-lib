@@ -6,13 +6,13 @@
   </div>
 </ClientOnly>
 
-<style>
+<style lang="scss">
 .tool-preview {
-  margin-top: 1.5rem;
-  padding: 1.5rem;
-  border: 1px solid #e4e7ec;
+  margin-top: $vp-space-lg;
+  padding: $vp-space-lg;
+  border: 1px solid var(--vp-c-divider);
   border-radius: 16px;
-  background: #f8fafc;
+  background: var(--vp-c-bg);
 }
 
 .tool-preview .color-finder {

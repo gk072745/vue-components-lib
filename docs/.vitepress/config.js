@@ -29,8 +29,6 @@ export default {
               text: "Using the Component Library",
               link: "/setup/using-component-library",
             },
-            { text: "Composables Guide", link: "/setup/composables-guide" },
-            { text: "REM Conversion", link: "/setup/rem-conversion" },
           ],
         },
       ],
@@ -48,16 +46,32 @@ export default {
           text: "Composable Guides",
           items: [
             {
-              text: "Using Toast vs Snackbar",
+              text: "useToast & useSnackbar",
               link: "/guides/using-toast-and-snackbar",
             },
             {
-              text: "Using Popup Composable",
+              text: "usePopup",
               link: "/guides/using-popup-composable",
             },
             {
-              text: "Using Spotlight Overlay",
+              text: "useSpotlightOverlay",
               link: "/guides/using-spotlight-overlay",
+            },
+            {
+              text: "useRemToPixel",
+              link: "/guides/using-rem-to-pixel",
+            },
+            {
+              text: "useVueCommonUtilities",
+              link: "/guides/using-vue-common-utilities",
+            },
+            {
+              text: "useCommonUtilities",
+              link: "/guides/using-common-utilities",
+            },
+            {
+              text: "useRemIndicator",
+              link: "/guides/using-rem-indicator",
             },
           ],
         },
