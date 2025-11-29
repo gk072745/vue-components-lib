@@ -2,11 +2,13 @@
   <div class="theme-wrapper">
     <div ref="remIndicator" class="rem-indicator"></div>
     <slot />
+    <FloatingNavButton />
   </div>
 </template>
 
 <script setup>
 import { ref, onMounted, provide } from 'vue'
+import FloatingNavButton from './FloatingNavButton.vue'
 
 const remIndicator = ref(null)
 const remToPixel = ref(16)

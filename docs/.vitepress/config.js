@@ -22,18 +22,54 @@ export default {
         {
           text: "Setup",
           items: [
-            { text: "Getting Started", link: "/setup/" },
+            { text: "Overview", link: "/setup/" },
+            { text: "Getting Started", link: "/setup/getting-started" },
+            { text: "Project Structure", link: "/setup/project-structure" },
+            {
+              text: "Using the Component Library",
+              link: "/setup/using-component-library",
+            },
+            { text: "Composables Guide", link: "/setup/composables-guide" },
             { text: "REM Conversion", link: "/setup/rem-conversion" },
           ],
         },
       ],
-      '/guides/': [
+      "/guides/": [
         {
-          text: 'Guides',
+          text: "Component Guides",
           items: [
-            { text: 'Uploading assets to CDN and deployment Flow', link: '/guides/uploading-assets-to-cdn-and-deployment-flow' }
-          ]
-        }
+            {
+              text: "Building Forms",
+              link: "/guides/building-forms",
+            },
+          ],
+        },
+        {
+          text: "Composable Guides",
+          items: [
+            {
+              text: "Using Toast vs Snackbar",
+              link: "/guides/using-toast-and-snackbar",
+            },
+            {
+              text: "Using Popup Composable",
+              link: "/guides/using-popup-composable",
+            },
+            {
+              text: "Using Spotlight Overlay",
+              link: "/guides/using-spotlight-overlay",
+            },
+          ],
+        },
+        {
+          text: "Deployment & Workflows",
+          items: [
+            {
+              text: "Uploading Assets to CDN and Deployment Flow",
+              link: "/guides/uploading-assets-to-cdn-and-deployment-flow",
+            },
+          ],
+        },
       ],
       "/components/": [
         {
@@ -400,20 +436,23 @@ export default {
           ],
         },
         {
-          text: 'Chat Agent Components',
+          text: "Chat Agent Components",
           items: [
             {
-              text: 'Chat Shell',
+              text: "Chat Shell",
               collapsed: true,
               items: [
-                { text: 'Overview', link: '/components/chatAgentComponents/' },
-                { text: 'API Reference', link: '/components/chatAgentComponents/api' },
-                { text: 'Code', link: '/components/chatAgentComponents/code' },
-                { text: 'Demo', link: '/components/chatAgentComponents/demo' }
-              ]
+                { text: "Overview", link: "/components/chatAgentComponents/" },
+                {
+                  text: "API Reference",
+                  link: "/components/chatAgentComponents/api",
+                },
+                { text: "Code", link: "/components/chatAgentComponents/code" },
+                { text: "Demo", link: "/components/chatAgentComponents/demo" },
+              ],
             },
             // 💡 Add your component here in sorted order
-          ]
+          ],
         },
         {
           text: "Composables",
