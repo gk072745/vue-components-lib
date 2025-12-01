@@ -2,4 +2,4 @@
 
 Welcome to our copy-paste component library.
 
-[Get Started →](/guide/)
+[Get Started →](/guides/)

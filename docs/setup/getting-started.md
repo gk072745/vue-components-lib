@@ -421,7 +421,7 @@ npm run dev
   ➜  press h + enter to show help
 ```
 
-🎉 **Congratulations!** Open [http://localhost:5173](http://localhost:5173) in your browser to see your app.
+🎉 **Congratulations!** Open `http://localhost:5173` in your browser to see your app.
 
 **Step 5.1: Verify the Application is Running**
 
