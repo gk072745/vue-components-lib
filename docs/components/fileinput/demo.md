@@ -251,12 +251,18 @@ const selectedFile = ref(null);
 ```
 
 <script setup>
-import { ref } from "vue";
+import { ref, onMounted } from "vue";
 
-const fileBlob = new Blob(["Dummy file content"], { type: "application/pdf" });
-const dummyFile = new File([fileBlob], "sample-file.pdf", {
-  type: "application/pdf",
-  lastModified: new Date().getTime(),
+const dummyFile = ref(null);
+
+onMounted(() => {
+  if (typeof File !== "undefined") {
+    const fileBlob = new Blob(["Dummy file content"], { type: "application/pdf" });
+    dummyFile.value = new File([fileBlob], "sample-file.pdf", {
+      type: "application/pdf",
+      lastModified: new Date().getTime(),
+    });
+  }
 });
 </script>
 
@@ -272,7 +278,7 @@ const dummyFile = new File([fileBlob], "sample-file.pdf", {
     :modelValue="null"
   />
 
-  <OFileInput 
+<OFileInput 
   label="Disabled File Input" 
   :disabled="true" 
   :modelValue="dummyFile" 
