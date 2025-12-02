@@ -12,10 +12,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v3
 
-      - name: Use Node 18
+      - name: Use Node 24
         uses: actions/setup-node@v3
         with:
-          node-version: 18
+          node-version: 24
 
       - name: Install dependencies
         run: npm install
@@ -63,8 +63,11 @@ jobs:
       - name: Trigger Coolify deploy webhook
         env:
           COOLIFY_WEBHOOK_URL: ${{ secrets.COOLIFY_WEBHOOK_URL }}
+          COOLIFY_API_KEY: ${{ secrets.COOLIFY_API_KEY }}
         run: |
-          curl -X POST "$COOLIFY_WEBHOOK_URL" -H 'Content-Type: application/json' || {
-            echo "Coolify webhook call failed";
-            exit 1;
-          }
+          curl -X POST "$COOLIFY_WEBHOOK_URL" \
+            -H "Authorization: Bearer $COOLIFY_API_KEY" \
+            -H 'Content-Type: application/json' || {
+              echo "Coolify webhook call failed";
+              exit 1;
+            }
