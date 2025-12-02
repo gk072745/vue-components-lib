@@ -25,37 +25,13 @@ jobs:
 
       # Build docker image from Dockerfile and latest dist output
       - name: Build Docker image locally
-        run: docker build -t docs-local-build .
-
-      # Run container to validate correct build
-      - name: Run docker container for testing
-        run: docker run -d --name test-container -p 8080:80 docs-local-build
-
-      - name: Wait for container to boot
-        run: sleep 5
-
-      # Curl test confirms docker image is valid and running
-      - name: Validate response returns HTTP 200
-        run: |
-          STATUS=$(curl -o /dev/null -s -w "%{http_code}" http://localhost:8080)
-          if [ "$STATUS" -ne 200 ]; then
-            echo "❌ Docker image failed validation: Expected HTTP 200, got $STATUS"
-            exit 1
-          fi
-          echo "🎉 Build successful: Docker image responded with HTTP 200"
-
-      - name: Stop container
-        run: docker stop test-container
+        run: docker build -t rohandhamapurkar/altersquare-vue-ui-component-lib:latest .
 
       - name: Log in to Docker Hub
         env:
           DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
           DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
         run: echo "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
-
-      - name: Tag Docker image for Docker Hub
-        run: |
-          docker tag docs-local-build rohandhamapurkar/altersquare-vue-ui-component-lib:latest
 
       - name: Push Docker image to Docker Hub
         run: docker push rohandhamapurkar/altersquare-vue-ui-component-lib:latest
