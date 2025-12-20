@@ -168,6 +168,16 @@ export default {
           text: "Form Components",
           items: [
             {
+              text: "Autocomplete",
+              collapsed: true,
+              items: [
+                { text: "API Reference", link: "/components/autocomplete/api" },
+                { text: "Code", link: "/components/autocomplete/code" },
+                { text: "Demo", link: "/components/autocomplete/demo" },
+                { text: "Overview", link: "/components/autocomplete/" },
+              ],
+            },
+            {
               text: "Checkbox",
               collapsed: true,
               items: [

@@ -16,6 +16,7 @@ Our Vue component library is organized into several categories of reusable Vue c
 
 ### Form Components
 
+- [Autocomplete Component →](/components/autocomplete/)
 - [Input Component →](/components/input/)
 - [TextArea Component →](/components/textarea/)
 - [Radio Component →](/components/radio/)

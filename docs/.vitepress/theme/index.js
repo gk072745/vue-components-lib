@@ -38,6 +38,7 @@ import { useToast } from "../../../src/composables/useToastComposable.js";
 import OTooltip from "../../../src/components/OTooltip.vue";
 import ChatViewWrapper from "../../../src/components/ChatAgentComponents/ChatComponents/ChatViewWrapper.vue";
 import DraggableChatBoxWrapper from "../../../src/components/ChatAgentComponents/ChatComponents/DraggableChatBoxWrapper.vue";
+import OAutoComplete from "../../../src/components/OAutoComplete.vue";
 
 const pinia = createPinia();
 
@@ -83,6 +84,7 @@ export default {
     app.component("ChatViewWrapper", ChatViewWrapper);
     app.component("DraggableChatBoxWrapper", DraggableChatBoxWrapper);
     app.component("FloatingNavButton", FloatingNavButton);
+    app.component("OAutoComplete", OAutoComplete);
     app.use(pinia);
   },
 };
