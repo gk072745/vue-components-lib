@@ -168,6 +168,16 @@ export default {
           text: "Form Components",
           items: [
             {
+              text: "Autocomplete",
+              collapsed: true,
+              items: [
+                { text: "API Reference", link: "/components/autocomplete/api" },
+                { text: "Code", link: "/components/autocomplete/code" },
+                { text: "Demo", link: "/components/autocomplete/demo" },
+                { text: "Overview", link: "/components/autocomplete/" },
+              ],
+            },
+            {
               text: "Checkbox",
               collapsed: true,
               items: [
@@ -175,6 +185,16 @@ export default {
                 { text: "Code", link: "/components/checkbox/code" },
                 { text: "Demo", link: "/components/checkbox/demo" },
                 { text: "Overview", link: "/components/checkbox/" },
+              ],
+            },
+            {
+              text: "ComboBox",
+              collapsed: true,
+              items: [
+                { text: "API Reference", link: "/components/combobox/api" },
+                { text: "Code", link: "/components/combobox/code" },
+                { text: "Demo", link: "/components/combobox/demo" },
+                { text: "Overview", link: "/components/combobox/" },
               ],
             },
             {
