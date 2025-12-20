@@ -188,6 +188,16 @@ export default {
               ],
             },
             {
+              text: "ComboBox",
+              collapsed: true,
+              items: [
+                { text: "API Reference", link: "/components/combobox/api" },
+                { text: "Code", link: "/components/combobox/code" },
+                { text: "Demo", link: "/components/combobox/demo" },
+                { text: "Overview", link: "/components/combobox/" },
+              ],
+            },
+            {
               text: "ColorPicker",
               collapsed: true,
               items: [

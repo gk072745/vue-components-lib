@@ -39,6 +39,7 @@ import OTooltip from "../../../src/components/OTooltip.vue";
 import ChatViewWrapper from "../../../src/components/ChatAgentComponents/ChatComponents/ChatViewWrapper.vue";
 import DraggableChatBoxWrapper from "../../../src/components/ChatAgentComponents/ChatComponents/DraggableChatBoxWrapper.vue";
 import OAutoComplete from "../../../src/components/OAutoComplete.vue";
+import OComboBox from "../../../src/components/OComboBox.vue";
 
 const pinia = createPinia();
 
@@ -85,6 +86,7 @@ export default {
     app.component("DraggableChatBoxWrapper", DraggableChatBoxWrapper);
     app.component("FloatingNavButton", FloatingNavButton);
     app.component("OAutoComplete", OAutoComplete);
+    app.component("OComboBox", OComboBox);
     app.use(pinia);
   },
 };
