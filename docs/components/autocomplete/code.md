@@ -226,25 +226,6 @@ const toggleMenu = () => {
   }
 };
 
-const handleInputBlur = (event) => {
-  // Check if the blur is moving to the dropdown
-  const relatedTarget = event.relatedTarget;
-  const menuElement = menuRef.value?.menuEl;
-
-  // Don't close if clicking inside the dropdown
-  if (menuElement && menuElement.contains(relatedTarget)) {
-    return;
-  }
-
-  isFocused.value = false;
-  // Delay to allow option click
-  setTimeout(() => {
-    if (!isFocused.value) {
-      handleMenuClose();
-    }
-  }, 150);
-};
-
 const handleSearchInput = (value) => {
   searchText.value = value;
   emit("search", value);
@@ -401,6 +382,7 @@ defineExpose({
             'has-selected-items': multiple && selectedItems.length > 0,
             disabled: disabled,
           }"
+          @click.stop
         >
           <!-- Main container with chips and input (flex: 1, wrappable) -->
           <div class="main-container">
@@ -429,9 +411,7 @@ defineExpose({
               class="autocomplete-input"
               @input="handleSearchInput($event.target.value)"
               @focus="handleInputFocus"
-              @blur="handleInputBlur"
               @keydown="handleKeyDown"
-              @click.stop
             />
           </div>
 

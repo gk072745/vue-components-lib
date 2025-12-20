@@ -1,7 +1,7 @@
 <script setup>
-import { ref, computed, watch } from 'vue';
-import OMenu from './OMenu.vue';
-import OChip from './OChip.vue';
+import { ref, computed, watch } from "vue";
+import OMenu from "./OMenu.vue";
+import OChip from "./OChip.vue";
 
 // Props
 const props = defineProps({
@@ -11,22 +11,22 @@ const props = defineProps({
   multiple: { type: Boolean, default: false },
 
   // Item configuration
-  itemText: { type: String, default: 'text' },
-  itemValue: { type: String, default: 'value' },
-  itemDisabled: { type: String, default: 'disabled' },
+  itemText: { type: String, default: "text" },
+  itemValue: { type: String, default: "value" },
+  itemDisabled: { type: String, default: "disabled" },
 
   // Autocomplete specific
   filterFunction: { type: Function, default: null },
   selectedOnTop: { type: Boolean, default: false },
 
   // Menu configuration
-  placement: { type: String, default: 'bottom' },
+  placement: { type: String, default: "bottom" },
   offset: { type: Array, default: () => [0, 0.125] },
   menuWidth: { type: [String, Number], default: null },
   matchTriggerWidth: { type: Boolean, default: true },
 
   // Input props (pass-through)
-  placeholder: { type: String, default: '' },
+  placeholder: { type: String, default: "" },
   disabled: { type: Boolean, default: false },
   loading: { type: Boolean, default: false },
   clearable: { type: Boolean, default: false },
@@ -34,20 +34,28 @@ const props = defineProps({
 });
 
 // Emits
-const emit = defineEmits(['update:modelValue', 'change', 'select', 'remove', 'search']);
+const emit = defineEmits([
+  "update:modelValue",
+  "change",
+  "select",
+  "remove",
+  "search",
+]);
 
 // Refs
 const menuRef = ref(null);
 const inputRef = ref(null);
 const isMenuOpen = ref(false);
-const searchText = ref('');
+const searchText = ref("");
 const isFocused = ref(false);
 
 // Computed
 const selectedItems = computed(() => {
   if (!props.multiple) {
     if (props.modelValue == null) return [];
-    const selected = props.items.find((item) => getItemValue(item) === props.modelValue);
+    const selected = props.items.find(
+      (item) => getItemValue(item) === props.modelValue
+    );
     return selected ? [selected] : [];
   }
 
@@ -66,7 +74,9 @@ const selectedItem = computed(() => {
 });
 
 const hasSelection = computed(() => {
-  return props.multiple ? selectedItems.value.length > 0 : props.modelValue != null;
+  return props.multiple
+    ? selectedItems.value.length > 0
+    : props.modelValue != null;
 });
 
 const sortedItems = computed(() => {
@@ -138,16 +148,16 @@ const sortedItems = computed(() => {
 
 // Helper functions
 const getItemText = (item) => {
-  if (!item) return '';
-  if (typeof item === 'string' || typeof item === 'number') {
+  if (!item) return "";
+  if (typeof item === "string" || typeof item === "number") {
     return item.toString();
   }
-  return item[props.itemText] || '';
+  return item[props.itemText] || "";
 };
 
 const getItemValue = (item) => {
   if (!item) return null;
-  if (typeof item === 'string' || typeof item === 'number') {
+  if (typeof item === "string" || typeof item === "number") {
     return item;
   }
   return item[props.itemValue] !== undefined ? item[props.itemValue] : item;
@@ -155,14 +165,16 @@ const getItemValue = (item) => {
 
 const isDisabled = (item) => {
   if (!item) return false;
-  if (typeof item === 'string' || typeof item === 'number') return false;
+  if (typeof item === "string" || typeof item === "number") return false;
   return Boolean(item[props.itemDisabled]);
 };
 
 const isSelected = (item) => {
   const itemValue = getItemValue(item);
   if (props.multiple) {
-    return Array.isArray(props.modelValue) && props.modelValue.includes(itemValue);
+    return (
+      Array.isArray(props.modelValue) && props.modelValue.includes(itemValue)
+    );
   }
   return props.modelValue === itemValue;
 };
@@ -180,7 +192,7 @@ const handleMenuClose = () => {
     searchText.value = getItemText(selectedItem.value);
   } else if (props.multiple) {
     // Clear search text in multiple mode
-    searchText.value = '';
+    searchText.value = "";
   }
 };
 
@@ -201,28 +213,9 @@ const toggleMenu = () => {
   }
 };
 
-const handleInputBlur = (event) => {
-  // Check if the blur is moving to the dropdown
-  const relatedTarget = event.relatedTarget;
-  const menuElement = menuRef.value?.menuEl;
-
-  // Don't close if clicking inside the dropdown
-  if (menuElement && menuElement.contains(relatedTarget)) {
-    return;
-  }
-
-  isFocused.value = false;
-  // Delay to allow option click
-  setTimeout(() => {
-    if (!isFocused.value) {
-      handleMenuClose();
-    }
-  }, 150);
-};
-
 const handleSearchInput = (value) => {
   searchText.value = value;
-  emit('search', value);
+  emit("search", value);
 
   // Keep menu open while focused and has input
   if (isFocused.value && !isMenuOpen.value) {
@@ -241,22 +234,22 @@ const handleOptionClick = (item) => {
     if (isSelected(item)) {
       // Remove item
       newValue = newValue.filter((val) => val !== itemValue);
-      emit('remove', item, itemValue);
+      emit("remove", item, itemValue);
     } else {
       // Add item
       newValue.push(itemValue);
-      emit('select', item, itemValue);
+      emit("select", item, itemValue);
     }
 
-    emit('update:modelValue', newValue);
-    emit('change', newValue);
+    emit("update:modelValue", newValue);
+    emit("change", newValue);
 
     // Clear search after selection in multiple mode
-    searchText.value = '';
+    searchText.value = "";
   } else {
-    emit('update:modelValue', itemValue);
-    emit('change', itemValue);
-    emit('select', item, itemValue);
+    emit("update:modelValue", itemValue);
+    emit("change", itemValue);
+    emit("select", item, itemValue);
 
     // Set display text and close menu
     searchText.value = getItemText(item);
@@ -266,21 +259,23 @@ const handleOptionClick = (item) => {
 
 const handleClear = () => {
   const newValue = props.multiple ? [] : null;
-  emit('update:modelValue', newValue);
-  emit('change', newValue);
-  searchText.value = '';
+  emit("update:modelValue", newValue);
+  emit("change", newValue);
+  searchText.value = "";
 };
 
 const removeItem = (itemValue) => {
   if (!props.multiple || props.disabled) return;
 
   const item = props.items.find((item) => getItemValue(item) === itemValue);
-  const newValue = Array.isArray(props.modelValue) ? props.modelValue.filter((val) => val !== itemValue) : [];
+  const newValue = Array.isArray(props.modelValue)
+    ? props.modelValue.filter((val) => val !== itemValue)
+    : [];
 
-  emit('update:modelValue', newValue);
-  emit('change', newValue);
+  emit("update:modelValue", newValue);
+  emit("change", newValue);
   if (item) {
-    emit('remove', item, itemValue);
+    emit("remove", item, itemValue);
   }
 };
 
@@ -288,14 +283,14 @@ const handleKeyDown = (event) => {
   if (props.disabled || !props.multiple) return;
 
   // Handle backspace
-  if (event.key === 'Backspace') {
+  if (event.key === "Backspace") {
     // Remove all if Shift/Ctrl/Cmd is pressed
     if (event.shiftKey || event.ctrlKey || event.metaKey) {
       if (selectedItems.value.length > 0) {
         event.preventDefault();
-        emit('update:modelValue', []);
-        emit('change', []);
-        searchText.value = '';
+        emit("update:modelValue", []);
+        emit("change", []);
+        searchText.value = "";
       }
       return;
     }
@@ -315,11 +310,13 @@ watch(
   () => props.modelValue,
   (newValue) => {
     if (!props.multiple && !isFocused.value && !isMenuOpen.value) {
-      const selected = props.items.find((item) => getItemValue(item) === newValue);
-      searchText.value = selected ? getItemText(selected) : '';
+      const selected = props.items.find(
+        (item) => getItemValue(item) === newValue
+      );
+      searchText.value = selected ? getItemText(selected) : "";
     } else if (props.multiple && !isFocused.value && !isMenuOpen.value) {
       // In multiple mode, clear search when not focused
-      searchText.value = '';
+      searchText.value = "";
     }
   },
   { immediate: true }
@@ -328,7 +325,7 @@ watch(
 // Clear search text when menu closes in multiple mode
 watch(isMenuOpen, (isOpen) => {
   if (!isOpen && props.multiple) {
-    searchText.value = '';
+    searchText.value = "";
   }
 });
 
@@ -372,6 +369,7 @@ defineExpose({
             'has-selected-items': multiple && selectedItems.length > 0,
             disabled: disabled,
           }"
+          @click.stop
         >
           <!-- Main container with chips and input (flex: 1, wrappable) -->
           <div class="main-container">
@@ -392,27 +390,46 @@ defineExpose({
               ref="inputRef"
               type="text"
               :value="searchText"
-              :placeholder="multiple && selectedItems.length > 0 ? '' : placeholder"
+              :placeholder="
+                multiple && selectedItems.length > 0 ? '' : placeholder
+              "
               :disabled="disabled || loading"
               :readonly="readonly"
               class="autocomplete-input"
               @input="handleSearchInput($event.target.value)"
               @focus="handleInputFocus"
-              @blur="handleInputBlur"
               @keydown="handleKeyDown"
-              @click.stop
             />
           </div>
 
           <!-- Append wrapper with loading, clear, and arrow -->
           <div class="append-wrapper">
             <div v-if="loading" class="loading-indicator">
-              <svg class="spinner" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
-                <circle class="path" cx="25" cy="25" r="20" fill="none" stroke-width="4" />
+              <svg
+                class="spinner"
+                viewBox="0 0 50 50"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <circle
+                  class="path"
+                  cx="25"
+                  cy="25"
+                  r="20"
+                  fill="none"
+                  stroke-width="4"
+                />
               </svg>
             </div>
-            <div v-else-if="clearable && (hasSelection || searchText)" class="clear-button" @click.stop="handleClear">
-              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <div
+              v-else-if="clearable && (hasSelection || searchText)"
+              class="clear-button"
+              @click.stop="handleClear"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
                 <path
                   d="M18 6L6 18M6 6L18 18"
                   stroke="currentColor"
@@ -422,8 +439,16 @@ defineExpose({
                 />
               </svg>
             </div>
-            <div class="select-arrow" :class="{ rotated: isMenuOpen }" @click.stop="toggleMenu">
-              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <div
+              class="select-arrow"
+              :class="{ rotated: isMenuOpen }"
+              @click.stop="toggleMenu"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
                 <path
                   d="M6 9L12 15L18 9"
                   stroke="currentColor"
@@ -453,7 +478,12 @@ defineExpose({
             <div class="option-content">
               <!-- Checkbox for multiple selection -->
               <div v-if="multiple" class="option-checkbox">
-                <svg v-if="isSelected(item)" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <svg
+                  v-if="isSelected(item)"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
                   <path
                     d="M20 6L9 17L4 12"
                     stroke="currentColor"
@@ -471,7 +501,11 @@ defineExpose({
           <div v-if="sortedItems.length === 0 && !loading" class="select-empty">
             <slot name="no-data">
               <span class="empty-text">
-                {{ searchText ? 'No matching options found' : 'No options available' }}
+                {{
+                  searchText
+                    ? "No matching options found"
+                    : "No options available"
+                }}
               </span>
             </slot>
           </div>
@@ -480,7 +514,14 @@ defineExpose({
           <div v-if="loading" class="select-loading">
             <div class="loading-spinner">
               <svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
-                <circle class="path" cx="25" cy="25" r="20" fill="none" stroke-width="4" />
+                <circle
+                  class="path"
+                  cx="25"
+                  cy="25"
+                  r="20"
+                  fill="none"
+                  stroke-width="4"
+                />
               </svg>
             </div>
             <span>Loading...</span>
@@ -507,9 +548,7 @@ defineExpose({
   border-radius: 0.25rem;
   background: #ffffff;
   min-height: 3.5rem;
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 
   &:focus-within {
     border-color: #1976d2;
@@ -615,9 +654,7 @@ defineExpose({
   height: 1.5rem;
   cursor: pointer;
   color: #6b7280;
-  transition:
-    transform 0.2s ease,
-    color 0.2s ease;
+  transition: transform 0.2s ease, color 0.2s ease;
 
   &:hover {
     color: #374151;
@@ -637,9 +674,7 @@ defineExpose({
   background: #ffffff;
   border: 1px solid #e0e0e0;
   border-radius: 8px;
-  box-shadow:
-    0 4px 12px rgba(0, 0, 0, 0.1),
-    0 2px 4px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06);
   max-height: 300px;
   overflow-y: auto;
   overflow-x: hidden;
