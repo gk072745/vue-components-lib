@@ -88,7 +88,7 @@ Multiple accordions can be used together to create a collapsible content section
   </OAccordion>
 </div>
 
-<style>
+<style scoped>
 .accordion-group {
   display: flex;
   flex-direction: column;
