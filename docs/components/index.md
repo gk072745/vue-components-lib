@@ -6,6 +6,7 @@ Our Vue component library is organized into several categories of reusable Vue c
 
 ### Base Components
 
+- [Basic Draggable Component →](/components/Demos/BasicDraggableDemo/)
 - [Menu Component →](/components/menu/)
 - [Table Component →](/components/table/)
 - [ScrollObserver Component →](/components/scrollobserver/)

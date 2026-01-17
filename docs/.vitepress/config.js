@@ -161,6 +161,16 @@ export default {
                 { text: "Overview", link: "/components/tooltip/" },
               ],
             },
+            {
+              text: "Basic Draggable",
+              collapsed: true,
+              items: [
+                { text: "API Reference", link: "/components/basicDraggable/api" },
+                { text: "Code", link: "/components/basicDraggable/code" },
+                { text: "Demo", link: "/components/basicDraggable/demo" },
+                { text: "Overview", link: "/components/basicDraggable/" },
+              ],
+            },
             // 💡 Add your component here in sorted order
           ],
         },
