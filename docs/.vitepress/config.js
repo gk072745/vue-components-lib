@@ -162,7 +162,17 @@ export default {
               ],
             },
             {
-              text: "Basic Draggable",
+              text: "Cropper",
+              collapsed: true,
+              items: [
+                { text: "API Reference", link: "/components/basicCropper/api" },
+                { text: "Code", link: "/components/basicCropper/code" },
+                { text: "Demo", link: "/components/basicCropper/demo" },
+                { text: "Overview", link: "/components/basicCropper/" },
+              ],
+            },
+            {
+              text: "Draggable",
               collapsed: true,
               items: [
                 { text: "API Reference", link: "/components/basicDraggable/api" },
