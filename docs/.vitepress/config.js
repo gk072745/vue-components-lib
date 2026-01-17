@@ -492,6 +492,10 @@ export default {
           text: "Composables",
           items: [
             {
+              text: "Common Utilities",
+              link: "/components/composable/commonUtilities",
+            },
+            {
               text: "Popup Composable",
               link: "/components/composable/popup",
             },
