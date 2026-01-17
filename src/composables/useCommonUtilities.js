@@ -191,6 +191,45 @@ export function useCommonUtilities() {
     }
   }
 
+  function compressImage({
+    imgToCompress,
+    finalWidth = 300,
+    quality = 1,
+    mimeType = 'image/jpeg',
+  }) {
+    return new Promise((resolve, reject) => {
+      try {
+        const canvas = document.createElement('canvas')
+        const context = canvas.getContext('2d')
+  
+        const originalWidth = imgToCompress.width
+        const originalHeight = imgToCompress.height
+  
+        const canvasWidth = finalWidth
+        const canvasHeight = (originalHeight / originalWidth) * finalWidth
+  
+        canvas.width = canvasWidth
+        canvas.height = canvasHeight
+  
+        context.drawImage(imgToCompress, 0, 0, canvasWidth, canvasHeight)
+  
+        canvas.toBlob(
+          blob => {
+            if (!blob) {
+              reject(new Error('Image compression failed'))
+              return
+            }
+            resolve(blob)
+          },
+          mimeType,
+          quality
+        )
+      } catch (err) {
+        reject(err)
+      }
+    })
+  }
+
   // In useCommonUtilities.js, add this function before the return statement:
 
   return {
@@ -211,5 +250,6 @@ export function useCommonUtilities() {
     dataURItoBlob,
     getXYPositionsOfElementByID,
     applyOrRemoveClassToBody,
+    compressImage
   };
 }
