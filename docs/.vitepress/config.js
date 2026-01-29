@@ -161,6 +161,26 @@ export default {
                 { text: "Overview", link: "/components/tooltip/" },
               ],
             },
+            {
+              text: "Cropper",
+              collapsed: true,
+              items: [
+                { text: "API Reference", link: "/components/basicCropper/api" },
+                { text: "Code", link: "/components/basicCropper/code" },
+                { text: "Demo", link: "/components/basicCropper/demo" },
+                { text: "Overview", link: "/components/basicCropper/" },
+              ],
+            },
+            {
+              text: "Draggable",
+              collapsed: true,
+              items: [
+                { text: "API Reference", link: "/components/basicDraggable/api" },
+                { text: "Code", link: "/components/basicDraggable/code" },
+                { text: "Demo", link: "/components/basicDraggable/demo" },
+                { text: "Overview", link: "/components/basicDraggable/" },
+              ],
+            },
             // 💡 Add your component here in sorted order
           ],
         },
@@ -491,6 +511,10 @@ export default {
         {
           text: "Composables",
           items: [
+            {
+              text: "Common Utilities",
+              link: "/components/composable/commonUtilities",
+            },
             {
               text: "Popup Composable",
               link: "/components/composable/popup",

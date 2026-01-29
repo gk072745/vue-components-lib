@@ -40,6 +40,10 @@ import ChatViewWrapper from "../../../src/components/ChatAgentComponents/ChatCom
 import DraggableChatBoxWrapper from "../../../src/components/ChatAgentComponents/ChatComponents/DraggableChatBoxWrapper.vue";
 import OAutoComplete from "../../../src/components/OAutoComplete.vue";
 import OComboBox from "../../../src/components/OComboBox.vue";
+import BasicDraggable from "../../../src/components/BasicDraggable.vue";
+import BasicDraggableDemo from "../../../src/components/Demos/BasicDraggableDemo.vue";
+import BasicCropper from "../../../src/components/BasicCropper.vue";
+import BasicCropperDemo from "../../../src/components/Demos/BasicCropperDemo.vue";
 
 const pinia = createPinia();
 
@@ -87,6 +91,10 @@ export default {
     app.component("FloatingNavButton", FloatingNavButton);
     app.component("OAutoComplete", OAutoComplete);
     app.component("OComboBox", OComboBox);
+    app.component("BasicDraggable", BasicDraggable);
+    app.component("BasicDraggableDemo", BasicDraggableDemo);
+    app.component("BasicCropper", BasicCropper);
+    app.component("BasicCropperDemo", BasicCropperDemo);
     app.use(pinia);
   },
 };
