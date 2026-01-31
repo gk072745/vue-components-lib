@@ -162,6 +162,16 @@ export default {
               ],
             },
             {
+              text: "VirtualTree",
+              collapsed: true,
+              items: [
+                { text: "API Reference", link: "/components/virtualTree/api" },
+                { text: "Code", link: "/components/virtualTree/code" },
+                { text: "Demo", link: "/components/virtualTree/demo" },
+                { text: "Overview", link: "/components/virtualTree/" },
+              ],
+            },
+            {
               text: "Cropper",
               collapsed: true,
               items: [
