@@ -1,4 +1,4 @@
-import { ref, onMounted, toRaw } from 'vue';
+import { ref, onMounted } from 'vue';
 
 /**
  * Vue 3 Composable for handling drag and drop functionality
