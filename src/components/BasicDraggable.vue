@@ -56,14 +56,21 @@ let mouseY = ref(0);
 const position = computed(() => {
     let x;
     let y;
-    let positionXValue = props.positionX;
-    let positionYValue = props.positionY;
+    const positionXValue = props.positionX;
+    const positionYValue = props.positionY;
 
-    // setPosXY();
     mouseX.value = 0;
     mouseY.value = 0;
 
     const remSizeInPX = remToPixel.value;
+
+    // SSR: document is not available, return safe defaults
+    if (typeof document === 'undefined') {
+        const fallbackX = positionXValue === 'center' ? 200 : positionXValue;
+        const fallbackY = positionYValue === 'center' ? 200 : positionYValue;
+        return { left: fallbackX, top: fallbackY };
+    }
+
     const bodyElement = document.querySelector('body');
     const bodyHeight = bodyElement.offsetHeight;
     const bodyWidth = bodyElement.offsetWidth;
@@ -79,8 +86,6 @@ const position = computed(() => {
     } else {
         y = positionYValue;
     }
-
-    console.log('position', x, y);
 
     return {
         left: x,
