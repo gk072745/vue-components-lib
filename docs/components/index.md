@@ -15,6 +15,7 @@ Our Vue component library is organized into several categories of reusable Vue c
 - [Toast Component →](/components/toast/)
 - [PopOver Component →](/components/popOver/)
 - [Tooltip Component →](/components/tooltip/)
+- [Virtual Tree Component →](/components/virtualTree/)
 
 ### Form Components
 
