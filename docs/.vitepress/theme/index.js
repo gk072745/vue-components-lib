@@ -45,6 +45,7 @@ import BasicDraggableDemo from "../../../src/components/Demos/BasicDraggableDemo
 import BasicCropper from "../../../src/components/BasicCropper.vue";
 import BasicCropperDemo from "../../../src/components/Demos/BasicCropperDemo.vue";
 import OVirtualTree from "../../../src/components/VirtualTree.vue";
+import GanttChart from "../../../src/components/GanttChart/GanttChart.vue";
 
 const pinia = createPinia();
 
@@ -97,6 +98,7 @@ export default {
     app.component("BasicCropper", BasicCropper);
     app.component("BasicCropperDemo", BasicCropperDemo);
     app.component("OVirtualTree", OVirtualTree);
+    app.component("GanttChart", GanttChart);
     app.use(pinia);
   },
 };

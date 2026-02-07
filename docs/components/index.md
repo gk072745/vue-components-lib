@@ -51,3 +51,7 @@ Our Vue component library is organized into several categories of reusable Vue c
 
 - [HorizontalAppBar Component →](/components/horizontalAppBar/)
 - [VerticalAppBar Component →](/components/verticalAppBar/)
+
+### Data Visualization Components
+
+- [GanttChart Component →](/components/ganttChart/)

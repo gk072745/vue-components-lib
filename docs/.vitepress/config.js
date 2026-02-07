@@ -519,6 +519,22 @@ export default {
           ],
         },
         {
+          text: "Data Visualization Components",
+          items: [
+            {
+              text: "GanttChart",
+              collapsed: true,
+              items: [
+                { text: "Overview", link: "/components/ganttChart/" },
+                { text: "API Reference", link: "/components/ganttChart/api" },
+                { text: "Code", link: "/components/ganttChart/code" },
+                { text: "Demo", link: "/components/ganttChart/demo" },
+              ],
+            },
+            // 💡 Add your component here in sorted order
+          ],
+        },
+        {
           text: "Composables",
           items: [
             {
