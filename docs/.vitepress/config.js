@@ -8,8 +8,8 @@ export default {
       },
     },
   },
-  title: "Vue Component Library",
-  description: "Copy-paste Vue components",
+  title: "Govind's Vue Component Library",
+  description: "Govind's copy-paste Vue 3 components",
   themeConfig: {
     nav: [
       { text: "Setup", link: "/setup/" },

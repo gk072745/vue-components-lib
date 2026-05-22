@@ -1,10 +1,10 @@
 # Using the Component Library
 
-This guide explains how to integrate and use the Altersquare Vue Component Library in your Vue 3 projects.
+This guide explains how to integrate and use Govind's Vue Component Library in your Vue 3 projects.
 
 ## Overview
 
-The Altersquare Component Library is a **copy-paste** component library. This means:
+Govind's Vue Component Library is a **copy-paste** component library. This means:
 
 - Components are copied directly into your project
 - You have full control over customization

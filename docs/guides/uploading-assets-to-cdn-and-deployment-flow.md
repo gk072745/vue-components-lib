@@ -259,4 +259,4 @@ To roll back:
 ## ❤️ Credits
 
 Created for a scalable **Vite + Vue + AWS + Vercel CDN pipeline**
-by **Altersquare**
+by **Govind**

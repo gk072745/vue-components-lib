@@ -121,7 +121,7 @@ import CustomMarkdown from '@/components/ChatAgentComponents/MarkdownComponent/C
 import SentMessageMarkdown from '@/components/ChatAgentComponents/MarkdownComponent/SentMessageMarkdown.vue'
 
 const assistantReply = `## Hello!\n\n\`\`\`ts\nconst greet = (name: string) => console.log(name)\n\`\`\`\n\nColor swatch: #4F46E5`
-const userReply = `1. First step\n2. Second step\n\nNeed help? [Create a ticket](https://altersquare.ai)`
+const userReply = `1. First step\n2. Second step\n\nNeed help? [Contact support](mailto:support@example.com)`
 </script>
 
 <template>

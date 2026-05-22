@@ -1,11 +1,11 @@
 # Project Structure
 
-This guide shows the Vue 3 boilerplate folder structure and naming conventions.
+This guide shows Govind's Vue component library folder structure and naming conventions.
 
 ## Structure Tree
 
 ```
-vue3-boilerplate/
+vue-components-lib/
 ├── public/                          # Static assets served as-is
 │   └── favicon.ico
 ├── src/

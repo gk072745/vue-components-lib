@@ -1,7 +1,7 @@
 {
-  "name": "altersquare-vue-ai-lib",
+  "name": "govinds-vue-components-lib",
   "version": "1.0.0",
-  "description": "",
+  "description": "Govind's Vue 3 copy-paste UI component library",
   "main": "index.js",
   "scripts": {
     "docs:dev": "vitepress dev docs",
@@ -9,7 +9,7 @@
     "docs:preview": "vitepress preview docs"
   },
   "keywords": [],
-  "author": "",
+  "author": "Govind",
   "license": "ISC",
   "devDependencies": {
     "sass": "^1.89.0",

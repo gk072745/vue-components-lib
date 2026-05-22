@@ -1,6 +1,6 @@
-# Altersquare Vue Component Library
+# Govind's Vue Component Library
 
-Welcome to the **Altersquare Vue Component Library** - a comprehensive collection of copy-paste Vue 3 components designed to accelerate your development workflow.
+Welcome to **Govind's Vue Component Library** — a comprehensive collection of copy-paste Vue 3 components designed to accelerate your development workflow.
 
 ## What is This Library?
 
@@ -93,7 +93,7 @@ This documentation is organized into four main sections. Here's what you'll find
 
 **What you'll find:**
 - **Getting Started** - Complete setup guide with prerequisites, installation, and first steps
-- **Project Structure** - Understanding the boilerplate architecture and folder organization
+- **Project Structure** - Understanding the library folder layout and organization
 - **Using Component Library** - How to integrate components into your project, copy-paste workflow, and customization patterns
 
 **When to visit:** 

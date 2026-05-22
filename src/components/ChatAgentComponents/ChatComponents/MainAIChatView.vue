@@ -101,7 +101,7 @@ onBeforeUnmount(() => {
 
 const getThinkingText = computed(() => {
   if (elapsedTime.value < 10) {
-    return 'AlterSquare ai thinking...';
+    return 'Govind AI thinking...';
   } else if (elapsedTime.value < 25) {
     return 'Processing the image...';
   } else if (elapsedTime.value < 50) {

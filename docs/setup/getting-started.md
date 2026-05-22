@@ -1,6 +1,6 @@
 # Getting Started
 
-This guide will walk you through setting up your development environment and creating your first Vue 3 project using the Altersquare boilerplate.
+This guide will walk you through setting up your development environment and using Govind's Vue Component Library in a Vue 3 project.
 
 ## Prerequisites
 
@@ -97,7 +97,7 @@ You can also use **yarn** or **pnpm** if you prefer. Replace `npm install` with 
 
 ### 3. Git
 
-Git is required to clone the boilerplate repository.
+Git is optional if you only copy components from the docs; use it if you clone the library repository.
 
 **Check if Git is installed:**
 
@@ -143,63 +143,18 @@ We recommend **Visual Studio Code** with the following extensions:
 If you have **Vetur** installed (for Vue 2), disable it for Vue 3 projects. Volar is the official Vue 3 extension.
 :::
 
-### 5. GitHub Access
+### 5. Git (optional)
 
-You'll need access to the Altersquare GitHub organization:
-
-**Requesting Access:**
-
-Contact your **Team Lead** or **Project Manager** to request access. Provide the following information:
-
-- Your GitHub username
-- Which repositories you need access to (at minimum: `vue3-boilerplate`)
-
-#### Step 1: Verify Access
-
-Once access is granted, verify you can access the repository:
-
-**Method 1: Check via GitHub Web Interface**
-
-1. Go to [github.com/altersquare/vue3-boilerplate](https://github.com/altersquare/vue3-boilerplate)
-2. If you can see the repository (not a 404 error), you have access
-3. Try clicking the **Code** button - you should see clone options
-
-**Method 2: Test Clone via Command Line**
+If you want to clone this component library locally for reference:
 
 ```bash
-# Try cloning the repository
-git clone https://github.com/altersquare/vue3-boilerplate.git test-clone
-
-# If successful, you'll see:
-# Cloning into 'test-clone'...
-# remote: Enumerating objects: 45, done.
-# ...
-
-# Clean up the test clone
-cd ..
-rm -rf test-clone  # or rmdir /s test-clone on Windows
+git clone https://github.com/gk072745/vue-components-lib.git
+cd vue-components-lib
+npm install
+npm run docs:dev
 ```
 
-#### Step 2: Configure Git Authentication
-
-**Using HTTPS (Recommended):**
-
-HTTPS is the simplest way to authenticate with GitHub. When you clone or push, Git will prompt you for your credentials.
-
-**First-time Setup:**
-
-```bash
-# Test authentication
-git clone https://github.com/altersquare/vue3-boilerplate.git
-```
-
-**What Happens on First Clone:**
-
-1. Git will prompt for your GitHub username
-2. Git will prompt for your password (or Personal Access Token)
-3. On Windows: Git Credential Manager will open a browser window for authentication
-4. On macOS: Keychain will store your credentials
-5. On Linux: Credentials will be stored in `~/.git-credentials`
+For most projects you only need to **copy components** from the docs into your own Vue 3 app — you do not need to clone this repo unless you are contributing to the library.
 
 ---
 
@@ -211,7 +166,7 @@ Before you start, here's where to find all the resources you'll need:
 
 | Resource              | Location                                                             | Description                               |
 | --------------------- | -------------------------------------------------------------------- | ----------------------------------------- |
-| **Vue 3 Boilerplate** | [GitHub Repository](https://github.com/altersquare/vue3-boilerplate) | The starter template for new projects     |
+| **Component Library (GitHub)** | [GitHub Repository](https://github.com/gk072745/vue-components-lib) | Source and documentation for components |
 | **Component Library** | [Components Documentation](/components/)                             | Copy-paste Vue components and composables |
 
 ### 📚 Documentation
@@ -227,7 +182,7 @@ Before you start, here's where to find all the resources you'll need:
 
 | Resource              | Location                                                                                      | Description                                |
 | --------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------ |
-| **Color Name Finder** | [Color Name Finder Tool](https://vue-library.coolify.orderstack.dev/tools/color-name-finder/) | Utility to find color names from hex codes |
+| **Color Name Finder** | [Color Name Finder Tool](/tools/color-name-finder/) | Utility to find color names from hex codes |
 
 ### 📖 Guides & Workflows
 
@@ -235,18 +190,9 @@ Before you start, here's where to find all the resources you'll need:
 | ------------------- | ----------------------------------------------------------------------- | -------------------------------------- |
 | **Deployment Flow** | [Deployment Guide](/guides/uploading-assets-to-cdn-and-deployment-flow) | How to deploy and upload assets to CDN |
 
-### 🔑 Access Requirements
-
-| Access Type                    | Where to Get It            | Who to Contact                        |
-| ------------------------------ | -------------------------- | ------------------------------------- |
-| **GitHub Organization Access** | Request from team lead     | Your project manager or team lead     |
-| **API Base URL**               | From backend team          | Backend/API team lead                 |
-| **Environment Variables**      | `.env` file in boilerplate | Check with project setup or team lead |
-| **Component Library Access**   | GitHub repository          | Same as boilerplate access            |
-
 ### 📝 Quick Reference Links
 
-- **Boilerplate Repository:** [GitHub - vue3-boilerplate](https://github.com/altersquare/vue3-boilerplate)
+- **Component Library Repository:** [GitHub - vue-components-lib](https://github.com/gk072745/vue-components-lib)
 - **Component Library:** [Components Documentation](/components/)
 - **Node.js Download:** [nodejs.org](https://nodejs.org/)
 - **nvm Installation:** [nvm-windows](https://github.com/coreybutler/nvm-windows/releases) (Windows) or [nvm](https://github.com/nvm-sh/nvm) (macOS/Linux)
@@ -259,11 +205,13 @@ Before you start, here's where to find all the resources you'll need:
 
 Now that you have all prerequisites, let's set up your project.
 
-### Step 1: Clone the Boilerplate
+### Step 1: Create your Vue 3 project
 
 ```bash
-# Clone the repository
-git clone https://github.com/altersquare/vue3-boilerplate.git my-project
+# Create a new Vue 3 + Vite project
+npm create vite@latest my-project -- --template vue
+cd my-project
+npm install
 ```
 
 **Expected output:**
@@ -497,7 +445,7 @@ npm run preview
 
 ## Integrating the Component Library
 
-The Altersquare component library provides ready-to-use Vue 3 components that you can copy directly into your boilerplate project. This section explains how to find, copy, and use components from the library.
+Govind's Vue component library provides ready-to-use Vue 3 components that you can copy directly into your project. This section explains how to find, copy, and use components from the library.
 
 ### Step 1: Access the Component Library
 
@@ -508,13 +456,8 @@ The Altersquare component library provides ready-to-use Vue 3 components that yo
    - **URL:** [Component Library Docs](/components/)
    - **Location:** Browse all available components with examples and API documentation
 
-2. **Deployed Component Library:**
-
-   - **URL:** [https://vue-library.coolify.orderstack.dev/components/](https://vue-library.coolify.orderstack.dev/components/)
-   - **Purpose:** Interactive demos and live examples of all components (always available at this URL)
-
-3. **Component Library Repository:**
-   - **GitHub:** [altersquare-vue-ui-component-lib](https://github.com/altersquare/altersquare-vue-ui-component-lib)
+2. **Component Library Repository:**
+   - **GitHub:** [vue-components-lib](https://github.com/gk072745/vue-components-lib)
    - **Purpose:** Source code for all components
 
 ### Step 2: Browse Available Components

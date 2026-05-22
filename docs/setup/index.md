@@ -1,6 +1,6 @@
 # Setup Overview
 
-Welcome to the Altersquare Vue 3 ecosystem! This section will guide you through everything you need to get started with our Vue 3 boilerplate and component library.
+Welcome to Govind's Vue 3 component library docs. This section guides you through setup and using the copy-paste component library in your projects.
 
 ## What You'll Learn
 
@@ -9,7 +9,7 @@ This setup guide covers everything from initial project setup to advanced usage 
 | Guide                                                         | Description                                     |
 | ------------------------------------------------------------- | ----------------------------------------------- |
 | [Getting Started](/setup/getting-started)                     | Prerequisites, installation, and first run      |
-| [Project Structure](/setup/project-structure)                 | Deep dive into the boilerplate folder structure |
+| [Project Structure](/setup/project-structure)                 | Library folder structure and conventions        |
 | [Using the Component Library](/setup/using-component-library) | How to integrate and use our components         |
 
 ## Quick Start
@@ -17,8 +17,8 @@ This setup guide covers everything from initial project setup to advanced usage 
 If you're in a hurry, here's the fastest way to get started:
 
 ```bash
-# 1. Clone the boilerplate
-git clone https://github.com/altersquare/vue3-boilerplate.git my-project
+# 1. Create or open your Vue 3 project (Vite recommended)
+npm create vite@latest my-project -- --template vue
 
 # 2. Navigate to the project
 cd my-project
@@ -36,22 +36,11 @@ If you're new to Vue 3, we recommend reading through the [Getting Started](/setu
 
 ## Architecture Overview
 
-Our ecosystem consists of two main parts:
+Govind's Vue Component Library includes:
 
-### 1. Vue 3 Boilerplate
+### Component library (`src/`)
 
-A production-ready starter template with:
-
-- **Vite** - Lightning-fast build tool
-- **Pinia** - State management
-- **Vue Router** - Routing
-- **SCSS** - Styling with variables and mixins
-- **i18n** - Internationalization ready
-- **Axios** - API layer with interceptors
-
-### 2. Component Library
-
-A collection of copy-paste Vue 3 components:
+Copy-paste Vue 3 components:
 
 - Form components (Input, Checkbox, DatePicker, etc.)
 - UI components (Accordion, Tabs, Pagination, etc.)
